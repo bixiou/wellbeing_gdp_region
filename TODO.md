@@ -207,7 +207,7 @@ Done:
 To do (A = Adrien):
 - [ ] **(A)** Check the JHS submission guidelines on springer.com (they could not be accessed from the cloud session: Springer requires a login). What could be verified (search results): abstract 150–250 words, 4–6 keywords, average article ≈ 7,500 words. Assumed (Springer Nature standard, to check): APA-style references, "Statements and Declarations" section, ESM cited as "Online Resource 1", captions above tables, title page with author details. Check whether review is double-blind: if so, compile with `\blindtrue` (`latexmk -pdf -outdir=build -usepretex='\def\forceblind{}' wellbeing_jhs.tex`) and upload a separate title page.
 - [ ] **(A)** Ethics statements (`\todo` in `wellbeing_jhs.tex`): confirm that consent was collected on the welcome page and whether to mention the Declaration of Helsinki.
-- [ ] **(A)** Length: the manuscript is longer than the JHS average (see word count in `revision_notes_jhs.md`); if the editor asks for cuts, move §3.6–3.7 (correlates, happiest countries) to Online Resource 1, as Reviewer 1 suggested.
+- [ ] **(A)** Length: ≈ 11,600 words (main text with tables) + 1,700 (references), vs. a JHS average of ≈ 7,500 (see `revision_notes_jhs.md`); if the editor asks for cuts, move §3.6–3.7 (correlates, happiest countries) to Online Resource 1, as Reviewer 1 suggested.
 - [ ] **(A)** Cover letter for JHS (mention the previous review only if asked; the paper has changed substantially).
 - [ ] Optional: Prica & Bartlett (2026), still to cite (reference unknown to Claude).
 - [ ] Optional (R2.1, not followed by choice): reorganize the paper around the experiment, with the region analysis as motivation. Worth reconsidering if JHS asks for a shorter paper.
