@@ -5,7 +5,7 @@ Research project by Adrien Fabre (CNRS, CIRED) on two questions:
 1. **Region vs. income.** Is national subjective well-being (SWB) better predicted by GDP per capita or by the country's world region?
 2. **Gallup vs. WVS discrepancy.** Life evaluations are more strongly correlated with GDP in the Gallup World Poll (Cantril ladder, 0–10) than in the World Values Survey (life satisfaction, 1–10). Is this due to *question wording/scale* or to *different samples* (sampling frame, mode, timing)? An original survey (Fabre 2025) randomizes the wording and scale within the same online samples to find out.
 
-Target outlets: Journal of Public Economics > Journal of Economic Psychology > Journal of Happiness Studies (see `TODO.md` and the recommendation in `papers/`).
+Target outlets: PNAS (desk-rejected), Journal of Economic Psychology (rejected after review, December 2026), now **Journal of Happiness Studies** (`papers/wellbeing_jhs.tex`; see `TODO.md`, §10).
 
 ## Repository layout
 
@@ -27,7 +27,7 @@ Target outlets: Journal of Public Economics > Journal of Economic Psychology > J
 | `data/wdi_*_2026-09-29.json` | World Bank benchmarks for the representativeness of WVS/EVS samples (tertiary attainment 25+ from UNESCO and Barro-Lee, urban share, age structure), frozen at the vintage of 29 September 2026. |
 | `data/deprecated/` | Raw versions of older data files. |
 | `presentations/wellbeing_prez.tex` | Beamer presentation of the region vs. income results (Jan. 2024). |
-| `papers/` | Papers: `wellbeing.tex` (combined, Journal of Economic Psychology format) and its Online Appendix `wellbeing_online_appendix.tex`, `wellbeing_pnas.tex` (PNAS version) and its SI Appendix `wellbeing_pnas_si.tex` (combined into one PDF with cross-links: `wellbeing_pnas_combined.tex`), `wellbeing_region.tex` (income vs. region), `wellbeing_discrepancy.tex` (Gallup vs. WVS: wording or samples); shared sections in `papers/sections/`, common preamble `preamble_paper.tex`, bibliography `wellbeing.bib`. Compile in `papers/build/`. `papers/Adrien_paper/` holds the original (French) draft and Stata code. |
+| `papers/` | Papers: `wellbeing_jhs.tex` (current version, Journal of Happiness Studies, revised after the JoEP reviews) and its Electronic Supplementary Material `wellbeing_jhs_esm.tex` (preamble `preamble_jhs.tex`); `wellbeing_joep.tex` + `wellbeing_joep_online_appendix.tex` (version submitted to the Journal of Economic Psychology); `wellbeing.tex` (combined, Journal of Economic Psychology format) and its Online Appendix `wellbeing_online_appendix.tex`, `wellbeing_pnas.tex` (PNAS version) and its SI Appendix `wellbeing_pnas_si.tex` (combined into one PDF with cross-links: `wellbeing_pnas_combined.tex`), `wellbeing_region.tex` (income vs. region), `wellbeing_discrepancy.tex` (Gallup vs. WVS: wording or samples); shared sections in `papers/sections/`, common preamble `preamble_paper.tex`, bibliography `wellbeing.bib`. Compile in `papers/build/`. `papers/Adrien_paper/` holds the original (French) draft and Stata code. |
 | `figures/`, `tables/` | Outputs of `old_data.R` (used by the presentation). |
 | `figures/main/`, `tables/main/` | Outputs of `main.R` (used by the papers). |
 | `region6/`, `backup_figures_tables/` | Outputs of earlier versions (6-region classification; backups). |

@@ -1,0 +1,42 @@
+% Preamble of the Journal of Happiness Studies version (wellbeing_jhs.tex) and of its Electronic Supplementary Material (wellbeing_jhs_esm.tex).
+% Differs from preamble_paper.tex: APA-style author-year references (apacite, which is incompatible with backref), 12pt Times-like font, double spacing,
+% line numbers for reviewers, captions above tables and below figures (Springer Nature convention).
+% Compile from papers/:  latexmk -pdf -outdir=build wellbeing_jhs.tex
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx} % Times
+\usepackage[margin=1in]{geometry}
+\usepackage[natbibapa]{apacite} % APA style; \citet / \citep as with natbib
+\bibliographystyle{apacite}
+\AtBeginDocument{\renewcommand{\BRetrievedFrom}{}} % URLs printed without "Retrieved from"
+\usepackage{url}
+\usepackage{xr-hyper} % cross-references between the manuscript and the Electronic Supplementary Material (before hyperref)
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, urlcolor=purple, linkcolor=blue, citecolor=violet}
+\urlstyle{same}
+\usepackage{setspace}
+\doublespacing
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs, makecell, threeparttable, adjustbox}
+\usepackage{caption}
+\captionsetup{font={small,stretch=1}, labelfont=bf, skip=6pt}
+\captionsetup[table]{position=above}
+\usepackage{float}
+\usepackage{xspace}
+\xspaceaddexceptions{]\%} % no space inserted by \xspace before "]" or "\%" (e.g. after number macros)
+\usepackage{xcolor}
+\usepackage{lineno}
+\setlength{\emergencystretch}{2em}
+% Table notes: single-spaced, small
+\newenvironment{tablenote}{\begin{minipage}{\linewidth}\singlespacing\footnotesize}{\end{minipage}}
+% Placeholders for information to be completed by the author
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+% Numbers computed by code_wellbeing/main.R (percentages are given without the % sign)
+\input{../tables/main/numbers.tex}
+\newcommand{\Rsq}{\ensuremath{R^2}\xspace}
+% Name and citation of the author's survey, anonymized when \blindtrue (double-anonymous review)
+\newcommand{\newsurvey}{\ifblind New survey (2025)\else Fabre (2025)\fi\xspace}
+\newcommand{\citeownsurvey}{\ifblind(reference anonymized)\else\citep{fabre_public_2025}\fi}
+\newif\ifshowregion
+\showregiontrue
