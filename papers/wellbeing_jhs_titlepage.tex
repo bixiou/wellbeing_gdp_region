@@ -1,0 +1,34 @@
+\documentclass[12pt]{article}
+\newif\ifblind
+\blindfalse % the title page is the only non-anonymized file of the double-blind submission
+% Title page of the Journal of Happiness Studies submission (double-blind review): author details, declarations and acknowledgments,
+% which are removed from the anonymized manuscript (wellbeing_jhs.tex with \blindtrue). Keep consistent with the non-blind branches of wellbeing_jhs.tex.
+% Compile from papers/:  latexmk -pdf -outdir=build wellbeing_jhs_titlepage.tex
+\input{preamble_jhs.tex}
+\pagestyle{empty}
+
+\begin{document}
+\begin{singlespace}
+\begin{center}
+{\Large Does Money Buy National Happiness?\\It Depends on Who You Ask and How\par}
+\vspace{2em}
+{\large Adrien Fabre\par}
+\vspace{.5em}
+CNRS, CIRED, 45 bis avenue de la Belle Gabrielle, 94736 Nogent-sur-Marne Cedex, France\\
+Corresponding author: \href{mailto:adrien.fabre@cnrs.fr}{adrien.fabre@cnrs.fr} \quad ORCID: \href{https://orcid.org/0000-0001-5245-7772}{0000-0001-5245-7772}
+\end{center}
+\vspace{2em}
+
+\section*{Statements and Declarations}
+
+\paragraph{Funding, competing interests and ethics approval.} I received funding from the Agence Nationale de la Recherche for this research (ANR-24-CE03-7110). I have no relevant financial or non-financial interests to disclose. The project has been approved by the CIRED institutional review board (IRB-CIRED-2025-2) and preregistered in the Open Science Framework registry (\href{https://osf.io/7mzn4}{osf.io/7mzn4}). The research did not involve animals.
+
+\paragraph{Data and code availability.} The code and data are available at \href{https://github.com/bixiou/wellbeing_gdp_region}{https://github.com/bixiou/wellbeing\_gdp\_region} (link anonymized in the manuscript); see the manuscript for third-party data sources.
+
+\paragraph{Use of generative AI.} During the preparation of this work the author used Claude (Anthropic) to write analysis code and draft parts of the manuscript. After using this tool, the author reviewed and edited the code and content as needed and takes full responsibility for the content of the publication.
+
+\paragraph{Acknowledgments.} I thank Claudia Senik, whose 2016 course assignment was the starting point of this paper, participants in the 2024 STATEC Well-being Conference and two anonymous reviewers for helpful comments, Armon Rezai and the Vienna University of Economics and Business (WU Wien) for access to the Gallup World Poll data, and Julieta Toffoli for research assistance.
+
+\paragraph{Own survey.} The survey experiment (anonymized as ``New survey (2025)'' in the manuscript) is presented in: Fabre, A. (2025), Public Acceptance of International Redistribution in High-Income Countries, CIRED working paper, \href{https://github.com/bixiou/robustness_global_redistr}{https://github.com/bixiou/robustness\_global\_redistr}.
+\end{singlespace}
+\end{document}

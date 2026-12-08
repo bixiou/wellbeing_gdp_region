@@ -2,6 +2,7 @@
 % Differs from preamble_paper.tex: APA-style author-year references (apacite, which is incompatible with backref), 12pt Times-like font, double spacing,
 % line numbers for reviewers, captions above tables and below figures (Springer Nature convention).
 % Compile from papers/:  latexmk -pdf -outdir=build wellbeing_jhs.tex
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi % no file names of included figures (e.g. fabre_*.pdf) in the PDF metadata, for anonymized review
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{mathptmx} % Times
