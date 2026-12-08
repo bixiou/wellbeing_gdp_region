@@ -1,7 +1,8 @@
 \documentclass[12pt]{article}
 \newif\ifblind
-\blindfalse
+\blindtrue % double-blind review at JHS: see the switch at the top of wellbeing_jhs.tex
 \ifdefined\forceblind\blindtrue\fi
+\ifdefined\forcenotblind\blindfalse\fi
 % Electronic Supplementary Material of wellbeing_jhs.tex (Journal of Happiness Studies), cited in the manuscript as "Online Resource 1".
 % Compile from papers/:  latexmk -pdf -outdir=build wellbeing_jhs_esm.tex  (after wellbeing_jhs.tex, for cross-references)
 \input{preamble_jhs.tex}
@@ -23,7 +24,7 @@
 
 \section{Questionnaire of the survey experiment}\label{app:questionnaire}
 
-The survey experiment is described in Section~\ref{M-subsec:fabre} of the paper. The survey was programmed in Qualtrics, written in English and translated into the national language(s) of each country. Its main purpose was to measure attitudes toward global policies, which are analyzed in a separate paper \citeownsurvey; the full questionnaire, in all languages, is available in the replication files of that paper. The survey was approved by the CIRED institutional review board (IRB-CIRED-2025-2) and pre-registered on OSF (\ifblind link anonymized\else\href{https://osf.io/7mzn4}{https://osf.io/7mzn4}\fi).
+The survey experiment is described in Section~\ref{M-subsec:fabre} of the paper. The survey was programmed in Qualtrics, written in English and translated into the national language(s) of each country. Its main purpose was to measure attitudes toward global policies, which are analyzed in a separate paper \citeownsurvey; the full questionnaire, in all languages, is available in the replication files of that paper. The survey was approved by \ifblind the institutional review board of the author's institution (reference anonymized)\else the CIRED institutional review board (IRB-CIRED-2025-2)\fi and pre-registered on OSF (\ifblind link anonymized\else\href{https://osf.io/7mzn4}{https://osf.io/7mzn4}\fi).
 
 \subsection*{Structure of the questionnaire}
 
