@@ -1713,7 +1713,7 @@ writeLines(c("\\begin{tabular}{lcccccccc}", "\\toprule",
              "& & $\\log_{10}$ GDP & (HC3) & income & region & to income & Income & Region \\\\", "\\midrule",
              paste0("\\multicolumn{9}{l}{\\textit{Wave 1 (", min(gfs1$year), "--", max(gfs1$year), "), ", nrow(gfs1), " countries}} \\\\"),
              apply(gfs_table_tex[gfs_table$wave == 1, ], 1, function(r) paste(paste(r, collapse = " & "), "\\\\")), "\\midrule",
-             paste0("\\multicolumn{9}{l}{\\textit{Wave 2 (", min(gfs2$year), "--", max(gfs2$year), "), ", nrow(gfs2), " countries}} \\\\"),
+             paste0("\\multicolumn{9}{l}{\\textit{Wave 2 (", if (min(gfs2$year) == max(gfs2$year)) min(gfs2$year) else paste0(min(gfs2$year), "--", max(gfs2$year)), "), ", nrow(gfs2), " countries}} \\\\"),
              apply(gfs_table_tex[gfs_table$wave == 2, ], 1, function(r) paste(paste(r, collapse = " & "), "\\\\")), "\\bottomrule", "\\end{tabular}"),
            paste0(tables_folder, "gfs_jhs.tex"))
 for (s in names(gfs_main)) { add_number(paste0("gfs", camel(s)), gfs_main[s], 2); add_number(paste0("gfsLow", camel(s)), gfs_ci[1, s], 2); add_number(paste0("gfsHigh", camel(s)), gfs_ci[2, s], 2) }
