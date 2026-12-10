@@ -212,3 +212,9 @@ To do (A = Adrien):
 - [ ] Optional: Prica & Bartlett (2026), still to cite (reference unknown to Claude).
 - [ ] Optional (R2.1, not followed by choice): reorganize the paper around the experiment, with the region analysis as motivation. Worth reconsidering if JHS asks for a shorter paper.
 - [ ] Optional: an experiment in low- and middle-income countries (face-to-face, official translations, question asked early) remains the only way to settle the question where the Gallup–WVS gap is largest; consider adding a within-subject arm (both questions, random order) to compare with the Gallup World Poll 2007–2010 and the Global Flourishing Study.
+
+## 11. Global Flourishing Study (December 2026)
+
+- [x] GFS waves 1–2 (public data, 23 countries) analyzed in `main.R` §3.6 and added to the JHS paper (§2.6, §4.1, new §4.5, discussion, abstract, conclusion), following Adrien's choice to frame Section 4 as "the question matters globally". Main results: R² of log GDP 0.45 for the ladder vs 0.04 for life satisfaction (same respondents); satisfaction − ladder ≈ 0.9 points in poorer countries vs ≈ 0.1 in rich ones; this gap accounts for ≈ 40% of the cross-country variance of the WVS − Gallup gap in the countries covered by the three surveys. Length after the addition: ≈ 9,600 texcount words, no section removed.
+- [ ] **(A)** Optional: preregister on the GFS registry (COS) to get wave 3 (2025) and test the main GFS result out of sample (see the answer in the conversation of 10 Dec. and `revision_notes_jhs.md`).
+- [ ] Optional: mode and question-order checks within the GFS (annual survey mode varies by country: CAPI/CATI/CAWI).
