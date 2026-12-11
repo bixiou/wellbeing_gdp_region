@@ -2,7 +2,7 @@
 # main.R — Reproducible pipeline for:
 #   (i)  "GDP per capita is a poor predictor of national well-being" (region vs. income), and
 #   (ii) "Gallup vs. WVS: wording or sampling?" (decomposition using the Fabre 2025 survey experiment).
-#   Versions: Journal of Economic Psychology (tables *_joep.tex) and Journal of Happiness Studies (tables *_jhs.tex, Section 3.5).
+#   Versions: Journal of Economic Psychology (tables *_joep.tex) and Journal of Happiness Studies (tables *_jhs.tex, Sections 3.5-3.6).
 # Author: Adrien Fabre (CNRS, CIRED). Run from the folder code_wellbeing/:  Rscript main.R
 # Inputs: ../data/ (see README.md). Outputs: ../tables/main/ and ../figures/main/ (overwritten at each run).
 # =====================================================================================================
@@ -48,6 +48,8 @@
 #    3.5 Revision (after the review at the Journal of Economic Psychology): country-level inference for the ten-country comparison (country and
 #        two-stage bootstrap, leave-one-country-out, exact swap test, HC3), Gallup weights (WHR check), samples (all years vs. last observation),
 #        bootstrap standard errors of the R² tables, generalized additive models, exact sample counts.
+#    3.6 Global Flourishing Study (waves 1-2, 23 countries): ladder and life satisfaction asked to the same respondents; their relation with GDP,
+#        the satisfaction - ladder gap across countries, and comparison with Gallup and the WVS in the same countries.
 # 4. Export of numbers used in the papers as LaTeX macros (../tables/main/numbers.tex).
 # =====================================================================================================
 
@@ -1642,6 +1644,127 @@ add_number("nWVSMinIndicator", min(n_by_indicator$n), 0); add_number("nWVSMaxInd
 add_number("nWVSMainCountries", length(unique(wvs_main$code)), 0); add_number("nGallupMain", nrow(gallup_main), 0); add_number("nGallupLast", nrow(gallup_main |> filter(year == last_year)), 0)
 add_number("nWVSLast", nrow(wvs_main |> filter(year == last_year)), 0)
 assign(".Random.seed", saved_seed_revision, envir = .GlobalEnv)
+
+
+##### 3.6 Global Flourishing Study (GFS): the ladder and life satisfaction asked to the same respondents #####
+# The GFS (waves 1 and 2, public non-sensitive data, file data/gfs_all_countries_wave2.sav from the Center for Open Science, DOI 10.17605/OSF.IO/3JTZ8)
+# asks the Cantril ladder (WB_TODAY) and then life satisfaction (LIFE_SAT), both on 0-10 scales, to the same respondents in 23 countries,
+# including low- and middle-income countries. Wave 1: 2022-2024 (cross-sectional weights ANNUAL_WEIGHT_C1); wave 2: 2024 (panel, ANNUAL_WEIGHT_C2).
+# SUMMARY OF THE LOGIC
+# (a) Country means of the ladder, life satisfaction and happiness by wave (survey weights), with GDP of the median interview year.
+# (b) Predictive capacity of log GDP (R², slope, HC3) and income vs. region for each question; difference in R² between the ladder and life
+#     satisfaction with a country bootstrap and a Monte Carlo swap test (2^23 swaps are too many to enumerate); same in high-income countries.
+# (c) The question gap Q = satisfaction - ladder across countries, and its relation with GDP, compared with the WVS - Gallup gap D.
+# (d) Same countries in Gallup and the WVS/EVS (latest year observed by both surveys): R², and share of the cross-country variance of D
+#     accounted for by the GFS question gap.
+saved_seed_gfs <- .Random.seed; set.seed(20261210)
+gfs_raw <- haven::read_sav(paste0(data_folder, "gfs_all_countries_wave2.sav"), col_select = c(COUNTRY, WB_TODAY_Y1, WB_TODAY_Y2, LIFE_SAT_Y1, LIFE_SAT_Y2, HAPPY_Y1, HAPPY_Y2,
+                                                                                            ANNUAL_WEIGHT_C1, ANNUAL_WEIGHT_C2, DOI_ANNUAL_Y1, DOI_ANNUAL_Y2, MODE_ANNUAL))
+gfs_answer <- function(x) { x <- as.numeric(x); ifelse(x >= 0 & x <= 10, x, NA) } # negative codes: skipped; 98, 99: don't know, refused
+gfs <- bind_rows(lapply(1:2, function(w) gfs_raw |> transmute(code = countrycode(as.character(haven::as_factor(COUNTRY)), "country.name", "iso3c"), wave = w,
+  ladder = gfs_answer(.data[[paste0("WB_TODAY_Y", w)]]), satisfaction = gfs_answer(.data[[paste0("LIFE_SAT_Y", w)]]), happy = gfs_answer(.data[[paste0("HAPPY_Y", w)]]),
+  weight = as.numeric(.data[[paste0("ANNUAL_WEIGHT_C", w)]]), date = as.Date(.data[[paste0("DOI_ANNUAL_Y", w)]]), mode = as.character(haven::as_factor(MODE_ANNUAL))))) |>
+  filter(!is.na(weight)) # wave 2: only the respondents of the panel re-interviewed in 2024
+add_number("nGFSRespondentsOne", sum(gfs$wave == 1), 0); add_number("nGFSRespondentsTwo", sum(gfs$wave == 2), 0)
+gfs_cm <- gfs |> group_by(code, wave) |> summarise(ladder = wmean(ladder, weight), satisfaction = wmean(satisfaction, weight), happy = wmean(happy, weight),
+                                                    year = as.integer(format(median(date, na.rm = TRUE), "%Y")), n = n(), web = mean(mode == "CAWI")) |> ungroup()
+gfs_cm <- add_gdp(gfs_cm) |> mutate(log_gdp_ppp = log10(gdp_ppp), region = region5_of(code), country = country_of_iso3[code], question = satisfaction - ladder)
+gfs1 <- gfs_cm |> filter(wave == 1); gfs2 <- gfs_cm |> filter(wave == 2)
+add_number("nGFSCountries", nrow(gfs1), 0); add_number("yearsGFSOne", paste0(min(gfs1$year), "--", max(gfs1$year)))
+add_number("corGFSLadderSatisfaction", cor(gfs1$ladder, gfs1$satisfaction), 2)
+
+## (b) Predictive capacity of log GDP for each question
+#' Statistics of the GFS country means: R² and slope of log GDP, R² of region, LMG share due to income, for each measure
+#' @param d Country-level data (one row per country, possibly resampled). @return Named vector.
+gfs_stats <- function(d) {
+  r2 <- function(y) cor(y, d$log_gdp_ppp)^2; slope <- function(y) unname(coef(lm(y ~ d$log_gdp_ppp))[2])
+  c(r2_ladder = r2(d$ladder), r2_satisfaction = r2(d$satisfaction), r2_happy = r2(d$happy), r2_diff = r2(d$ladder) - r2(d$satisfaction),
+    slope_ladder = slope(d$ladder), slope_satisfaction = slope(d$satisfaction), slope_diff = slope(d$ladder - d$satisfaction),
+    slope_question = slope(d$question), r2_question = r2(d$question), mean_question = mean(d$question))
+}
+gfs_main <- gfs_stats(gfs1)
+gfs_boot <- t(sapply(1:n_bootstrap, function(b) suppressWarnings(gfs_stats(gfs1[sample.int(nrow(gfs1), nrow(gfs1), replace = TRUE), ]))))
+gfs_ci <- apply(gfs_boot, 2, quantile, c(0.025, 0.975), na.rm = TRUE)
+print(round(rbind(gfs_main, gfs_ci, wave2 = gfs_stats(gfs2)), 3))
+#' Monte Carlo swap test of the difference in R² on log GDP between two country-level series (see swap_test(), Section 3.5)
+#' @param a,b Series. @param x Log GDP. @param n_draws Number of random swaps. @return Named vector: observed difference, two-sided p-value.
+swap_test_mc <- function(a, b, x, n_draws = 100000) {
+  a <- a - mean(a); b <- b - mean(b); observed <- cor(a, x)^2 - cor(b, x)^2
+  permuted <- replicate(n_draws, { s <- runif(length(a)) < 0.5; cor(ifelse(s, b, a), x)^2 - cor(ifelse(s, a, b), x)^2 })
+  c(difference = observed, p = (sum(abs(permuted) >= abs(observed) - 1e-12) + 1) / (n_draws + 1))
+}
+gfs_swap <- swap_test_mc(gfs1$ladder, gfs1$satisfaction, gfs1$log_gdp_ppp)
+gfs_rich <- gfs1 |> filter(gdp_ppp > 30000)
+gfs_swap_rich <- swap_test_mc(gfs_rich$ladder, gfs_rich$satisfaction, gfs_rich$log_gdp_ppp)
+gfs_poor <- gfs1 |> filter(gdp_ppp <= 30000)
+print(rbind(all = gfs_swap, rich = gfs_swap_rich)); print(round(rbind(rich = gfs_stats(gfs_rich), poor = gfs_stats(gfs_poor)), 3))
+# Income vs. region and HC3 slopes, for each measure and wave
+gfs_rows <- list(c("Ladder (0--10)", "ladder"), c("Life satisfaction (0--10)", "satisfaction"), c("Happiness (0--10)", "happy"), c("Satisfaction $-$ ladder", "question"))
+gfs_table <- bind_rows(lapply(list(gfs1, gfs2), function(d) bind_rows(lapply(gfs_rows, function(v) {
+  model <- lm(as.formula(paste(v[2], "~ log_gdp_ppp")), data = d); test <- coeftest(model, vcov = vcovHC(model, type = "HC3"))
+  lmg <- income_vs_region(d, v[2], "log_gdp_ppp", cv = TRUE)
+  data.frame(wave = d$wave[1], measure = v[1], variable = v[2], mean = mean(d[[v[2]]]), slope = test[2, 1], se = test[2, 2], p = test[2, 4], r2 = lmg$r2_income,
+             r2_region = lmg$r2_region, share_income = lmg$share_income, cv_income = lmg$cv_r2_income, cv_region = lmg$cv_r2_region) }))))
+print(gfs_table)
+gfs_table_tex <- gfs_table |> transmute(measure = paste0(measure, ifelse(wave == 2, " ", "")), mean = fmt2(mean), slope = with_stars(slope, p, 2), se = paste0("(", fmt2(se), ")"),
+                                        r2 = fmt2(r2), r2_region = fmt2(r2_region), share_income = fmt2(share_income), cv_income = fmt2(cv_income), cv_region = fmt2(cv_region))
+writeLines(c("\\begin{tabular}{lcccccccc}", "\\toprule",
+             "Measure & Mean & Slope on & s.e. & $R^2$ & $R^2$ & Share due & \\multicolumn{2}{c}{Cross-validated $R^2$} \\\\ \\cmidrule(lr){8-9}",
+             "& & $\\log_{10}$ GDP & (HC3) & income & region & to income & Income & Region \\\\", "\\midrule",
+             paste0("\\multicolumn{9}{l}{\\textit{Wave 1 (", min(gfs1$year), "--", max(gfs1$year), "), ", nrow(gfs1), " countries}} \\\\"),
+             apply(gfs_table_tex[gfs_table$wave == 1, ], 1, function(r) paste(paste(r, collapse = " & "), "\\\\")), "\\midrule",
+             paste0("\\multicolumn{9}{l}{\\textit{Wave 2 (", if (min(gfs2$year) == max(gfs2$year)) min(gfs2$year) else paste0(min(gfs2$year), "--", max(gfs2$year)), "), ", nrow(gfs2), " countries}} \\\\"),
+             apply(gfs_table_tex[gfs_table$wave == 2, ], 1, function(r) paste(paste(r, collapse = " & "), "\\\\")), "\\bottomrule", "\\end{tabular}"),
+           paste0(tables_folder, "gfs_jhs.tex"))
+for (s in names(gfs_main)) { add_number(paste0("gfs", camel(s)), gfs_main[s], 2); add_number(paste0("gfsLow", camel(s)), gfs_ci[1, s], 2); add_number(paste0("gfsHigh", camel(s)), gfs_ci[2, s], 2) }
+gfs_wave2 <- gfs_stats(gfs2); for (s in c("r2_ladder", "r2_satisfaction", "r2_diff", "slope_question")) add_number(paste0("gfsTwo", camel(s)), gfs_wave2[s], 2)
+add_p("pGFSSwap", gfs_swap["p"]); add_p("pGFSSwapRich", gfs_swap_rich["p"])
+add_number("nGFSRich", nrow(gfs_rich), 0); add_number("gfsRichRDiff", gfs_stats(gfs_rich)["r2_diff"], 2); add_number("gfsRichMeanQuestion", mean(gfs_rich$question), 2)
+add_number("gfsPoorMeanQuestion", mean(gfs_poor$question), 2); add_number("nGFSPoor", nrow(gfs_poor), 0)
+for (grp in c("Rich", "Poor")) { st <- gfs_stats(if (grp == "Rich") gfs_rich else gfs_poor)
+  add_number(paste0("gfs", grp, "RLadder"), st["r2_ladder"], 2); add_number(paste0("gfs", grp, "RSatisfaction"), st["r2_satisfaction"], 2) }
+add_number("gfsShareIncomeLadder", gfs_table$share_income[gfs_table$wave == 1 & gfs_table$variable == "ladder"], 2, percent = TRUE)
+add_number("gfsShareIncomeSatisfaction", gfs_table$share_income[gfs_table$wave == 1 & gfs_table$variable == "satisfaction"], 2, percent = TRUE)
+add_number("gfsRtwoRegionSatisfaction", gfs_table$r2_region[gfs_table$wave == 1 & gfs_table$variable == "satisfaction"], 2)
+add_number("gfsRtwoRegionLadder", gfs_table$r2_region[gfs_table$wave == 1 & gfs_table$variable == "ladder"], 2)
+add_p("pGFSSlopeQuestion", gfs_table$p[gfs_table$wave == 1 & gfs_table$variable == "question"])
+add_number("gfsWebShareTwo", mean(gfs$mode[gfs$wave == 2] == "CAWI", na.rm = TRUE), 2, percent = TRUE)
+for (c in c("EGY", "IND", "IDN", "PHL", "TZA", "USA", "SWE")) add_number(paste0("gfsQuestion", c), gfs1$question[gfs1$code == c], 1)
+
+## (c)-(d) Same countries in Gallup and the WVS/EVS: latest country-year observed by both surveys the same year (as in Section 4.2)
+gfs_common <- common |> filter(code %in% gfs1$code) |> group_by(code) |> slice_max(year, with_ties = FALSE) |> ungroup() |>
+  left_join(gfs1 |> select(code, ladder, satisfaction, question, log_gdp_gfs = log_gdp_ppp), by = "code")
+add_number("nGFSCommon", nrow(gfs_common), 0); add_number("yearsGFSCommon", paste0(min(gfs_common$year), "--", max(gfs_common$year)))
+gfs_common_stats <- function(d) {
+  r2 <- function(y, x) cor(y, x)^2
+  c(r2_gallup = r2(d$gallup, d$log_gdp_ppp), r2_wvs = r2(d$wvs, d$log_gdp_ppp), r2_gfs_ladder = r2(d$ladder, d$log_gdp_gfs), r2_gfs_satisfaction = r2(d$satisfaction, d$log_gdp_gfs),
+    share_r2_question = (r2(d$ladder, d$log_gdp_gfs) - r2(d$satisfaction, d$log_gdp_gfs)) / (r2(d$gallup, d$log_gdp_ppp) - r2(d$wvs, d$log_gdp_ppp)),
+    cor_gap_question = cor(d$gap, d$question), var_share_question = cov(d$gap, d$question) / var(d$gap),
+    slope_gap = unname(coef(lm(d$gap ~ d$log_gdp_ppp))[2]), mean_gap = mean(d$gap), cor_gallup_ladder = cor(d$gallup, d$ladder), cor_wvs_satisfaction = cor(d$wvs, d$satisfaction))
+}
+gfs_common_main <- gfs_common_stats(gfs_common)
+gfs_common_boot <- t(sapply(1:n_bootstrap, function(b) suppressWarnings(gfs_common_stats(gfs_common[sample.int(nrow(gfs_common), nrow(gfs_common), replace = TRUE), ]))))
+gfs_common_ci <- apply(gfs_common_boot, 2, quantile, c(0.025, 0.975), na.rm = TRUE)
+print(gfs_common |> select(code, year, gallup, wvs, gap, ladder, satisfaction, question)); print(round(rbind(gfs_common_main, gfs_common_ci), 3))
+for (s in names(gfs_common_main)) { pct <- s %in% c("share_r2_question", "var_share_question")
+  add_number(paste0("gfsCommon", camel(s)), gfs_common_main[s], 2, percent = pct)
+  add_number(paste0("gfsCommonLow", camel(s)), gfs_common_ci[1, s], 2, percent = pct); add_number(paste0("gfsCommonHigh", camel(s)), gfs_common_ci[2, s], 2, percent = pct) }
+# GFS vs. the survey experiment, in the countries covered by both (0-10 scales in both)
+gfs_fabre <- fabre_means(fabre) |> select(code, variant, mean) |> pivot_wider(names_from = variant, values_from = mean) |> mutate(question_fabre = wvs_0 - gallup_0) |>
+  inner_join(gfs1 |> select(code, question), by = "code")
+add_number("nGFSFabre", nrow(gfs_fabre), 0); add_number("gfsFabreMeanQuestion", mean(gfs_fabre$question), 2); add_number("fabreGFSMeanQuestion", mean(gfs_fabre$question_fabre), 2)
+add_number("listGFSFabre", paste(sort(country_of_iso3[gfs_fabre$code]), collapse = ", "))
+
+# Figure: GFS country means of the ladder and of life satisfaction vs. GDP, wave 1
+gfs_long <- gfs1 |> select(code, gdp_ppp, ladder, satisfaction) |> pivot_longer(c(ladder, satisfaction), names_to = "question", values_to = "mean") |>
+  mutate(question = c(ladder = "Ladder (0-10)", satisfaction = "Life satisfaction (0-10)")[question])
+p_gfs <- ggplot(gfs_long, aes(x = gdp_ppp, y = mean, color = question, shape = question, label = code)) + geom_point(size = 2.2) +
+  geom_smooth(method = "lm", se = FALSE, linewidth = 0.5, formula = y ~ x) + geom_text_repel(seed = 1, max.time = Inf, max.iter = 10000, size = 2, show.legend = FALSE, max.overlaps = 30) +
+  scale_x_log10(labels = scales::label_comma()) + scale_color_manual(values = c("#1f78b4", "#e6550d"), name = NULL) + scale_shape_manual(values = c(16, 17), name = NULL) +
+  labs(x = "GDP per capita, PPP (constant 2021 $, log scale)", y = "Mean answer, same respondents (GFS wave 1)") + theme_minimal() + theme(legend.position = "bottom")
+save_figure(p_gfs, "gfs_ladder_satisfaction_vs_gdp", width = 7, height = 4.5)
+write.csv(gfs_cm, paste0(tables_folder, "gfs_country_means.csv"), row.names = FALSE)
+assign(".Random.seed", saved_seed_gfs, envir = .GlobalEnv)
 
 
 ##### 4. Export numbers #####
