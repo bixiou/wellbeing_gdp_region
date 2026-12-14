@@ -1825,7 +1825,7 @@ observed_diff <- unname(coef(lm(gallup ~ log_gdp_ppp, common_latest))[2] - coef(
 pooled_rows <- c("is_ladder" = "Life evaluation (ladder) $\\times$ log GDP", "scale_1_10" = "Scale 1--10 $\\times$ log GDP", "src_wvs" = "WVS/EVS $\\times$ log GDP",
                  "src_gfs" = "GFS $\\times$ log GDP", "src_new" = "New survey $\\times$ log GDP")
 cell <- function(m, k) { ct <- coeftable(m); r <- paste0("lg:", k); if (!r %in% rownames(ct)) return(c("", "")) else c(with_stars(ct[r, 1], ct[r, 4], 2), paste0("(", fmt2(ct[r, 2]), ")")) }
-dec_cells <- function(m, s, pct = FALSE) { d <- pooled_decomposition(m); if (pct) paste0(round(100 * d[s]), "\\%") else fmt2(d[s]) }
+dec_cells <- function(m, s, pct = FALSE) { d <- pooled_decomposition(m); if (pct) sub("^-", "\\\\ensuremath{-}", paste0(round(100 * d[s]), "\\%")) else fmt2(d[s]) }
 lines <- c("\\begin{tabular}{lccc}", "\\toprule", "& (1) All sources & (2) Without new survey & (3) Without GFS \\\\", "\\midrule",
            unlist(lapply(names(pooled_rows), function(k) c(paste(paste(c(pooled_rows[k], sapply(pooled_models, function(m) cell(m, k)[1])), collapse = " & "), "\\\\"),
                                                            paste(paste(c("", sapply(pooled_models, function(m) cell(m, k)[2])), collapse = " & "), "\\\\[2pt]")))),
