@@ -40,7 +40,7 @@ The new country-level inference changes the interpretation of the experiment, an
 | a | Figure 5 band | Band now based on country-clustered standard errors. |
 | b | Gallup unweighted | See R1.2a. |
 | c | "Non-linearity" of regions | Rephrased in §2.3: region dummies let the fitted mean vary freely across regions. |
-| d | Trust/"closer to the truth" | §4.5 retitled "Sample representativeness and what each question measures"; new paragraph: ladder and life satisfaction as related but distinct concepts (Nilsson; Padgett; Lomas); "closer to the truth" removed. |
+| d | Trust/"closer to the truth" | §4.5 retitled "Sample representativeness"; "closer to the truth" removed; life evaluation and life satisfaction described as related but distinct concepts in §5.2 (Nilsson; Padgett) |
 
 ## Also changed
 
