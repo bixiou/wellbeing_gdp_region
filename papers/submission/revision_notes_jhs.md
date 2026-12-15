@@ -40,7 +40,7 @@ The new country-level inference changes the interpretation of the experiment, an
 | a | Figure 5 band | Band now based on country-clustered standard errors. |
 | b | Gallup unweighted | See R1.2a. |
 | c | "Non-linearity" of regions | Rephrased in §2.3: region dummies let the fitted mean vary freely across regions. |
-| d | Trust/"closer to the truth" | §4.5 retitled "Sample representativeness and what each question measures"; new paragraph: ladder and life satisfaction as related but distinct concepts (Nilsson; Padgett; Lomas); "closer to the truth" removed. |
+| d | Trust/"closer to the truth" | §4.5 retitled "Sample representativeness"; "closer to the truth" removed; life evaluation and life satisfaction described as related but distinct concepts in §5.2 (Nilsson; Padgett) |
 
 ## Also changed
 
@@ -51,3 +51,11 @@ The new country-level inference changes the interpretation of the experiment, an
 ## Length (limit: 10,000 words)
 
 Text ≈ 8,400 words (texcount-like count, excluding abstract, references and declarations); with captions, table notes and table contents: 10,375. The cuts made on 7 December (to 9,776 words including tables) were reverted on 10 December, as the limit applies to the text: the earlier estimate of ≈ 11,600 words was a rough count from the PDF that included table numbers and captions.
+
+## Round of 14 December 2026 (Adrien's inline comments)
+
+- New structure of Section 4: GFS first (same respondents, both questions), then the randomized experiment (simplified; details in Online Resource 1), then a pooled model of country means combining Gallup, WVS, GFS and the new survey (Table 7), then representativeness.
+- Pooled model (country and item fixed effects, log GDP interacted with question, scale and survey; country-clustered SEs, country bootstrap): life evaluation × log GDP = 0.96 (p < .001), scale −0.07 and WVS 0.10 (n.s.); implied Gallup − WVS gradient difference 0.94 (observed 0.95), 102% due to the question [58%; 190%]. Without the GFS, the attribution flips to the survey (−20% / 112%), and the Gallup World Poll evidence (Barrington-Leigh 2025) goes against the GFS: the conclusion is "the question accounts for a substantial part, shares uncertain".
+- Correlates extended to all WVS indicators and to Gallup: freedom of choice contributes 9–42 points of explained variance across WVS indicators (Shapley), but only 13 for Gallup's mean life evaluation (income 32, region 29).
+- Gallup rankings: Denmark (22 of the cells), Finland (21), Netherlands (20) most often at the top; Liberia 2019 has the highest share answering 10.
+- Length: 7,958 words of text (texcount), abstract 246 words.

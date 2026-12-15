@@ -50,6 +50,8 @@
 #        bootstrap standard errors of the R² tables, generalized additive models, exact sample counts.
 #    3.6 Global Flourishing Study (waves 1-2, 23 countries): ladder and life satisfaction asked to the same respondents; their relation with GDP,
 #        the satisfaction - ladder gap across countries, and comparison with Gallup and the WVS in the same countries.
+#    3.7 Pooled model of country means (Gallup, WVS, GFS, survey experiment): question, scale and survey effects on the income gradient; happiest
+#        countries in Gallup; other correlates for all indicators.
 # 4. Export of numbers used in the papers as LaTeX macros (../tables/main/numbers.tex).
 # =====================================================================================================
 
@@ -83,6 +85,8 @@ wmean <- function(x, w = rep(1, length(x))) { keep <- !is.na(x) & !is.na(w); sum
 #' @param digits Number of digits for rounding.
 #' @param percent If TRUE, value is multiplied by 100 and rounded (without the % sign).
 add_number <- function(name, value, digits = 2, percent = FALSE) {
+  # Shares and R² between -1.5 and 1.5 are also exported in percent, as \<name>Percent (e.g. \gfsRLadderPercent), for the text
+  if (is.numeric(value) && !percent && length(value) == 1 && !is.na(value) && abs(value) <= 1.5) numbers[[paste0(name, "Percent")]] <<- latex_minus(format(round(100 * value)))
   if (is.numeric(value)) value <- if (percent) format(round(100 * value, max(0, digits - 2)), nsmall = max(0, digits - 2)) else format(round(value, digits), nsmall = digits, big.mark = ",")
   numbers[[name]] <<- latex_minus(trimws(as.character(value)))
 }
@@ -380,9 +384,12 @@ add_number("nEVSSameYearWVS", nrow(joint_new |> filter(study == "EVS") |> distin
 wellbeing_variables <- c("happy", "very_happy", "very_unhappy", "very_happy_minus_very_unhappy", "happiness_mean", "satisfied_mean", "satisfied", "happiness_layard")
 satisfaction_variables <- c("satisfied", "very_satisfied", "extremely_satisfied", "completely_satisfied", "unsatisfied", "dissatisfied", "satisfied_mean")
 wellbeing_names <- c("happy" = "Happy", "very_happy" = "Very Happy", "very_unhappy" = "Very Unhappy", "very_happy_minus_very_unhappy" = "V. Happy -- V. Unhappy",
-                     "happiness_mean" = "Happiness (mean)", "satisfied_mean" = "Satisfaction (mean)", "satisfied" = "Satisfied", "happiness_layard" = "Happy + Satisfied",
+                     "happiness_mean" = "Happiness (mean)", "satisfied_mean" = "Life satisfaction (mean)", "satisfied" = "Satisfied", "happiness_layard" = "Happy + Satisfied",
                      "very_satisfied" = "Very satisfied (8--10)", "extremely_satisfied" = "Extremely satisfied (9--10)", "completely_satisfied" = "Completely satisfied (10)",
                      "unsatisfied" = "Unsatisfied (0/1--4)", "dissatisfied" = "Dissatisfied (0/1--2)", "low_satisfaction" = "Below 60\\% of mean satisfaction")
+#' Labels of the Gallup indicators (life evaluation: Cantril ladder, 0--10)
+gallup_names <- c("satisfied_mean" = "Life evaluation (mean)", "satisfied" = "Life evaluation 6--10", "very_satisfied" = "Life evaluation 8--10", "extremely_satisfied" = "Life evaluation 9--10",
+                  "completely_satisfied" = "Life evaluation 10", "unsatisfied" = "Life evaluation 0--4", "dissatisfied" = "Life evaluation 0--2")
 
 wvs_cy <- wvs |> group_by(code, year, wave, study) |> summarise( # one observation per survey (EVS and WVS surveys of the same country-year are both kept)
   n = n(),
@@ -619,15 +626,15 @@ main_results <- results |> filter(spec == "wvs", indicator %in% wellbeing_variab
 best_income <- main_results |> group_by(income) |> summarise(r2 = mean(r2_income)) |> slice_max(r2) |> pull(income)
 
 #' Table indicators x income variables of a statistic, with a Region column, mean and max rows
-#' @param res Results (one spec). @param stat Statistic column (e.g. "r2_income"). @param region_stat Optional statistic for the Region column.
+#' @param res Results (one spec). @param stat Statistic column (e.g. "r2_income"). @param region_stat Optional statistic for the Region column. @param names Labels of the indicators.
 #' @return Data frame ready for write_latex_table.
-table_indicator_income <- function(res, stat, region_stat = NULL, indicators = wellbeing_variables) {
+table_indicator_income <- function(res, stat, region_stat = NULL, indicators = wellbeing_variables, names = wellbeing_names) {
   wide <- res |> select(indicator, income, value = all_of(stat)) |> pivot_wider(names_from = income, values_from = value)
   wide <- wide[match(indicators, wide$indicator), c("indicator", income_variables)]
   if (!is.null(region_stat)) wide$region <- res[[region_stat]][match(wide$indicator, res$indicator)]
   numeric <- wide[, -1]
   out <- rbind(wide, data.frame(indicator = "Mean", t(colMeans(numeric))), data.frame(indicator = "Max", t(apply(numeric, 2, max))))
-  out$indicator <- ifelse(out$indicator %in% names(wellbeing_names), wellbeing_names[out$indicator], out$indicator)
+  out$indicator <- ifelse(out$indicator %in% names(names), names[out$indicator], out$indicator)
   return(out)
 }
 income_header <- "Well-being indicator & \\multicolumn{2}{c}{log GDP p.c.} & Sextile & \\multicolumn{4}{c}{Income cluster} \\\\ & PPP & nominal & PPP & $k$=5 PPP & $k$=6 PPP & $k$=7 PPP & $k$=7 nominal"
@@ -645,9 +652,9 @@ write_latex_table(tab_r2, "r2_income.tex", header = paste(income_header, "& Regi
 tab_share <- table_indicator_income(main_results, "share_income")
 write_latex_table(tab_share, "share_income.tex", bold = bold_above(tab_share, rows = seq_along(wellbeing_variables)), header = income_header, midrule_before = length(wellbeing_variables) + 1)
 gallup_last_results <- results |> filter(spec == "gallup_last")
-tab_share_gallup <- table_indicator_income(gallup_last_results, "share_income", indicators = satisfaction_variables)
+tab_share_gallup <- table_indicator_income(gallup_last_results, "share_income", indicators = satisfaction_variables, names = gallup_names)
 write_latex_table(tab_share_gallup, "share_income_gallup.tex", bold = bold_above(tab_share_gallup, rows = seq_along(satisfaction_variables)), header = income_header, midrule_before = length(satisfaction_variables) + 1)
-write_latex_table(table_indicator_income(gallup_last_results, "r2_income", "r2_region", indicators = satisfaction_variables), "r2_income_gallup.tex", header = paste(income_header, "& Region"), midrule_before = length(satisfaction_variables) + 1, align = "lcccccccc")
+write_latex_table(table_indicator_income(gallup_last_results, "r2_income", "r2_region", indicators = satisfaction_variables, names = gallup_names), "r2_income_gallup.tex", header = paste(income_header, "& Region"), midrule_before = length(satisfaction_variables) + 1, align = "lcccccccc")
 
 robustness <- results |> filter(spec != "wvs_satisfaction", indicator != "low_satisfaction") |> group_by(spec) |>
   summarise(n = max(n), n_countries = max(n_countries), r2_income_ppp = mean(r2_income[income == "log_gdp_ppp"]), r2_income_best = mean(r2_income[income == best_income]),
@@ -782,9 +789,9 @@ slope_of <- function(df, y, data_name) {
 }
 slopes <- bind_rows(lapply(wellbeing_variables, function(y) slope_of(wvs_main, y, "WVS")), lapply(satisfaction_variables, function(y) slope_of(gallup_main, y, "Gallup")))
 write.csv(slopes, paste0(tables_folder, "slopes.csv"), row.names = FALSE)
-write_latex_table(slopes |> transmute(data, indicator = wellbeing_names[indicator], slope, se, p_value, r2, n = as.character(n)), "slopes.tex", digits = 3,
+write_latex_table(slopes |> transmute(data, indicator = ifelse(data == "Gallup", gallup_names[indicator], wellbeing_names[indicator]), slope, se, p_value, r2, n = as.character(n)), "slopes.tex", digits = 3,
                   header = "Data & Indicator & Slope & s.e. & $p$-value & $R^2$ & Obs.", align = "llccccc", midrule_before = length(wellbeing_variables) + 1)
-write_regression_table(lapply(c("WVS", "Gallup"), function(d) slopes |> filter(data == d) |> transmute(label = wellbeing_names[indicator], coef = slope, se, p = p_value, r2, n)), "slopes_joep.tex",
+write_regression_table(lapply(c("WVS", "Gallup"), function(d) slopes |> filter(data == d) |> transmute(label = if (d == "Gallup") gallup_names[indicator] else wellbeing_names[indicator], coef = slope, se, p = p_value, r2, n)), "slopes_joep.tex",
                        regressor = "$\\log_{10}$ GDP p.c. (PPP)", panel_titles = c("Panel A: WVS/EVS, 1981--2023", "Panel B: Gallup World Poll, 2006--2023")) # Journal of Economic Psychology format
 add_number("slopeVeryHappy", slopes$slope[slopes$data == "WVS" & slopes$indicator == "very_happy"], 3)
 add_p("pVeryHappy", slopes$p_value[slopes$data == "WVS" & slopes$indicator == "very_happy"])
@@ -941,8 +948,8 @@ kgz <- wvs_main |> filter(code == "KGZ", year == 2020) # example for the conclus
 add_number("veryHappyKGZ", kgz$very_happy[1], 2, percent = TRUE); add_number("satisfactionKGZ", kgz$satisfied_mean[1], 1); add_number("gdpKGZ", round(kgz$gdp_ppp[1], -2), 0)
 add_number("maxVeryHappyIsKGZ", as.numeric(which.max(wvs_main$very_happy) == which(wvs_main$code == "KGZ" & wvs_main$year == 2020)[1]), 0)
 add_number("veryUnhappyEGY", wvs_main$very_unhappy[wvs_main$code == "EGY" & wvs_main$year == 2013][1], 2, percent = TRUE)
-scatter_wellbeing(gallup_main |> filter(year == last_year), "satisfied_mean", "gallup_ladder_mean_vs_gdp_ppp", label_year = FALSE, y_label = "Ladder (mean), Gallup, last year available")
-scatter_wellbeing(whr_main |> filter(year == 2025), "satisfied_mean", "whr2025_ladder_vs_gdp_ppp", label_year = FALSE, y_label = "Ladder (mean), WHR 2023-2025")
+scatter_wellbeing(gallup_main |> filter(year == last_year), "satisfied_mean", "gallup_ladder_mean_vs_gdp_ppp", label_year = FALSE, y_label = "Life evaluation (mean), Gallup, last year available")
+scatter_wellbeing(whr_main |> filter(year == 2025), "satisfied_mean", "whr2025_ladder_vs_gdp_ppp", label_year = FALSE, y_label = "Life evaluation (mean), WHR 2023-2025")
 scatter_wellbeing(wvs_main |> filter(wave == 7), "happy", "wvs_happy_vs_gdp_wave7_weighted", x_var = "gdp", size_pop = TRUE) # as in the presentation: wave 7, nominal GDP, population-weighted
 p_happy_satisfied <- ggplot(wvs_main, aes(x = satisfied, y = happy, color = region, shape = region)) + geom_point() + scale_color_manual(values = region_colors) + scale_shape_manual(values = region_shapes) +
   labs(x = "Satisfied (share 6-10)", y = "Happy (share quite or very happy)", color = NULL, shape = NULL) + theme_minimal() + theme(legend.position = "bottom")
@@ -960,11 +967,11 @@ fabre_models <- list(
   "Answer (0-10 equiv.) " = feols(well_being_0_10 ~ ladder * income_quartile + scale_1_10 | code, data = fabre, weights = ~weight, vcov = "hetero"),
   "Answer (0-10 equiv.)  " = feols(well_being_0_10 ~ income_quartile * ladder * scale_1_10 | code, data = fabre, weights = ~weight, vcov = "hetero"))
 etable(fabre_models, tex = TRUE, float = FALSE, file = paste0(tables_folder, "fabre_regressions.tex"), replace = TRUE, fitstat = ~ n + r2,
-       dict = c(ladder = "Ladder wording (Gallup)", scale_1_10 = "Scale 1--10", income_quartile = "Income quartile (1--4)", code = "Country", well_being = "Answer", well_being_0_10 = "Answer (0--10 equiv.)", satisfied = "Satisfied (6+)"),
+       dict = c(ladder = "Life evaluation (Gallup wording)", scale_1_10 = "Scale 1--10", income_quartile = "Income quartile (1--4)", code = "Country", well_being = "Answer", well_being_0_10 = "Answer (0--10 equiv.)", satisfied = "Satisfied (6+)"),
        depvar = TRUE, digits = 3, signif.code = c("***" = 0.001, "**" = 0.01, "*" = 0.05)) # Journal of Economic Psychology convention
 # Journal of Economic Psychology version: booktabs style, 3-digit R², proper minus signs (convention * p<.05 ** p<.01 *** p<.001 stated in the table note)
 etable(fabre_models, tex = TRUE, float = FALSE, file = paste0(tables_folder, "fabre_regressions_joep.tex"), replace = TRUE, fitstat = ~ n + r2,
-       dict = c(ladder = "Ladder wording (Gallup)", scale_1_10 = "Scale 1--10", income_quartile = "Income quartile (1--4)", code = "Country", well_being = "Answer", well_being_0_10 = "Answer (0--10 equiv.)", satisfied = "Satisfied (6+)"),
+       dict = c(ladder = "Life evaluation (Gallup wording)", scale_1_10 = "Scale 1--10", income_quartile = "Income quartile (1--4)", code = "Country", well_being = "Answer", well_being_0_10 = "Answer (0--10 equiv.)", satisfied = "Satisfied (6+)"),
        depvar = TRUE, digits = 3, digits.stats = 3, style.tex = style.tex("aer"), signif.code = c("***" = 0.001, "**" = 0.01, "*" = 0.05))
 writeLines(gsub("(^|[ (])-([0-9])", "\\1$-$\\2", readLines(paste0(tables_folder, "fabre_regressions_joep.tex"))), paste0(tables_folder, "fabre_regressions_joep.tex"))
 print(etable(fabre_models))
@@ -1099,16 +1106,16 @@ country_table <- decomp$table |> left_join(wvs_year, by = "code") |> left_join(g
 write.csv(country_table, paste0(tables_folder, "decomposition_by_country.csv"), row.names = FALSE)
 write_latex_table(country_table |> transmute(country, years = paste0(year_wvs, if_else(year_gallup != year_wvs, paste0(" (", year_gallup, ")"), "")), wvs_mode, gallup_mean, wvs_mean, gap,
                                              mean_gallup_0, mean_wvs_1, question, residual),
-                  "decomposition_by_country.tex", header = "Country & Year WVS/EVS (Gallup) & Survey: mode & Gallup & WVS/EVS & Gap $D$ & Ladder 0--10 & Satisf. 1--10 & Question effect $Q$ & Residual $R$ \\\\ & & & (1) & (2) & (2)$-$(1) & (3) & (4) & (4)$-$(3) & $D-Q$",
+                  "decomposition_by_country.tex", header = "Country & Year WVS/EVS (Gallup) & Survey: mode & Gallup & WVS/EVS & Gap $D$ & Eval. 0--10 & Satisf. 1--10 & Question effect $Q$ & Residual $R$ \\\\ & & & (1) & (2) & (2)$-$(1) & (3) & (4) & (4)$-$(3) & $D-Q$",
                   align = "lllccccccc")
 #' Point estimate of a decomposition statistic and its bootstrap 95% CI, formatted for LaTeX
 #' @param s Statistic name. @param digits Digits. @return Character vector: estimate, CI.
 fmt_estimate_ci <- function(s, digits = 2) { f <- function(v) latex_minus(formatC(v, format = "f", digits = digits)); c(f(decomp$stats[s]), paste0("[", f(decomp_ci[1, s]), "; ", f(decomp_ci[2, s]), "]")) }
-summary_rows <- c("Mean gap $D$ (WVS $-$ Gallup)" = "mean_gap", "Mean question effect $Q$ (satisfaction 1--10 $-$ ladder 0--10)" = "mean_question", "Mean residual $R = D - Q$ (samples, mode, context)" = "mean_residual",
+summary_rows <- c("Mean gap $D$ (WVS $-$ Gallup)" = "mean_gap", "Mean question effect $Q$ (life satisfaction 1--10 $-$ life evaluation 0--10)" = "mean_question", "Mean residual $R = D - Q$ (samples, mode, context)" = "mean_residual",
                   "Share of mean gap due to question ($\\bar Q/\\bar D$)" = "share_level_question", "Share of gross level difference due to question ($|\\bar Q|/(|\\bar Q|+|\\bar R|)$)" = "share_abs_question",
                   "Share of cross-country variance of $D$ due to $Q$ ($\\mathrm{cov}(D,Q)/\\mathrm{var}(D)$)" = "var_share_question", "Correlation between $D$ and $Q$" = "cor_gap_question",
                   "Mean absolute gap $|D|$" = "mean_abs_gap", "Mean absolute residual $|R|$" = "mean_abs_residual",
-                  "Mean gap, share satisfied (6+)" = "mean_gap_sat", "Mean question effect, share satisfied (6+)" = "mean_question_sat", "Variance share due to $Q$, share satisfied" = "var_share_question_sat")
+                  "Mean gap, share answering 6--10" = "mean_gap_sat", "Mean question effect, share answering 6--10" = "mean_question_sat", "Variance share due to $Q$, share answering 6--10" = "var_share_question_sat")
 decomp_summary <- data.frame(statistic = names(summary_rows), t(sapply(summary_rows, fmt_estimate_ci)), row.names = NULL)
 write_latex_table(decomp_summary, "decomposition_summary.tex", header = "Statistic & Estimate & 95\\% bootstrap CI", align = "lcc", midrule_before = c(4, 6, 10))
 for (s in names(decomp$stats)) add_number(paste0("decomp", gsub("[^A-Za-z]", "", tools::toTitleCase(gsub("_", " ", s)))), decomp$stats[s], 2)
@@ -1138,10 +1145,10 @@ add_number("shareLevelQuestionSameYear", decomp_same_year["share_level_question"
 
 # Income gradient across the 10 countries: past data (Gallup, WVS/EVS, same year) vs. new data (Fabre 2025, 4 variants)
 ten <- decomp$table |> mutate(region = region5_of(code)) # GDP (log_gdp_past, log_gdp_2025) already joined in decomposition()
-ten_series <- list(c("Gallup (ladder 0--10)", "gallup_mean", "log_gdp_past", "r2_gallup"), c("WVS/EVS (satisfaction 1--10)", "wvs_mean", "log_gdp_past", "r2_wvs"),
-                   c("\\newsurvey: ladder 0--10", "mean_gallup_0", "log_gdp_2025", "r2_fabre_ladder"), c("\\newsurvey: ladder 1--10", "mean_gallup_1", "log_gdp_2025", NA),
-                   c("\\newsurvey: satisfaction 0--10", "mean_wvs_0", "log_gdp_2025", NA), c("\\newsurvey: satisfaction 1--10", "mean_wvs_1", "log_gdp_2025", "r2_fabre_satisfaction"),
-                   c("\\newsurvey: ladder, both scales", "mean_ladder", "log_gdp_2025", "r2_fabre_ladder_pooled"), c("\\newsurvey: satisfaction, both scales", "mean_satisfaction", "log_gdp_2025", "r2_fabre_satisfaction_pooled"),
+ten_series <- list(c("Gallup (life evaluation 0--10)", "gallup_mean", "log_gdp_past", "r2_gallup"), c("WVS/EVS (life satisfaction 1--10)", "wvs_mean", "log_gdp_past", "r2_wvs"),
+                   c("\\newsurvey: life evaluation 0--10", "mean_gallup_0", "log_gdp_2025", "r2_fabre_ladder"), c("\\newsurvey: life evaluation 1--10", "mean_gallup_1", "log_gdp_2025", NA),
+                   c("\\newsurvey: life satisfaction 0--10", "mean_wvs_0", "log_gdp_2025", NA), c("\\newsurvey: life satisfaction 1--10", "mean_wvs_1", "log_gdp_2025", "r2_fabre_satisfaction"),
+                   c("\\newsurvey: life evaluation, both scales", "mean_ladder", "log_gdp_2025", "r2_fabre_ladder_pooled"), c("\\newsurvey: life satisfaction, both scales", "mean_satisfaction", "log_gdp_2025", "r2_fabre_satisfaction_pooled"),
                    c("\\newsurvey: all four variants", "mean_all", "log_gdp_2025", "r2_fabre_all"))
 ten_table <- bind_rows(lapply(ten_series, function(v) {
   model <- lm(as.formula(paste(v[2], "~", v[3])), data = ten)
@@ -1150,7 +1157,7 @@ ten_table <- bind_rows(lapply(ten_series, function(v) {
   data.frame(series = v[1], r2_income = lmg$r2_income, r2_ci = ci, slope = coef(model)[2], se = sqrt(vcovHC(model, type = "HC1")[2, 2]), r2_region = lmg$r2_region, share_income = lmg$share_income) }))
 print(ten_table)
 fabre_scatter <- fabre_means(fabre) |> left_join(gdp_ten, by = "code") |>
-  mutate(wording = ifelse(grepl("gallup", variant), "Ladder (Gallup wording)", "Satisfaction (WVS wording)"), scale = ifelse(grepl("_0$", variant), "0-10", "1-10"))
+  mutate(wording = ifelse(grepl("gallup", variant), "Life evaluation (Gallup wording)", "Life satisfaction (WVS wording)"), scale = ifelse(grepl("_0$", variant), "0-10", "1-10"))
 p_fabre_scatter <- ggplot(fabre_scatter, aes(x = 10^log_gdp_2025, y = mean, color = wording, shape = scale, label = code)) + geom_point(size = 2.5) +
   geom_smooth(aes(group = interaction(wording, scale), linetype = scale), method = "lm", se = FALSE, linewidth = 0.4, formula = y ~ x) +
   geom_text_repel(seed = 1, max.time = Inf, max.iter = 10000, size = 2, show.legend = FALSE, max.overlaps = 30) + scale_x_log10(labels = scales::label_comma()) +
@@ -1168,7 +1175,7 @@ ten_number <- function(x) latex_minus(formatC(x, format = "f", digits = 2))
 writeLines(c("\\begin{tabular}{lccccccccc}", "\\toprule",
              "& \\multicolumn{2}{c}{Past data} & \\multicolumn{7}{c}{\\newsurvey} \\\\ \\cmidrule(lr){2-3} \\cmidrule(lr){4-10}",
              ten_row("Data", c("Gallup", "WVS/EVS", rep("", 7))),
-             ten_row("Question", break_header(c("Ladder 0--10", "Satisfaction 1--10", "Ladder 0--10", "Ladder 1--10", "Satisfaction 0--10", "Satisfaction 1--10", "Ladder (both scales)", "Satisfaction (both scales)", "All four variants"))),
+             ten_row("Question", break_header(c("Eval. (0--10)", "Satisf. (1--10)", "Eval. (0--10)", "Eval. (1--10)", "Satisf. (0--10)", "Satisf. (1--10)", "Eval. (both scales)", "Satisf. (both scales)", "All four variants"))),
              ten_row("", paste0("(", 1:9, ")")), "\\midrule",
              ten_row("$\\log_{10}$ GDP p.c. (PPP)", with_stars(ten_table$slope, ten_p, 2)), ten_row("", paste0("(", formatC(ten_table$se, format = "f", digits = 2), ")")),
              ten_row("Observations (countries)", rep(nrow(ten), 9)), ten_row("$R^2$", ten_number(ten_table$r2_income)), ten_row("95\\% CI of $R^2$", gsub("; ", ";\\\\\\\\", paste0("\\makecell{", ten_table$r2_ci, "}"))),
@@ -1209,7 +1216,7 @@ p_decomp <- ggplot(decomp_long, aes(x = value, y = country, fill = name)) + geom
 save_figure(p_decomp, "decomposition_by_country", width = 7.5, height = 4.5)
 
 # Figure: mean answer by variant and country
-fabre_plot <- fabre_means(fabre) |> mutate(country = country_of_iso3[code], variant = c("gallup_0" = "Ladder 0-10", "gallup_1" = "Ladder 1-10", "wvs_0" = "Satisfaction 0-10", "wvs_1" = "Satisfaction 1-10")[variant])
+fabre_plot <- fabre_means(fabre) |> mutate(country = country_of_iso3[code], variant = c("gallup_0" = "Life evaluation 0-10", "gallup_1" = "Life evaluation 1-10", "wvs_0" = "Life satisfaction 0-10", "wvs_1" = "Life satisfaction 1-10")[variant])
 p_variants <- ggplot(fabre_plot, aes(x = mean, y = reorder(country, mean), color = variant, shape = variant)) + geom_point(size = 2.5) +
   scale_color_manual(values = c("#1f78b4", "#a6cee3", "#e6550d", "#fdae6b"), name = NULL) + scale_shape_manual(values = c(16, 1, 17, 2), name = NULL) +
   labs(x = "Mean answer (native scale)", y = NULL) + theme_minimal() + theme(legend.position = "bottom")
@@ -1246,7 +1253,7 @@ gap_grid <- gap_grid |> mutate(gdp_ppp = 10^log_gdp_ppp, fit = as.vector(gap_X %
 p_common <- ggplot(common, aes(x = gdp_ppp, y = gap)) + geom_hline(yintercept = 0, color = "grey") + geom_point(aes(color = region, shape = region)) +
   geom_ribbon(data = gap_grid, aes(x = gdp_ppp, ymin = low, ymax = high), inherit.aes = FALSE, alpha = 0.2) + geom_line(data = gap_grid, aes(x = gdp_ppp, y = fit), inherit.aes = FALSE, linewidth = 0.5) + geom_text_repel(seed = 1, max.time = Inf, max.iter = 10000, aes(color = region, label = paste0(code, substr(year, 3, 4))), size = 1.8, show.legend = FALSE, max.overlaps = 20) +
   scale_x_log10(labels = scales::label_comma()) + scale_color_manual(values = region_colors) + scale_shape_manual(values = region_shapes) +
-  labs(x = "GDP per capita, PPP (constant 2021 $, log scale)", y = "WVS satisfaction minus Gallup ladder", color = NULL, shape = NULL) +
+  labs(x = "GDP per capita, PPP (constant 2021 $, log scale)", y = "WVS life satisfaction minus Gallup life evaluation", color = NULL, shape = NULL) +
   theme_minimal() + theme(legend.position = "bottom", text = element_text(size = 9))
 save_figure(p_common, "gap_gallup_wvs_vs_gdp", width = 7, height = 4.5)
 
@@ -1388,7 +1395,7 @@ loo_ten <- bind_rows(data.frame(excluded = "None (ten countries)", t(decomp$stat
 print(loo_ten)
 write_latex_table(loo_ten, "ten_countries_loo.tex", align = "lccccccccccc", midrule_before = 2,
                   header = paste("Country excluded & \\multicolumn{4}{c}{$R^2$ of log GDP} & Share of & \\multicolumn{4}{c}{Slope on $\\log_{10}$ GDP} & \\multicolumn{2}{c}{Levels} \\\\ \\cmidrule(lr){2-5} \\cmidrule(lr){7-10} \\cmidrule(lr){11-12}",
-                                 "& Gallup & WVS & Ladder & Satisf. & $R^2$ gap due & Gallup & WVS & Ladder & Satisf. & $\\bar Q$ & $\\bar R$ \\\\ & & & (2025) & (2025) & to wording (\\%) & & & (2025) & (2025) & &"))
+                                 "& Gallup & WVS & Eval. & Satisf. & $R^2$ gap due & Gallup & WVS & Eval. & Satisf. & $\\bar Q$ & $\\bar R$ \\\\ & & & (2025) & (2025) & to wording (\\%) & & & (2025) & (2025) & &"))
 loo_only <- loo_ten[-1, ]
 add_number("looShareWordingMin", min(loo_only$share_r2_wording_pooled), 0); add_number("looShareWordingMax", max(loo_only$share_r2_wording_pooled), 0)
 add_number("looShareWordingMinCountry", loo_only$excluded[which.min(loo_only$share_r2_wording_pooled)]); add_number("looShareWordingMaxCountry", loo_only$excluded[which.max(loo_only$share_r2_wording_pooled)])
@@ -1439,17 +1446,17 @@ for (s in rownames(slope_differences)) add_p(paste0("pSlopeDiffHC", camel(s)), s
 
 # Key contrasts of the ten-country comparison with three confidence intervals (respondents, countries, both resampled)
 contrasts <- c("$R^2$: Gallup $-$ WVS/EVS (past data)" = "r2_diff_past",
-               "$R^2$: ladder 0--10 $-$ satisfaction 1--10 (2025)" = "r2_diff_fabre",
-               "$R^2$: ladder $-$ satisfaction, both scales (2025)" = "r2_diff_fabre_pooled",
-               "$R^2$: ladder $-$ satisfaction, 0--10 scale (2025)" = "r2_diff_fabre_zero_ten",
-               "$R^2$: ladder $-$ satisfaction, 1--10 scale (2025)" = "r2_diff_fabre_one_ten",
+               "$R^2$: life evaluation 0--10 $-$ life satisfaction 1--10 (2025)" = "r2_diff_fabre",
+               "$R^2$: life evaluation $-$ life satisfaction, both scales (2025)" = "r2_diff_fabre_pooled",
+               "$R^2$: life evaluation $-$ life satisfaction, 0--10 scale (2025)" = "r2_diff_fabre_zero_ten",
+               "$R^2$: life evaluation $-$ life satisfaction, 1--10 scale (2025)" = "r2_diff_fabre_one_ten",
                "$R^2$: wording $\\times$ scale interaction (2025)" = "r2_wording_x_scale",
                "Share of the $R^2$ gap reproduced by wording (both scales)" = "share_r2_wording_pooled",
                "Share of the $R^2$ gap reproduced by wording (original variants)" = "share_r2_wording",
                "Slope: Gallup $-$ WVS/EVS (past data)" = "slope_diff_past",
-               "Slope: ladder $-$ satisfaction, both scales (2025)" = "slope_diff_fabre_pooled",
-               "Slope: Gallup $-$ ladder 0--10 (same question)" = "slope_diff_gallup_fabre_ladder",
-               "Slope: WVS/EVS $-$ satisfaction 1--10 (same question)" = "slope_diff_wvs_fabre_satisfaction",
+               "Slope: life evaluation $-$ life satisfaction, both scales (2025)" = "slope_diff_fabre_pooled",
+               "Slope: Gallup $-$ life evaluation 0--10 (same question)" = "slope_diff_gallup_fabre_ladder",
+               "Slope: WVS/EVS $-$ life satisfaction 1--10 (same question)" = "slope_diff_wvs_fabre_satisfaction",
                "Mean question effect $\\bar Q$ (points)" = "mean_question", "Mean residual $\\bar R$ (points)" = "mean_residual")
 swap_p <- c(r2_diff_fabre = swap_tests["original", "p"], r2_diff_fabre_pooled = swap_tests["pooled", "p"], r2_diff_fabre_zero_ten = swap_tests["scale_zero_ten", "p"], r2_diff_fabre_one_ten = swap_tests["scale_one_ten", "p"])
 contrast_table <- data.frame(contrast = names(contrasts), estimate = fmt2(decomp$stats[contrasts]),
@@ -1473,7 +1480,7 @@ ci_cell <- function(ci) paste0("\\makecell{[", fmt2(ci[1]), ";\\\\", fmt2(ci[2])
 writeLines(c("\\begin{tabular}{lccccccccc}", "\\toprule",
              "& \\multicolumn{2}{c}{Past data} & \\multicolumn{7}{c}{\\newsurvey} \\\\ \\cmidrule(lr){2-3} \\cmidrule(lr){4-10}",
              ten_row("Data", c("Gallup", "WVS/EVS", rep("", 7))),
-             ten_row("Question", break_header(c("Ladder 0--10", "Satisfaction 1--10", "Ladder 0--10", "Ladder 1--10", "Satisfaction 0--10", "Satisfaction 1--10", "Ladder (both scales)", "Satisfaction (both scales)", "All four variants"))),
+             ten_row("Question", break_header(c("Eval. (0--10)", "Satisf. (1--10)", "Eval. (0--10)", "Eval. (1--10)", "Satisf. (0--10)", "Satisf. (1--10)", "Eval. (both scales)", "Satisf. (both scales)", "All four variants"))),
              ten_row("", paste0("(", 1:9, ")")), "\\midrule",
              ten_row("$\\log_{10}$ GDP p.c. (PPP)", with_stars(ten_table$slope, ten_hc3[, "p_hc3"], 2)), ten_row("", paste0("(", formatC(ten_hc3[, "se_hc3"], format = "f", digits = 2), ")")),
              ten_row("Observations (countries)", rep(nrow(ten), 9)), ten_row("$R^2$", ten_number(ten_table$r2_income)),
@@ -1569,7 +1576,7 @@ n_se_wvs <- length(wellbeing_variables) + 1; n_se_gallup <- length(satisfaction_
 write_table_se(tab_r2, se_layout(se_wvs, "r2_income", wellbeing_variables, "r2_region"), "r2_income_jhs.tex", paste(income_header, "& Region"), n_se_wvs, length(wellbeing_variables) + 1)
 write_table_se(tab_share, se_layout(se_wvs, "share_income", wellbeing_variables), "share_income_jhs.tex", income_header, n_se_wvs, length(wellbeing_variables) + 1)
 write_table_se(tab_share_gallup, se_layout(se_gallup, "share_income", satisfaction_variables), "share_income_gallup_jhs.tex", income_header, n_se_gallup, length(satisfaction_variables) + 1)
-write_table_se(table_indicator_income(gallup_last_results, "r2_income", "r2_region", indicators = satisfaction_variables), se_layout(se_gallup, "r2_income", satisfaction_variables, "r2_region"),
+write_table_se(table_indicator_income(gallup_last_results, "r2_income", "r2_region", indicators = satisfaction_variables, names = gallup_names), se_layout(se_gallup, "r2_income", satisfaction_variables, "r2_region"),
                "r2_income_gallup_jhs.tex", paste(income_header, "& Region"), n_se_gallup, length(satisfaction_variables) + 1)
 # Share of the WVS indicator x income-measure combinations for which the share due to income is significantly below 0.5 (two standard errors)
 share_se_cells <- main_results |> select(indicator, income, share_income) |> inner_join(se_wvs |> select(indicator, income, se = share_income), by = c("indicator", "income"))
@@ -1603,7 +1610,7 @@ gam_table <- bind_rows(lapply(wellbeing_variables, function(y) gam_comparison(wv
 gam_table$share_income_linear <- results$share_income[match(paste(c(rep("wvs", 8), rep("gallup_last", 3), "gallup", "whr_2025"), gam_table$indicator, "log_gdp_ppp"), paste(results$spec, results$indicator, results$income))] # linear LMG share of the main analysis
 print(gam_table)
 write.csv(gam_table, paste0(tables_folder, "gam.csv"), row.names = FALSE)
-gam_latex <- gam_table |> transmute(data, indicator = ifelse(data == "WVS/EVS", wellbeing_names[indicator], c(satisfied_mean = "Ladder (mean)", satisfied = "Ladder 6--10", unsatisfied = "Ladder 0--4")[indicator]),
+gam_latex <- gam_table |> transmute(data, indicator = ifelse(data == "WVS/EVS", wellbeing_names[indicator], gallup_names[indicator]),
                                     n = as.character(n), r2_linear, r2_gam, edf, r2_region, share_income_linear, share_income_gam, cv_linear, cv_gam, cv_region)
 write_latex_table(gam_latex, "gam_jhs.tex", align = "llcccccccccc", midrule_before = c(9, 12),
                   header = "Data & Indicator & Obs. & \\multicolumn{4}{c}{In-sample $R^2$} & \\multicolumn{2}{c}{Share due to income} & \\multicolumn{3}{c}{Cross-validated $R^2$} \\\\ \\cmidrule(lr){4-7} \\cmidrule(lr){8-9} \\cmidrule(lr){10-12} & & & Linear & GAM & EDF & Region & Linear & GAM & Linear & GAM & Region")
@@ -1616,11 +1623,12 @@ add_number("gamEdfSatisfactionWVS", gam_wvs$edf[gam_wvs$indicator == "satisfied_
 gam_gallup <- gam_table |> filter(data == "Gallup, last obs.", indicator == "satisfied_mean")
 add_number("gamRtwoGallup", gam_gallup$r2_gam, 2, percent = TRUE); add_number("gamShareGallup", gam_gallup$share_income_gam, 2, percent = TRUE); add_number("gamEdfGallup", gam_gallup$edf, 1)
 # Figure: GAM fits of the Gallup ladder and WVS satisfaction (stretched to 0-10) on log GDP, same country-years
+gam_labels <- c(Gallup = "Gallup: life evaluation (0-10)", WVS = "WVS/EVS: life satisfaction (1-10 stretched to 0-10)")
 gam_common <- list(Gallup = gam(gallup ~ s(log_gdp_ppp, k = 10), data = common, method = "REML"), WVS = gam(wvs_0_10 ~ s(log_gdp_ppp, k = 10), data = common, method = "REML"))
 gam_curves <- bind_rows(lapply(names(gam_common), function(nm) { grid <- data.frame(log_gdp_ppp = seq(min(common$log_gdp_ppp), max(common$log_gdp_ppp), length.out = 200))
   p <- predict(gam_common[[nm]], grid, se.fit = TRUE); grid |> mutate(data = nm, fit = p$fit, low = p$fit - 1.96 * p$se.fit, high = p$fit + 1.96 * p$se.fit, gdp_ppp = 10^log_gdp_ppp) })) |>
-  mutate(data = c(Gallup = "Gallup: ladder (0-10)", WVS = "WVS/EVS: satisfaction (1-10 stretched to 0-10)")[data])
-common_points <- bind_rows(common |> transmute(gdp_ppp, value = gallup, data = "Gallup: ladder (0-10)"), common |> transmute(gdp_ppp, value = wvs_0_10, data = "WVS/EVS: satisfaction (1-10 stretched to 0-10)"))
+  mutate(data = gam_labels[data])
+common_points <- bind_rows(common |> transmute(gdp_ppp, value = gallup, data = gam_labels[["Gallup"]]), common |> transmute(gdp_ppp, value = wvs_0_10, data = gam_labels[["WVS"]]))
 p_gam <- ggplot(gam_curves, aes(x = gdp_ppp, color = data, fill = data)) + geom_point(data = common_points, aes(y = value), alpha = 0.35, size = 1) +
   geom_ribbon(aes(ymin = low, ymax = high), alpha = 0.2, color = NA) + geom_line(aes(y = fit), linewidth = 0.8) + scale_x_log10(labels = scales::label_comma()) +
   scale_color_manual(values = c("#1f78b4", "#e6550d"), name = NULL) + scale_fill_manual(values = c("#1f78b4", "#e6550d"), name = NULL) +
@@ -1699,7 +1707,7 @@ gfs_swap_rich <- swap_test_mc(gfs_rich$ladder, gfs_rich$satisfaction, gfs_rich$l
 gfs_poor <- gfs1 |> filter(gdp_ppp <= 30000)
 print(rbind(all = gfs_swap, rich = gfs_swap_rich)); print(round(rbind(rich = gfs_stats(gfs_rich), poor = gfs_stats(gfs_poor)), 3))
 # Income vs. region and HC3 slopes, for each measure and wave
-gfs_rows <- list(c("Ladder (0--10)", "ladder"), c("Life satisfaction (0--10)", "satisfaction"), c("Happiness (0--10)", "happy"), c("Satisfaction $-$ ladder", "question"))
+gfs_rows <- list(c("Life evaluation (0--10)", "ladder"), c("Life satisfaction (0--10)", "satisfaction"), c("Happiness (0--10)", "happy"), c("Life satisfaction $-$ life evaluation", "question"))
 gfs_table <- bind_rows(lapply(list(gfs1, gfs2), function(d) bind_rows(lapply(gfs_rows, function(v) {
   model <- lm(as.formula(paste(v[2], "~ log_gdp_ppp")), data = d); test <- coeftest(model, vcov = vcovHC(model, type = "HC3"))
   lmg <- income_vs_region(d, v[2], "log_gdp_ppp", cv = TRUE)
@@ -1757,7 +1765,7 @@ add_number("listGFSFabre", paste(sort(country_of_iso3[gfs_fabre$code]), collapse
 
 # Figure: GFS country means of the ladder and of life satisfaction vs. GDP, wave 1
 gfs_long <- gfs1 |> select(code, gdp_ppp, ladder, satisfaction) |> pivot_longer(c(ladder, satisfaction), names_to = "question", values_to = "mean") |>
-  mutate(question = c(ladder = "Ladder (0-10)", satisfaction = "Life satisfaction (0-10)")[question])
+  mutate(question = c(ladder = "Life evaluation (0-10)", satisfaction = "Life satisfaction (0-10)")[question])
 p_gfs <- ggplot(gfs_long, aes(x = gdp_ppp, y = mean, color = question, shape = question, label = code)) + geom_point(size = 2.2) +
   geom_smooth(method = "lm", se = FALSE, linewidth = 0.5, formula = y ~ x) + geom_text_repel(seed = 1, max.time = Inf, max.iter = 10000, size = 2, show.legend = FALSE, max.overlaps = 30) +
   scale_x_log10(labels = scales::label_comma()) + scale_color_manual(values = c("#1f78b4", "#e6550d"), name = NULL) + scale_shape_manual(values = c(16, 17), name = NULL) +
@@ -1765,6 +1773,122 @@ p_gfs <- ggplot(gfs_long, aes(x = gdp_ppp, y = mean, color = question, shape = q
 save_figure(p_gfs, "gfs_ladder_satisfaction_vs_gdp", width = 7, height = 4.5)
 write.csv(gfs_cm, paste0(tables_folder, "gfs_country_means.csv"), row.names = FALSE)
 assign(".Random.seed", saved_seed_gfs, envir = .GlobalEnv)
+
+
+##### 3.7 Pooled model of the income gradient by question, scale and survey; additional descriptives #####
+# SUMMARY OF THE LOGIC
+# (a) Pooled model. Country mean answers from four sources are stacked: Gallup (ladder 0-10) and WVS/EVS (satisfaction 1-10) in the latest year observed by
+#     both surveys (as in Section 3.3), GFS wave 1 (ladder and satisfaction, both 0-10) and the four variants of the survey experiment; 1-10 answers are
+#     stretched to 0-10. The mean answer is regressed on country fixed effects, fixed effects for each source x question x scale (levels), and the country's
+#     log GDP p.c. (averaged over its observations, centered) interacted with the question (ladder), the scale (1-10) and the source (Gallup = reference).
+#     As country fixed effects absorb the cross-country gradient common to all measures, the interactions are identified by how within-country differences
+#     between measures vary with income: the question effect on the gradient by the GFS and the experiment, the scale effect by the experiment, and the survey
+#     effects by comparisons of the same question across surveys. The Gallup - WVS difference in gradients, delta_ladder - delta_scale - delta_WVS, is then
+#     decomposed into these three terms. Standard errors clustered by country; shares with a country bootstrap.
+# (b) Happiest countries in Gallup (7 indicators x each year and all years), to complement the WVS counts of Section 2.3.
+# (c) Other correlates for all WVS indicators, and for the Gallup mean ladder (WVS variables of the same country-year).
+saved_seed_pooled <- .Random.seed; set.seed(20261214)
+
+## (a) Pooled model
+common_latest <- common |> group_by(code) |> slice_max(year, with_ties = FALSE) |> ungroup()
+pooled <- bind_rows(
+  common_latest |> transmute(code, source = "Gallup", is_ladder = 1, scale_1_10 = 0, y = gallup, log_gdp = log_gdp_ppp),
+  common_latest |> transmute(code, source = "WVS", is_ladder = 0, scale_1_10 = 1, y = (wvs - 1) * 10 / 9, log_gdp = log_gdp_ppp),
+  gfs1 |> transmute(code, source = "GFS", is_ladder = 1, scale_1_10 = 0, y = ladder, log_gdp = log_gdp_ppp),
+  gfs1 |> transmute(code, source = "GFS", is_ladder = 0, scale_1_10 = 0, y = satisfaction, log_gdp = log_gdp_ppp),
+  fabre_means(fabre) |> left_join(gdp_ten |> select(code, log_gdp_2025), by = "code") |>
+    transmute(code, source = "New", is_ladder = as.numeric(grepl("gallup", variant)), scale_1_10 = as.numeric(grepl("_1$", variant)), y = mean_0_10, log_gdp = log_gdp_2025)) |>
+  filter(!is.na(y), !is.na(log_gdp)) |>
+  group_by(code) |> mutate(lg = mean(log_gdp)) |> ungroup() |> mutate(lg = lg - mean(lg), item = paste(source, is_ladder, scale_1_10),
+                                                                     src_wvs = as.numeric(source == "WVS"), src_gfs = as.numeric(source == "GFS"), src_new = as.numeric(source == "New"))
+#' Pooled model of country mean answers (see the summary above)
+#' @param d Stacked data. @param terms Gradient interactions included. @return fixest model.
+pooled_model <- function(d, terms) feols(as.formula(paste("y ~", paste0("lg:", terms, collapse = " + "), "| code + item")), data = d, cluster = ~code)
+pooled_specs <- list(all = list(data = pooled, terms = c("is_ladder", "scale_1_10", "src_wvs", "src_gfs", "src_new")),
+                     no_new = list(data = pooled |> filter(source != "New"), terms = c("is_ladder", "src_wvs", "src_gfs")), # scale effect not identified (only the WVS uses 1-10)
+                     no_gfs = list(data = pooled |> filter(source != "GFS"), terms = c("is_ladder", "scale_1_10", "src_wvs", "src_new")))
+pooled_models <- lapply(pooled_specs, function(sp) pooled_model(sp$data, sp$terms))
+print(etable(pooled_models))
+#' Decomposition of the Gallup - WVS difference in income gradients implied by a pooled model
+#' @param m Model. @return Named vector: difference, question, scale, survey components and shares.
+pooled_decomposition <- function(m) {
+  b <- coef(m); get <- function(k) if (paste0("lg:", k) %in% names(b)) unname(b[paste0("lg:", k)]) else 0
+  question <- get("is_ladder"); scale <- -get("scale_1_10"); survey <- -get("src_wvs"); total <- question + scale + survey
+  c(total = total, question = question, scale = scale, survey = survey, share_question = question / total, share_scale = scale / total, share_survey = survey / total)
+}
+pooled_dec <- pooled_decomposition(pooled_models$all)
+by_code <- split(pooled, pooled$code)
+pooled_boot <- t(sapply(1:n_bootstrap, function(b) { draw <- sample(names(by_code), replace = TRUE)
+  d <- bind_rows(lapply(seq_along(draw), function(i) by_code[[draw[i]]] |> mutate(code = paste0(code, "_", i))))
+  tryCatch(pooled_decomposition(pooled_model(d, pooled_specs$all$terms)), error = function(e) rep(NA, 7)) }))
+pooled_ci <- apply(pooled_boot, 2, quantile, c(0.025, 0.975), na.rm = TRUE)
+print(round(rbind(pooled_dec, pooled_ci, no_new = pooled_decomposition(pooled_models$no_new), no_gfs = pooled_decomposition(pooled_models$no_gfs)), 3))
+# Observed difference in gradients between Gallup and the WVS (stretched to 0-10) across the same country-years, for comparison
+observed_diff <- unname(coef(lm(gallup ~ log_gdp_ppp, common_latest))[2] - coef(lm(I((wvs - 1) * 10 / 9) ~ log_gdp_ppp, common_latest))[2])
+# Table: one column per model, then the decomposition of the Gallup - WVS difference in gradients
+pooled_rows <- c("is_ladder" = "Life evaluation $\\times$ log GDP", "scale_1_10" = "Scale 1--10 $\\times$ log GDP", "src_wvs" = "WVS/EVS $\\times$ log GDP",
+                 "src_gfs" = "GFS $\\times$ log GDP", "src_new" = "New survey $\\times$ log GDP")
+cell <- function(m, k) { ct <- coeftable(m); r <- paste0("lg:", k); if (!r %in% rownames(ct)) return(c("", "")) else c(with_stars(ct[r, 1], ct[r, 4], 2), paste0("(", fmt2(ct[r, 2]), ")")) }
+dec_cells <- function(m, s, pct = FALSE) { d <- pooled_decomposition(m); if (pct) sub("^-", "\\\\ensuremath{-}", paste0(round(100 * d[s]), "\\%")) else fmt2(d[s]) }
+lines <- c("\\begin{tabular}{lccc}", "\\toprule", "& (1) All sources & (2) Without new survey & (3) Without GFS \\\\", "\\midrule",
+           unlist(lapply(names(pooled_rows), function(k) c(paste(paste(c(pooled_rows[k], sapply(pooled_models, function(m) cell(m, k)[1])), collapse = " & "), "\\\\"),
+                                                           paste(paste(c("", sapply(pooled_models, function(m) cell(m, k)[2])), collapse = " & "), "\\\\[2pt]")))),
+           paste("Observations (country $\\times$ measure) &", paste(sapply(pooled_models, nobs), collapse = " & "), "\\\\"),
+           paste("Countries &", paste(sapply(pooled_specs, function(sp) length(unique(sp$data$code))), collapse = " & "), "\\\\"), "\\midrule",
+           "\\multicolumn{4}{l}{\\textit{Gallup $-$ WVS/EVS difference in income gradients, and its decomposition}} \\\\",
+           paste("Difference &", paste(sapply(pooled_models, dec_cells, "total"), collapse = " & "), "\\\\"),
+           paste("\\quad due to the question &", paste(sapply(pooled_models, dec_cells, "share_question", TRUE), collapse = " & "), "\\\\"),
+           paste("\\quad due to the scale &", paste(c(dec_cells(pooled_models$all, "share_scale", TRUE), "--", dec_cells(pooled_models$no_gfs, "share_scale", TRUE)), collapse = " & "), "\\\\"),
+           paste("\\quad due to the survey &", paste(sapply(pooled_models, dec_cells, "share_survey", TRUE), collapse = " & "), "\\\\"), "\\bottomrule", "\\end{tabular}")
+writeLines(lines, paste0(tables_folder, "pooled_jhs.tex"))
+for (s in names(pooled_dec)) { pct <- grepl("^share", s)
+  add_number(paste0("pooled", camel(s)), pooled_dec[s], 2, percent = pct); add_number(paste0("pooledLow", camel(s)), pooled_ci[1, s], 2, percent = pct); add_number(paste0("pooledHigh", camel(s)), pooled_ci[2, s], 2, percent = pct) }
+for (nm in c("no_new", "no_gfs")) { d <- pooled_decomposition(pooled_models[[nm]]); add_number(paste0("pooledShareQuestion", camel(nm)), d["share_question"], 2, percent = TRUE)
+  add_number(paste0("pooledShareSurvey", camel(nm)), d["share_survey"], 2, percent = TRUE) }
+ct_all <- coeftable(pooled_models$all)
+for (k in c("is_ladder", "scale_1_10", "src_wvs", "src_gfs", "src_new")) { add_number(paste0("pooledCoef", camel(k)), ct_all[paste0("lg:", k), 1], 2); add_p(paste0("pPooled", camel(k)), ct_all[paste0("lg:", k), 4]) }
+add_number("nPooledObs", nobs(pooled_models$all), 0); add_number("nPooledCountries", length(unique(pooled$code)), 0); add_number("pooledObservedDiff", observed_diff, 2)
+add_number("nPooledGallupWVS", nrow(common_latest), 0)
+
+## (b) Happiest countries in Gallup: country-year with the highest value of each indicator (lowest for the shares of unsatisfied), each year and all years
+gallup_happiest <- expand.grid(indicator = satisfaction_variables, year = c(as.character(sort(unique(gallup_main$year))), "all"), stringsAsFactors = FALSE)
+gallup_happiest$country <- sapply(seq_len(nrow(gallup_happiest)), function(i) {
+  d <- if (gallup_happiest$year[i] == "all") gallup_main else gallup_main[gallup_main$year == as.numeric(gallup_happiest$year[i]), ]
+  best <- if (gallup_happiest$indicator[i] %in% c("unsatisfied", "dissatisfied")) which.min(d[[gallup_happiest$indicator[i]]]) else which.max(d[[gallup_happiest$indicator[i]]])
+  paste(d$country[best], d$year[best]) })
+gallup_happiest_counts <- sort(table(sub(" [0-9]{4}$", "", gallup_happiest$country)), decreasing = TRUE)
+print(gallup_happiest_counts[1:8])
+write_latex_table(data.frame(country = names(gallup_happiest_counts)[1:10], occurrences = as.character(as.vector(gallup_happiest_counts)[1:10]),
+                             region = region5_of(countrycode(names(gallup_happiest_counts)[1:10], "country.name", "iso3c", warn = FALSE))),
+                  "happiest_countries_gallup.tex", header = "Country & Occurrences as happiest & Region", align = "lcl")
+add_number("gallupHappiestFirst", names(gallup_happiest_counts)[1]); add_number("gallupHappiestFirstN", as.vector(gallup_happiest_counts)[1], 0)
+add_number("gallupHappiestSecond", names(gallup_happiest_counts)[2]); add_number("gallupHappiestSecondN", as.vector(gallup_happiest_counts)[2], 0)
+add_number("gallupHappiestThird", names(gallup_happiest_counts)[3]); add_number("gallupHappiestThirdN", as.vector(gallup_happiest_counts)[3], 0)
+add_number("nGallupHappiestCells", nrow(gallup_happiest), 0)
+add_number("gallupHappiestMeanAll", gallup_happiest$country[gallup_happiest$indicator == "satisfied_mean" & gallup_happiest$year == "all"])
+add_number("gallupHappiestTopTenAll", gallup_happiest$country[gallup_happiest$indicator == "completely_satisfied" & gallup_happiest$year == "all"])
+
+## (c) Other correlates for all WVS indicators and for the Gallup mean ladder (WVS variables of the same country-year)
+correlates_all_rows <- bind_rows(lapply(wellbeing_variables, function(y) {
+  sh <- shapley_r2(wvs_main, y, list(income = "log10(gdp_ppp)", region = "factor(region)", other = "freedom"))
+  data.frame(data = "WVS/EVS", indicator = wellbeing_names[y], t(sapply(names(correlates), function(v) summary(lm(as.formula(paste(y, "~", v)), data = wvs_main))$r.squared)),
+             sh_income = sh[1], sh_region = sh[2], sh_freedom = sh[3], check.names = FALSE, row.names = NULL) }))
+gallup_correlates <- gallup_main |> select(code, year, satisfied_mean, gdp_ppp, region, growth, log_median_income, log_hfce) |>
+  inner_join(wvs_main |> select(code, year, freedom, god, homosexuality, democracy), by = c("code", "year"))
+sh_gallup <- shapley_r2(gallup_correlates, "satisfied_mean", list(income = "log10(gdp_ppp)", region = "factor(region)", other = "freedom"))
+correlates_all_rows <- bind_rows(correlates_all_rows, data.frame(data = "Gallup", indicator = "Life evaluation (mean)",
+  t(sapply(names(correlates), function(v) summary(lm(as.formula(paste("satisfied_mean ~", v)), data = gallup_correlates))$r.squared)),
+  sh_income = sh_gallup[1], sh_region = sh_gallup[2], sh_freedom = sh_gallup[3], check.names = FALSE, row.names = NULL))
+print(correlates_all_rows)
+write_latex_table(correlates_all_rows, "correlates_all_jhs.tex", align = "llcccccccccc", midrule_before = length(wellbeing_variables) + 1,
+                  header = paste("Data & Indicator & \\multicolumn{7}{c}{$R^2$ of each variable alone} & \\multicolumn{3}{c}{Shapley: income, region, freedom} \\\\ \\cmidrule(lr){3-9} \\cmidrule(lr){10-12} & &",
+                                 "Median inc. & HFCE & Freedom & God & Homosex. & Democracy & Growth & Income & Region & Freedom"))
+add_number("RtwoFreedomGallup", summary(lm(satisfied_mean ~ freedom, gallup_correlates))$r.squared, 2, percent = TRUE)
+add_number("shapleyFreedomGallup", sh_gallup[3], 2, percent = TRUE); add_number("shapleyFreedomGallupIncome", sh_gallup[1], 2, percent = TRUE); add_number("shapleyFreedomGallupRegion", sh_gallup[2], 2, percent = TRUE)
+add_number("nGallupCorrelates", sum(complete.cases(gallup_correlates[, c("satisfied_mean", "freedom", "gdp_ppp", "region")])), 0)
+fr <- correlates_all_rows$sh_freedom[correlates_all_rows$data == "WVS/EVS"]; add_number("shapleyFreedomMin", min(fr), 2, percent = TRUE); add_number("shapleyFreedomMax", max(fr), 2, percent = TRUE)
+add_number("shapleyFreedomMinName", correlates_all_rows$indicator[correlates_all_rows$data == "WVS/EVS"][which.min(fr)])
+assign(".Random.seed", saved_seed_pooled, envir = .GlobalEnv)
 
 
 ##### 4. Export numbers #####

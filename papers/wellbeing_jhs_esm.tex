@@ -4,7 +4,8 @@
 \ifdefined\forceblind\blindtrue\fi
 \ifdefined\forcenotblind\blindfalse\fi
 % Electronic Supplementary Material of wellbeing_jhs.tex (Journal of Happiness Studies), cited in the manuscript as "Online Resource 1".
-% Compile from papers/:  latexmk -pdf -outdir=build wellbeing_jhs_esm.tex  (after wellbeing_jhs.tex, for cross-references)
+% Compile from papers/:  latexmk -pdf -outdir=build wellbeing_jhs_esm.tex  (cross-references with the manuscript need build/wellbeing_jhs.aux, and vice versa:
+% compile both once, then again; references show as ?? until the other file's .aux exists)
 \input{preamble_jhs.tex}
 \onehalfspacing
 \externaldocument[M-]{build/wellbeing_jhs}
@@ -24,7 +25,7 @@
 
 \section{Questionnaire of the survey experiment}\label{app:questionnaire}
 
-The survey experiment is described in Section~\ref{M-subsec:fabre} of the paper. The survey was programmed in Qualtrics, written in English and translated into the national language(s) of each country. Its main purpose was to measure attitudes toward global policies, which are analyzed in a separate paper \citeownsurvey; the full questionnaire, in all languages, is available in the replication files of that paper. The survey was approved by \ifblind the institutional review board of the author's institution (reference anonymized)\else the CIRED institutional review board (IRB-CIRED-2025-2)\fi and pre-registered on OSF (\ifblind link anonymized\else\href{https://osf.io/7mzn4}{https://osf.io/7mzn4}\fi).
+The survey experiment is described in Section~\ref{M-subsec:fabre} of the paper. In the paper, the ladder question is called life evaluation. The survey was programmed in Qualtrics, written in English and translated into the national language(s) of each country. Its main purpose was to measure attitudes toward global policies, which are analyzed in a separate paper \citeownsurvey; the full questionnaire, in all languages, is available in the replication files of that paper. The survey was approved by \ifblind the institutional review board of the author's institution (reference anonymized)\else the CIRED institutional review board (IRB-CIRED-2025-2)\fi and pre-registered on OSF (\ifblind link anonymized\else\href{https://osf.io/7mzn4}{https://osf.io/7mzn4}\fi).
 
 \subsection*{Structure of the questionnaire}
 
@@ -33,10 +34,10 @@ The questionnaire comprises, in this order: a welcome page; socio-demographic qu
 \subsection*{The four variants of the life-evaluation question}
 
 \begin{enumerate}
-    \item \textit{Ladder 0--10 (Gallup's original question).} ``Please imagine a ladder, with steps numbered from 0 at the bottom to 10 at the top. The top of the ladder represents the best possible life for you and the bottom of the ladder represents the worst possible life for you. On which step of the ladder would you say you personally feel you stand at this time?'' Answers: 0 (\textit{Worst possible}), 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 (\textit{Best possible}).
-    \item \textit{Ladder 1--10.} ``Please imagine a ladder, with steps numbered from 1 at the bottom to 10 at the top. The top of the ladder represents the best possible life for you and the bottom of the ladder represents the worst possible life for you. On which step of the ladder would you say you personally feel you stand at this time?'' Answers: 1 (\textit{Worst possible}), 2, 3, 4, 5, 6, 7, 8, 9, 10 (\textit{Best possible}).
-    \item \textit{Satisfaction 0--10.} ``All things considered, how satisfied are you with your life as a whole these days?'' Answers: 0 (\textit{Completely dissatisfied}), 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 (\textit{Completely satisfied}).
-    \item \textit{Satisfaction 1--10 (WVS's original question).} ``All things considered, how satisfied are you with your life as a whole these days?'' Answers: 1 (\textit{Completely dissatisfied}), 2, 3, 4, 5, 6, 7, 8, 9, 10 (\textit{Completely satisfied}).
+    \item \textit{Life evaluation 0--10 (Gallup's original question).} ``Please imagine a ladder, with steps numbered from 0 at the bottom to 10 at the top. The top of the ladder represents the best possible life for you and the bottom of the ladder represents the worst possible life for you. On which step of the ladder would you say you personally feel you stand at this time?'' Answers: 0 (\textit{Worst possible}), 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 (\textit{Best possible}).
+    \item \textit{Life evaluation 1--10.} ``Please imagine a ladder, with steps numbered from 1 at the bottom to 10 at the top. The top of the ladder represents the best possible life for you and the bottom of the ladder represents the worst possible life for you. On which step of the ladder would you say you personally feel you stand at this time?'' Answers: 1 (\textit{Worst possible}), 2, 3, 4, 5, 6, 7, 8, 9, 10 (\textit{Best possible}).
+    \item \textit{Life satisfaction 0--10.} ``All things considered, how satisfied are you with your life as a whole these days?'' Answers: 0 (\textit{Completely dissatisfied}), 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 (\textit{Completely satisfied}).
+    \item \textit{Life satisfaction 1--10 (WVS's original question).} ``All things considered, how satisfied are you with your life as a whole these days?'' Answers: 1 (\textit{Completely dissatisfied}), 2, 3, 4, 5, 6, 7, 8, 9, 10 (\textit{Completely satisfied}).
 \end{enumerate}
 
 \clearpage
@@ -106,6 +107,15 @@ The questionnaire comprises, in this order: a welcome page; socio-demographic qu
 
 \begin{table}[H]
     \centering
+    \caption{Other correlates for all indicators: $R^2$ of each variable alone, and Shapley decomposition with income, region and perceived freedom}\label{tab:correlates_all}
+    \begin{adjustbox}{max width=\textwidth}
+    \input{../tables/main/correlates_all_jhs.tex}
+    \end{adjustbox}
+    \begin{tablenote} \textit{Note:} Variables as in Table~\ref{tab:correlates}. Gallup: mean life evaluation of the country-years also observed by the WVS/EVS (\nGallupCorrelates country-years), with the WVS/EVS variables of the same country-year. Shapley: decomposition of the $R^2$ of the regression on log GDP per capita, region dummies and perceived freedom of choice and control.\end{tablenote}
+\end{table}
+
+\begin{table}[H]
+    \centering
     \caption{Within-country relation between national well-being and $\log_{10}$ GDP per capita (country fixed effects, WVS/EVS)}\label{tab:within}
     \begin{adjustbox}{max width=\textwidth}
     \input{../tables/main/within_country_joep.tex}
@@ -120,12 +130,12 @@ The questionnaire comprises, in this order: a welcome page; socio-demographic qu
     \begin{tablenote} \textit{Note:} Looking at all waves combined, the happiest country-year is: \happiestAllWaves. For \textit{Very Unhappy}, the happiest country-year is the one with the lowest share.\end{tablenote}
 \end{table}
 
-\begin{figure}[H]
+\begin{table}[H]
     \centering
-    \includegraphics[width=.85\textwidth]{../figures/main/wvs_happiness_mean_vs_gdp_ppp.pdf}
-    \caption{Mean happiness vs.\ GDP per capita (PPP), WVS/EVS 1981--2023}\label{fig:happiness_mean_gdp}
-    \begin{minipage}{.85\textwidth}\footnotesize \textit{Note:} Answers coded $+3$ (\textit{Very happy}), $+1$, $-1$, $-3$ (\textit{Not at all happy}).\end{minipage}
-\end{figure}
+    \caption{Countries most often ranked happiest (Gallup World Poll, 7 indicators $\times$ 19 samples: each year 2006--2023 and all years combined)}\label{tab:happiest_gallup}
+    \input{../tables/main/happiest_countries_gallup.tex}
+    \begin{tablenote} \textit{Note:} For the shares answering 0--4 and 0--2, the happiest country-year is the one with the lowest share. Over all years, the highest mean life evaluation is found in \gallupHappiestMeanAll.\end{tablenote}
+\end{table}
 
 \begin{figure}[H]
     \centering
@@ -177,8 +187,43 @@ The questionnaire comprises, in this order: a welcome page; socio-demographic qu
 \begin{figure}[H]
     \centering
     \includegraphics[width=.85\textwidth]{../figures/main/gam_gallup_wvs_common.pdf}
-    \caption{Flexible income gradients of the Gallup ladder and WVS/EVS satisfaction, same country-years}\label{fig:gam}
+    \caption{Flexible income gradients of Gallup life evaluation and WVS/EVS life satisfaction, same country-years}\label{fig:gam}
     \begin{minipage}{.85\textwidth}\footnotesize \textit{Note:} \nCommon country-years observed by both surveys the same year. Lines and bands: GAM fits of the country means on $\log_{10}$ GDP per capita (PPP) and 95\% confidence bands (EDF: \gamEdfCommonGallup for Gallup, \gamEdfCommonWVS for the WVS/EVS). WVS/EVS answers (1--10) are linearly stretched to 0--10.\end{minipage}
+\end{figure}
+
+\subsection*{Ten-country comparison: methods and details}\label{app:ten_countries}\phantomsection
+
+The ten-country comparison of Section~\ref{M-subsec:ten_countries} uses, for each country, the latest WVS or EVS survey (\yearsWVSTen, except Saudi Arabia, 2003) and the Gallup data of the same year (\nSameYearMatch countries; otherwise \yearsNotMatched). For each data source---Gallup, the WVS and each variant of the new survey---I regress the ten (weighted) country means on log GDP per capita of the survey year, so that each country has the same weight, and I report the slope (income gradient) and the $R^2$ (predictive capacity). The share of the Gallup--WVS difference in $R^2$ reproduced by the question is
+\begin{equation}
+    \frac{R^2(\text{life evaluation}) - R^2(\text{life satisfaction})}{R^2(\text{Gallup}) - R^2(\text{WVS})}, \label{eq:share_wording}
+\end{equation}
+where the numerator is computed in the new survey (original variants, or both scales pooled) and the denominator in the past data. In levels, the observed gap $D_c$ between mean WVS satisfaction (1--10) and mean Gallup life evaluation (0--10) is decomposed into the question effect $Q_c$, the difference between the mean answers to the two original variants in the new survey, and a residual $R_c = D_c - Q_c$.
+
+Uncertainty has two sources: the sampling of respondents within countries and the ``sampling'' of countries. Table~\ref{tab:contrasts} reports confidence intervals from three bootstraps (1,000 replications each): resampling respondents within each country and variant, which treats the ten countries as given; resampling the ten countries, holding their means fixed; and a two-stage bootstrap resampling countries and then respondents. For the difference in $R^2$ between two variants, it also reports an exact randomization (swap) test: under the null hypothesis that the two variants' country means, centered on their cross-country averages, are exchangeable within each country, all $2^{10}$ swaps across countries are equally likely. Slopes have HC3 standard errors, suited to small samples, and Table~\ref{tab:loo} leaves out one country at a time.
+
+\begin{table}[H]
+    \centering
+    \caption{Relation between GDP per capita and national well-being in the ten countries of the experiment: past vs.\ new data}\label{tab:ten_countries}
+    \begin{adjustbox}{max width=\textwidth}
+    \input{../tables/main/ten_countries_jhs.tex}
+    \end{adjustbox}
+    \begin{tablenote} \textit{Note:} Each column is an OLS regression of the country mean answer on $\log_{10}$ GDP per capita (PPP) across the \nDecompCountries countries, one observation per country. Columns (1)--(2): latest WVS/EVS survey and Gallup the same year, GDP of that year. Columns (3)--(9): \newsurvey, mean answer by variant (native scale), GDP of 2025; ``both scales'' and ``all four variants'': average of the variant means, 1--10 answers being stretched to 0--10. Eval.: life evaluation; Satisf.: life satisfaction. HC3 standard errors in parentheses. * $p<.05$, ** $p<.01$, *** $p<.001$. $R^2$ region and share due to income: see Section~\ref{M-subsec:method_region} (regions: Western, Asia, Eastern Europe).\end{tablenote}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Ten-country comparison: differences between questions and data sources, with alternative measures of uncertainty}\label{tab:contrasts}
+    \begin{adjustbox}{max width=\textwidth}
+    \input{../tables/main/ten_countries_contrasts.tex}
+    \end{adjustbox}
+    \begin{tablenote} \textit{Note:} ``Share of the $R^2$ gap reproduced by wording'': Equation~\eqref{eq:share_wording}. Slopes: points per unit of $\log_{10}$ GDP per capita. $\bar Q$, $\bar R$: averages of the question effect and of the residual. Swap test: exact randomization test of the difference in $R^2$ between two variants of the new survey.\end{tablenote}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=.85\textwidth]{../figures/main/decomposition_by_country.pdf}
+    \caption{Observed WVS--Gallup gap, question effect and residual by country}\label{fig:decomposition}
+    \begin{minipage}{.85\textwidth}\footnotesize \textit{Note:} $D$: mean satisfaction (WVS/EVS, 1--10) minus mean life evaluation (Gallup, 0--10), same year. $Q$: mean answer to satisfaction 1--10 minus mean answer to life evaluation 0--10, \newsurvey. $R = D - Q$.\end{minipage}
 \end{figure}
 
 \begin{table}[H]
@@ -187,7 +232,7 @@ The questionnaire comprises, in this order: a welcome page; socio-demographic qu
     \begin{adjustbox}{max width=\textwidth}
     \input{../tables/main/ten_countries_loo.tex}
     \end{adjustbox}
-    \begin{tablenote} \textit{Note:} Statistics of Table~\ref{M-tab:ten_countries} and Table~\ref{M-tab:contrasts} computed without the country indicated in the first column. Ladder and satisfaction (2025): both scales pooled. Share of $R^2$ gap due to wording: Equation~\eqref{M-eq:share_wording}, both scales pooled, in percent. $\bar Q$, $\bar R$: averages of the question effect and the residual (points).\end{tablenote}
+    \begin{tablenote} \textit{Note:} Statistics of Tables~\ref{tab:ten_countries} and \ref{tab:contrasts} computed without the country indicated in the first column. Eval.\ and Satisf.\ (2025): life evaluation and life satisfaction, both scales pooled. Share of $R^2$ gap due to wording: Equation~\eqref{eq:share_wording}, both scales pooled, in percent. $\bar Q$, $\bar R$: averages of the question effect and the residual (points).\end{tablenote}
 \end{table}
 
 \begin{table}[H]
@@ -196,7 +241,7 @@ The questionnaire comprises, in this order: a welcome page; socio-demographic qu
     \begin{adjustbox}{max width=\textwidth}
     \input{../tables/main/fabre_regressions_joep.tex}
     \end{adjustbox}
-    \begin{tablenote} \textit{Note:} OLS with country fixed effects and survey weights (normalized within country). \textit{Ladder wording}: Cantril ladder (vs.\ WVS life satisfaction). \textit{Scale 1--10}: answers from 1 to 10 (vs.\ 0 to 10). In columns 3, 5 and 6, 1--10 answers are linearly stretched to 0--10. Columns 5 and 6 interact the treatments with the respondent's income quartile within their country; in column 6, the interaction between income and wording is \interactionLadderIncomeFull ($p \pInteractionLadderIncomeFull$) and the triple interaction is \tripleInteraction ($p \pTripleInteraction$). Heteroskedasticity-robust standard errors in parentheses. * $p<.05$, ** $p<.01$, *** $p<.001$.\end{tablenote}
+    \begin{tablenote} \textit{Note:} OLS with country fixed effects and survey weights (normalized within country). \textit{Life evaluation (Gallup wording)}: Cantril ladder (vs.\ WVS life satisfaction). \textit{Scale 1--10}: answers from 1 to 10 (vs.\ 0 to 10). In columns 3, 5 and 6, 1--10 answers are linearly stretched to 0--10. Columns 5 and 6 interact the treatments with the respondent's income quartile within their country; in column 6, the interaction between income and wording is \interactionLadderIncomeFull ($p \pInteractionLadderIncomeFull$) and the triple interaction is \tripleInteraction ($p \pTripleInteraction$). Heteroskedasticity-robust standard errors in parentheses. * $p<.05$, ** $p<.01$, *** $p<.001$.\end{tablenote}
 \end{table}
 
 \begin{table}[H]
@@ -205,7 +250,7 @@ The questionnaire comprises, in this order: a welcome page; socio-demographic qu
     \begin{adjustbox}{max width=\textwidth}
     \input{../tables/main/decomposition_by_country.tex}
     \end{adjustbox}
-    \begin{tablenote} \textit{Note:} Mean answers on native scales (Gallup and ladder: 0--10; WVS/EVS and satisfaction: 1--10); columns (3) and (4): \newsurvey. The Gallup year is given in parentheses when it differs from the WVS year. Survey: mode: source of the WVS/EVS data and main interview mode(s) (CAPI: computer-assisted personal interviews).\end{tablenote}
+    \begin{tablenote} \textit{Note:} Mean answers on native scales (Gallup and Eval., life evaluation: 0--10; WVS/EVS and Satisf., life satisfaction: 1--10); columns (3) and (4): \newsurvey. The Gallup year is given in parentheses when it differs from the WVS year. Survey: mode: source of the WVS/EVS data and main interview mode(s) (CAPI: computer-assisted personal interviews).\end{tablenote}
 \end{table}
 
 \begin{table}[H]
@@ -214,7 +259,7 @@ The questionnaire comprises, in this order: a welcome page; socio-demographic qu
     \begin{adjustbox}{max width=\textwidth}
     \input{../tables/main/decomposition_summary.tex}
     \end{adjustbox}
-    \begin{tablenote} \textit{Note:} \nDecompCountries countries. 95\% confidence intervals from 1,000 bootstrap replications resampling respondents within country $\times$ variant (new survey) and within country (WVS). For Gallup, only the distribution of answers is available: in each country, the numbers of respondents giving each answer (0 to 10) are redrawn from a multinomial distribution with the observed shares and sample size, which is equivalent to resampling respondents. Confidence intervals that also resample countries are in Table~\ref{M-tab:contrasts}.\end{tablenote}
+    \begin{tablenote} \textit{Note:} \nDecompCountries countries. 95\% confidence intervals from 1,000 bootstrap replications resampling respondents within country $\times$ variant (new survey) and within country (WVS). For Gallup, only the distribution of answers is available: in each country, the numbers of respondents giving each answer (0 to 10) are redrawn from a multinomial distribution with the observed shares and sample size, which is equivalent to resampling respondents. Confidence intervals that also resample countries are in Table~\ref{tab:contrasts}.\end{tablenote}
 \end{table}
 
 \begin{table}[H]
