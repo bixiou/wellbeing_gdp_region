@@ -1623,11 +1623,12 @@ add_number("gamEdfSatisfactionWVS", gam_wvs$edf[gam_wvs$indicator == "satisfied_
 gam_gallup <- gam_table |> filter(data == "Gallup, last obs.", indicator == "satisfied_mean")
 add_number("gamRtwoGallup", gam_gallup$r2_gam, 2, percent = TRUE); add_number("gamShareGallup", gam_gallup$share_income_gam, 2, percent = TRUE); add_number("gamEdfGallup", gam_gallup$edf, 1)
 # Figure: GAM fits of the Gallup ladder and WVS satisfaction (stretched to 0-10) on log GDP, same country-years
+gam_labels <- c(Gallup = "Gallup: life evaluation (0-10)", WVS = "WVS/EVS: life satisfaction (1-10 stretched to 0-10)")
 gam_common <- list(Gallup = gam(gallup ~ s(log_gdp_ppp, k = 10), data = common, method = "REML"), WVS = gam(wvs_0_10 ~ s(log_gdp_ppp, k = 10), data = common, method = "REML"))
 gam_curves <- bind_rows(lapply(names(gam_common), function(nm) { grid <- data.frame(log_gdp_ppp = seq(min(common$log_gdp_ppp), max(common$log_gdp_ppp), length.out = 200))
   p <- predict(gam_common[[nm]], grid, se.fit = TRUE); grid |> mutate(data = nm, fit = p$fit, low = p$fit - 1.96 * p$se.fit, high = p$fit + 1.96 * p$se.fit, gdp_ppp = 10^log_gdp_ppp) })) |>
-  mutate(data = c(Gallup = "Gallup: life evaluation (0-10)", WVS = "WVS/EVS: life satisfaction (1-10 stretched to 0-10)")[data])
-common_points <- bind_rows(common |> transmute(gdp_ppp, value = gallup, data = "Gallup: ladder (0-10)"), common |> transmute(gdp_ppp, value = wvs_0_10, data = "WVS/EVS: satisfaction (1-10 stretched to 0-10)"))
+  mutate(data = gam_labels[data])
+common_points <- bind_rows(common |> transmute(gdp_ppp, value = gallup, data = gam_labels[["Gallup"]]), common |> transmute(gdp_ppp, value = wvs_0_10, data = gam_labels[["WVS"]]))
 p_gam <- ggplot(gam_curves, aes(x = gdp_ppp, color = data, fill = data)) + geom_point(data = common_points, aes(y = value), alpha = 0.35, size = 1) +
   geom_ribbon(aes(ymin = low, ymax = high), alpha = 0.2, color = NA) + geom_line(aes(y = fit), linewidth = 0.8) + scale_x_log10(labels = scales::label_comma()) +
   scale_color_manual(values = c("#1f78b4", "#e6550d"), name = NULL) + scale_fill_manual(values = c("#1f78b4", "#e6550d"), name = NULL) +
