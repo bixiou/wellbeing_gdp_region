@@ -1106,7 +1106,7 @@ country_table <- decomp$table |> left_join(wvs_year, by = "code") |> left_join(g
 write.csv(country_table, paste0(tables_folder, "decomposition_by_country.csv"), row.names = FALSE)
 write_latex_table(country_table |> transmute(country, years = paste0(year_wvs, if_else(year_gallup != year_wvs, paste0(" (", year_gallup, ")"), "")), wvs_mode, gallup_mean, wvs_mean, gap,
                                              mean_gallup_0, mean_wvs_1, question, residual),
-                  "decomposition_by_country.tex", header = "Country & Year WVS/EVS (Gallup) & Survey: mode & Gallup & WVS/EVS & Gap $D$ & Life eval. 0--10 & Life sat. 1--10 & Question effect $Q$ & Residual $R$ \\\\ & & & (1) & (2) & (2)$-$(1) & (3) & (4) & (4)$-$(3) & $D-Q$",
+                  "decomposition_by_country.tex", header = "Country & Year WVS/EVS (Gallup) & Survey: mode & Gallup & WVS/EVS & Gap $D$ & Eval. 0--10 & Satisf. 1--10 & Question effect $Q$ & Residual $R$ \\\\ & & & (1) & (2) & (2)$-$(1) & (3) & (4) & (4)$-$(3) & $D-Q$",
                   align = "lllccccccc")
 #' Point estimate of a decomposition statistic and its bootstrap 95% CI, formatted for LaTeX
 #' @param s Statistic name. @param digits Digits. @return Character vector: estimate, CI.
@@ -1395,7 +1395,7 @@ loo_ten <- bind_rows(data.frame(excluded = "None (ten countries)", t(decomp$stat
 print(loo_ten)
 write_latex_table(loo_ten, "ten_countries_loo.tex", align = "lccccccccccc", midrule_before = 2,
                   header = paste("Country excluded & \\multicolumn{4}{c}{$R^2$ of log GDP} & Share of & \\multicolumn{4}{c}{Slope on $\\log_{10}$ GDP} & \\multicolumn{2}{c}{Levels} \\\\ \\cmidrule(lr){2-5} \\cmidrule(lr){7-10} \\cmidrule(lr){11-12}",
-                                 "& Gallup & WVS & Life eval. & Life sat. & $R^2$ gap due & Gallup & WVS & Life eval. & Life sat. & $\\bar Q$ & $\\bar R$ \\\\ & & & (2025) & (2025) & to wording (\\%) & & & (2025) & (2025) & &"))
+                                 "& Gallup & WVS & Eval. & Satisf. & $R^2$ gap due & Gallup & WVS & Eval. & Satisf. & $\\bar Q$ & $\\bar R$ \\\\ & & & (2025) & (2025) & to wording (\\%) & & & (2025) & (2025) & &"))
 loo_only <- loo_ten[-1, ]
 add_number("looShareWordingMin", min(loo_only$share_r2_wording_pooled), 0); add_number("looShareWordingMax", max(loo_only$share_r2_wording_pooled), 0)
 add_number("looShareWordingMinCountry", loo_only$excluded[which.min(loo_only$share_r2_wording_pooled)]); add_number("looShareWordingMaxCountry", loo_only$excluded[which.max(loo_only$share_r2_wording_pooled)])
