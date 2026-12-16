@@ -1757,6 +1757,18 @@ print(gfs_common |> select(code, year, gallup, wvs, gap, ladder, satisfaction, q
 for (s in names(gfs_common_main)) { pct <- s %in% c("share_r2_question", "var_share_question")
   add_number(paste0("gfsCommon", camel(s)), gfs_common_main[s], 2, percent = pct)
   add_number(paste0("gfsCommonLow", camel(s)), gfs_common_ci[1, s], 2, percent = pct); add_number(paste0("gfsCommonHigh", camel(s)), gfs_common_ci[2, s], 2, percent = pct) }
+# Same with the question gap of GFS wave 2 (own seed, restored afterwards so that the random draws of the rest of the script are unchanged)
+gfs_common_two <- gfs_common |> select(-ladder, -satisfaction, -question, -log_gdp_gfs) |> inner_join(gfs2 |> select(code, ladder, satisfaction, question, log_gdp_gfs = log_gdp_ppp), by = "code")
+saved_seed_two <- .Random.seed; set.seed(20261216)
+gfs_common_two_main <- gfs_common_stats(gfs_common_two)
+gfs_common_two_ci <- apply(t(sapply(1:n_bootstrap, function(b) suppressWarnings(gfs_common_stats(gfs_common_two[sample.int(nrow(gfs_common_two), nrow(gfs_common_two), replace = TRUE), ])))),
+                           2, quantile, c(0.025, 0.975), na.rm = TRUE)
+assign(".Random.seed", saved_seed_two, envir = globalenv())
+print(round(rbind(gfs_common_two_main, gfs_common_two_ci), 3))
+add_number("nGFSCommonTwo", nrow(gfs_common_two), 0)
+for (s in c("cor_gap_question", "var_share_question")) { pct <- s == "var_share_question"
+  add_number(paste0("gfsCommonTwo", camel(s)), gfs_common_two_main[s], 2, percent = pct)
+  add_number(paste0("gfsCommonTwoLow", camel(s)), gfs_common_two_ci[1, s], 2, percent = pct); add_number(paste0("gfsCommonTwoHigh", camel(s)), gfs_common_two_ci[2, s], 2, percent = pct) }
 # GFS vs. the survey experiment, in the countries covered by both (0-10 scales in both)
 gfs_fabre <- fabre_means(fabre) |> select(code, variant, mean) |> pivot_wider(names_from = variant, values_from = mean) |> mutate(question_fabre = wvs_0 - gallup_0) |>
   inner_join(gfs1 |> select(code, question), by = "code")
