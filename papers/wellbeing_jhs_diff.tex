@@ -3,7 +3,7 @@
 % Diff between the version submitted to the Journal of Economic Psychology (wellbeing_joep.tex) and the JHS version (wellbeing_jhs.tex), generated from papers/ with
 % latexdiff --type=UNDERLINE --math-markup=whole wellbeing_joep.tex wellbeing_jhs.tex > wellbeing_jhs_diff.tex, plus the \externaldocument[OA-] line below.
 %DIF DEL wellbeing_joep.tex   Fri Dec  4 14:02:32 2026
-%DIF ADD wellbeing_jhs.tex    Wed Dec 16 02:11:19 2026
+%DIF ADD wellbeing_jhs.tex    Wed Dec 16 16:30:49 2026
 \newif\ifblind
 %DIF 3c3-5
 %DIF < \blindfalse % The Journal of Economic Psychology does not admit anonymized submissions: keep \blindfalse
@@ -222,7 +222,7 @@ Second, the region advantage in the WVS rests on two regional deviations from th
 \DIFdel{, vs. \ }%DIFDELCMD < \slopeTenGallup %%%
 \DIFdel{in Gallup and }%DIFDELCMD < \slopeTenWVS %%%
 \DIFdel{in }\DIFdelend the \DIFdelbegin \DIFdel{WVS): the satisfaction question adds dispersion around the income gradient, but the flatter WVS gradient appears to be specific to its samples. Wording also has a sizeable }\DIFdelend \DIFaddbegin \DIFadd{cross-country variance of the WVS--Gallup gap. In the Gallup World Poll of 2007--2009, which asked the WVS's life-satisfaction question in }\nGWPCountries \DIFadd{countries, the two questions are about equally related to GDP, and the question gap accounts for none of the WVS--Gallup gap. Pooling all sources, the Gallup--WVS difference in income gradients is attributed to the survey rather than to the question (share due to the question: }\pooledShareQuestion\DIFadd{\%; 95\% CI }[\pooledLowShareQuestion\DIFadd{\%; }\pooledHighShareQuestion\DIFadd{\%}]\DIFadd{); the GFS alone would attribute it to the question. The experiment shows that the question has a large causal }\DIFaddend effect on levels\DIFdelbegin \DIFdel{: the ladder shifts answers by }%DIFDELCMD < \effectLadder %%%
-\DIFdel{points}\DIFdelend , which explains why \DIFdelbegin \DIFdel{Gallup levels are lower than WVS levels in high-income countries}\DIFdelend \DIFaddbegin \DIFadd{WVS answers are higher than Gallup answers in rich countries, but its ten countries are too few, and too similar in income, to pin down its effect on the income gradient}\DIFaddend .
+\DIFdel{points}\DIFdelend , which explains why \DIFdelbegin \DIFdel{Gallup levels are lower than WVS levels in high-income countries }\DIFdelend \DIFaddbegin \DIFadd{WVS answers are higher than Gallup answers in rich countries, but its ten countries are too few, and too similar in income, to pin down its effect on the income gradient}\DIFaddend .
 
 The paper contributes to three literatures. It adds to the debate on the relationship between income and well-being across countries \DIFdelbegin \DIFdel{and over time \mbox{%DIFAUXCMD
 \citep{easterlin_does_1974,easterlin_happiness_2010,stevenson_economic_2008,deaton_income_2008,jebb_happiness_2018,proto_life_2015,powdthavee_top_2017,pirla_income_2025} }\hskip0pt%DIFAUXCMD
@@ -256,7 +256,7 @@ Section~\ref{sec:data} presents the data. Section~\ref{sec:region} compares inco
 
 The World Values Survey (WVS) is the longest-running cross-national survey of values and subjective well-being. I use the WVS time-series file \citep{wvs_trend_2022}, which pools the seven waves conducted between 1981 and 2022, and complete it with the Joint EVS/WVS 2017--2022 dataset \citep{evs_wvs_joint_2024}, which adds the \nEVSSurveys national surveys of the 2017 wave of the European Values Study (EVS, conducted in 2017--2021) and \nNewWVSSurveys recent WVS surveys (India 2023, Uzbekistan 2022). The EVS asks the same well-being questions, and the combination of the two surveys is standard practice (the so-called Integrated Values Surveys). \DIFdelbegin \DIFdel{The EVS and the WVS are distinct surveys: when }\DIFdelend \DIFaddbegin \DIFadd{When }\DIFaddend both surveyed the same country the same year (\nEVSSameYearWVS cases), I keep both surveys as separate observations.
 For brevity, I refer to the combined data as the WVS: \DIFaddbegin \DIFadd{it comprises }\DIFaddend \nWVSRespondents respondents in \DIFdelbegin %DIFDELCMD < \nWVSCountryYears %%%
-\DIFdelend \DIFaddbegin \nWVSSurveys \DIFadd{national surveys (}\DIFaddend country-years\DIFdelbegin \DIFdel{and }\DIFdelend \DIFaddbegin \DIFadd{) of }\DIFaddend \nWVSCountries countries. National samples are designed to be representative of the adult population, typically with 1,000 to 3,000 respondents, and most interviews are conducted face-to-face\DIFdelbegin \DIFdel{(though some recent national surveys used web, mail or mixed modes, e.g.\ the WVS in the United States in 2017 and in Japan in 2019, or the EVS in Switzerland in 2017). All }\DIFdelend \DIFaddbegin \DIFadd{.}\footnote{\DIFadd{Some recent national surveys used web, mail or mixed modes, e.g.\ the WVS in the United States in 2017 and in Japan in 2019, or the EVS in Switzerland in 2017.}} \DIFadd{Country-year }\DIFaddend statistics use the survey weights provided by the WVS and the EVS.\DIFaddbegin \footnote{\DIFadd{Unweighted means give virtually identical results: their correlation with weighted means is }\corWVSWeightedUnweighted \DIFadd{across country-years.}}
+\DIFdelend \DIFaddbegin \nWVSSurveys \DIFadd{national surveys (}\DIFaddend country-years\DIFdelbegin \DIFdel{and }\DIFdelend \DIFaddbegin \DIFadd{) of }\DIFaddend \nWVSCountries countries. National samples are designed to be representative of the adult population, typically with 1,000 to 3,000 respondents, and most interviews are conducted face-to-face\DIFdelbegin \DIFdel{(though some recent national surveys used web, mail or mixed modes, e.g.\ the WVS in the United States in 2017 and in Japan in 2019, or the EVS in Switzerland in 2017).All }\DIFdelend \DIFaddbegin \DIFadd{.}\footnote{\DIFadd{Some recent national surveys used web, mail or mixed modes, e.g.\ the WVS in the United States in 2017 and in Japan in 2019, or the EVS in Switzerland in 2017.}} \DIFadd{Country-year }\DIFaddend statistics use the survey weights provided by the WVS and the EVS.\DIFaddbegin \footnote{\DIFadd{Unweighted means give virtually identical results: their correlation with weighted means is }\corWVSWeightedUnweighted \DIFadd{across country-years.}}
 \DIFaddend 
 
 The WVS contains two questions on subjective well-being:
@@ -780,52 +780,56 @@ The satisfaction question does not appear to weaken the gradient, but it produce
 
 %DIF <  wording effect: ladder lower than satisfaction
 \DIFdelbegin \DIFdel{Although levels matter less than correlations for our question, the experiment also explains why the WVS yields higher levels than Gallup. Online Appendix Table~\ref{OA-tab:fabre_regressions} reports regressions of the answer on the randomized treatments, with }\DIFdelend \DIFaddbegin \DIFadd{To use all sources at once, I stack the country means of Gallup and the WVS (in the latest year observed by both surveys, }\nPooledGallupWVS \DIFadd{countries), of the GFS and of the Gallup World Poll of 2007--2009 (both questions, latest year for each country) and of the experiment (four variants), with 1--10 answers stretched to 0--10. I regress these means on }\DIFaddend country fixed effects, \DIFdelbegin \DIFdel{survey weights and heteroskedasticity-robust standard errors. The ladder wording shifts answers by }%DIFDELCMD < \effectLadder %%%
-\DIFdel{points on average (s.e}\DIFdelend \DIFaddbegin \DIFadd{on fixed effects for each combination of source, question and scale, and on log GDP per capita interacted with the question (life evaluation vs.\ satisfaction), the scale (1--10 vs}\DIFaddend .\ \DIFdelbegin %DIFDELCMD < \seLadder%%%
-\DIFdel{) : respondents rate their lives lower on the ``best possible life'' ladder than when asked how satisfied they are, in line with evidence that the ladder evokes power and wealth more than life satisfaction does \mbox{%DIFAUXCMD
+\DIFdel{points on average (s.e}\DIFdelend \DIFaddbegin \DIFadd{on fixed effects for each combination of source, question and scale, and on log GDP per capita interacted with the question (life evaluation vs}\DIFaddend .\ \DIFdelbegin %DIFDELCMD < \seLadder%%%
+\DIFdel{): respondents rate their lives lower on the ``best possible life'' ladder than when asked how satisfied they are, in line with evidence that the ladder evokes power and wealth more than life satisfaction does \mbox{%DIFAUXCMD
 \citep{nilsson_cantril_2024}}\hskip0pt%DIFAUXCMD
-. }%DIFDELCMD < 
+. 
+}%DIFDELCMD < 
 
 %DIFDELCMD < %%%
 %DIF <  wording effect heterogeneous
-\DIFdel{The wording effect varies markedly across countries (Figure~\ref{fig:decomposition}; $\chi^2(9) = \chiHeterogeneityWording$, $p \pHeterogeneityWording$).
-Japan is the only country where the ladder yields }\textit{\DIFdel{higher}} %DIFAUXCMD
+\DIFdel{The wording effect varies markedly across countries (Figure~\ref{fig:decomposition}; $\chi^2(9) = \chiHeterogeneityWording$}\DIFdelend \DIFaddbegin \DIFadd{satisfaction)}\DIFaddend , \DIFdelbegin \DIFdel{$p \pHeterogeneityWording$).Japan is the only country where the ladder yields }\textit{\DIFdel{higher}} %DIFAUXCMD
 \DIFdel{answers than the satisfaction question (by }%DIFDELCMD < \wordingJPN %%%
 \DIFdel{points) ; elsewhere, the wording effect ranges from }%DIFDELCMD < \wordingMin %%%
-\DIFdel{(Spain) to }%DIFDELCMD < \wordingMaxNegative %%%
+\DIFdel{(Spain)to }%DIFDELCMD < \wordingMaxNegative %%%
 \DIFdel{points. Besides, I find no evidence that the wording changes the income gradient }\textit{\DIFdel{within}} %DIFAUXCMD
-\DIFdel{countries: the interaction between the ladder wording and the respondent's income quartile is small and not significant (}%DIFDELCMD < \interactionLadderIncome%%%
+\DIFdel{countries : the interaction between }\DIFdelend the \DIFdelbegin \DIFdel{ladder wording and the respondent's incomequartile is small and not significant (}%DIFDELCMD < \interactionLadderIncome%%%
 \DIFdel{, 95\% CI }%DIFDELCMD < [\ciLowInteractionLadderIncome%%%
 \DIFdel{; }%DIFDELCMD < \ciHighInteractionLadderIncome]%%%
 \DIFdel{, $p \pInteractionLadderIncome$), compared with a gradient of }%DIFDELCMD < \gradientIncomeSatisfaction %%%
 \DIFdel{points per quartile.
-}\DIFdelend \DIFaddbegin \DIFadd{0--10) and the source (WVS, GFS, new survey or Gallup World Poll 2007--2009 vs.\ Gallup). Country fixed effects absorb all differences between countries, including their common income gradient, so that the interactions measure how the differences between measures in a given country vary with income. The Gallup--WVS difference in income gradients then splits into a question, a scale and a survey component.
-}\DIFaddend 
+}%DIFDELCMD < 
 
+%DIFDELCMD < %%%
 %DIF <  scale effect
-\DIFdelbegin \DIFdel{Answers on the }\DIFdelend \DIFaddbegin \begin{table}[htbp]
+\DIFdel{Answers on the 1--10 scale are }%DIFDELCMD < \effectScale %%%
+\DIFdel{points higher than on the 0--10 }\DIFdelend scale (\DIFdelbegin \DIFdel{s.e.}\DIFdelend \DIFaddbegin \DIFadd{1--10 vs.}\DIFaddend \ \DIFdelbegin %DIFDELCMD < \seScale%%%
+\DIFdel{). Once }\DIFdelend \DIFaddbegin \DIFadd{0--10) and the source (WVS, GFS, new survey or Gallup World Poll 2007--2009 vs.\ Gallup). Each source receives the same total weight, so that the sources covering many countries do not dominate the estimates. Country fixed effects absorb all differences between countries, including their common income gradient, so that the interactions measure how the differences between measures in a given country vary with income. The Gallup--WVS difference in income gradients then splits into a question, a scale and a survey component.
+}
+
+\begin{table}[htbp]
     \centering
     \caption{\DIFaddFL{Pooled model of country means: income gradients by question, scale and survey}}\label{tab:pooled}
     \begin{adjustbox}{max width=\textwidth}
     \input{../tables/main/pooled_jhs.tex}
     \end{adjustbox}
-    \begin{tablenote} \textit{\DIFaddFL{Note:}} \DIFaddFL{OLS regression of country mean answers (}\DIFaddendFL 1--10 \DIFdelbeginFL \DIFdelFL{scale are }%DIFDELCMD < \effectScale %%%
-\DIFdelFL{points higher than on the }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{answers stretched to 0--10) on country fixed effects, source $\times$ question $\times$ scale fixed effects, and the country's log GDP per capita (centered) interacted with the variables shown. Sources: Gallup and WVS/EVS (latest year observed by both), GFS wave 1, Gallup World Poll 2007--2009 (GWP, both questions, latest year of each country; life satisfaction from the World Database of Happiness), }\newsurvey\DIFaddFL{. Reference: Gallup, life satisfaction, }\DIFaddendFL 0--10 scale\DIFdelbeginFL \DIFdelFL{(s. e. \ }%DIFDELCMD < \seScale%%%
-\DIFdelFL{). Once 1--10 answers are linearly stretched to }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{. Standard errors clustered by country in parentheses. * $p<.05$, ** $p<.01$, *** $p<.001$. Difference in income gradients: (life evaluation, Gallup, }\DIFaddendFL 0--10\DIFdelbeginFL \DIFdelFL{with $x \mapsto (x-1) \times 10/9$, which maps 1 to 0 and 10 to 10}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{) minus (life satisfaction, WVS, 1--10), in points per unit of $\log_{10}$ GDP, split into the shares due to each term. In column (2)}\DIFaddendFL , the scale effect \DIFdelbeginFL \DIFdelFL{becomes }%DIFDELCMD < \effectScaleZeroTen%%%
-\DIFdelFL{: the stretch lowers each answer $x$ by $(10-x)/9$, i.e. \ by about 0.4 points at the average answer.The interaction between wording and scale is not significant (}%DIFDELCMD < \interactionLadderScale%%%
-\DIFdelFL{, s.e.\ }%DIFDELCMD < \seInteractionLadderScale%%%
-\DIFdelFL{, $p \pInteractionLadderScale$).
-}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{cannot be separated from the WVS survey effect. Column (4) corresponds to the specification without the Gallup World Poll of 2007--2009.}\end{tablenote}
+    \begin{tablenote} \textit{\DIFaddFL{Note:}} \DIFaddFL{OLS regression of country mean answers (}\DIFaddendFL 1--10 answers \DIFdelbeginFL \DIFdelFL{are linearly }\DIFdelendFL stretched to 0--10\DIFdelbeginFL \DIFdelFL{with $x \mapsto (x-1) \times 10/9$, which maps }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{) on country fixed effects, source $\times$ question $\times$ scale fixed effects, and the country's log GDP per capita (centered) interacted with the variables shown. Sources: Gallup and WVS/EVS (latest year observed by both), GFS wave }\DIFaddendFL 1\DIFdelbeginFL \DIFdelFL{to 0 and 10 to 10, the scale effect becomes }%DIFDELCMD < \effectScaleZeroTen%%%
+\DIFdelFL{: the stretch lowers each answer $x$ by $(10-x)/9$, i. e. \ by about 0.4 points at the average answer. The interaction between wording and scale is not significant (}%DIFDELCMD < \interactionLadderScale%%%
+\DIFdelFL{, s.e. \ }%DIFDELCMD < \seInteractionLadderScale%%%
+\DIFdelendFL \DIFaddbeginFL \DIFaddFL{, Gallup World Poll 2007--2009 (GWP, both questions, latest year of each country; life satisfaction from the World Database of Happiness), }\newsurvey\DIFaddFL{. Reference: Gallup, life satisfaction, 0--10 scale. Standard errors clustered by country in parentheses. * $p<.05$}\DIFaddendFL , \DIFdelbeginFL \DIFdelFL{$p \pInteractionLadderScale$).
+}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{** $p<.01$, *** $p<.001$. Difference in income gradients: (life evaluation, Gallup, 0--10) minus (life satisfaction, WVS, 1--10), in points per unit of $\log_{10}$ GDP, split into the shares due to each term. Column (1): each source has the same total weight; column (2): unweighted; columns (3)--(5): same total weight per source, dropping one source. In column (5), the scale effect cannot be separated from the WVS survey effect.}\end{tablenote}
 \end{table}
 \DIFaddend 
 
 %DIF <  question explains most of Gallup--WVS gap in average level
-\DIFdelbegin \DIFdel{To relate these effects to the Gallup--WVS gap, I define for each country $c$ the observed gap $D_c = W_c - G_c$, where $W_c$ is mean satisfaction in the WVS and $G_c$ the mean ladder in Gallup the same year (as in Section~\ref{subsec:ten_countries}), and the question effect $Q_c = F_c(\text{satisfaction 1--10}) - F_c(\text{ladder 0--10})$, the differencebetween the mean answers to the two original variants in the experiment, measured on the same sample. The residual $R_c = D_c - Q_c$ is the part of the gap due to samples in the broad sense. On average, WVS answers exceed Gallup answers by $D = \decompMeanGap$ points, and the question effect is even larger: $Q = \decompMeanQuestion$ points (Online Appendix Tables~\ref{OA-tab:decomposition_country} and \ref{OA-tab:decomposition_summary}). The question thus fully accounts for the higher level of WVS answers in high-income countries}\DIFdelend \DIFaddbegin \DIFadd{With all sources (Table~\ref{tab:pooled}, column 1)}\DIFaddend , \DIFdelbegin \DIFdel{and }\DIFdelend the \DIFdelbegin \DIFdel{residual is small ($R = \decompMeanResidual$, 95\% CI }%DIFDELCMD < [\decompLowMeanResidual%%%
-\DIFdel{; }%DIFDELCMD < \decompHighMeanResidual]%%%
-\DIFdel{). 
-Since the two components move in opposite directions, another way to summarize the level difference is to compare the size of the two movements: the question accounts for $|\bar Q|/(|\bar Q|+|\bar R|) = \decompShareAbsQuestionPct\%$ }\DIFdelend \DIFaddbegin \DIFadd{income gradient of life evaluation is slightly flatter than that of life satisfaction }\DIFaddend (\DIFdelbegin \DIFdel{95\% CI }%DIFDELCMD < [\decompLowShareAbsQuestionPct%%%
+\DIFdelbegin \DIFdel{To relate these effects to the }\DIFdelend \DIFaddbegin \DIFadd{With all sources (Table~\ref{tab:pooled}, column 1), the income gradients of life evaluation and life satisfaction hardly differ (}\pooledCoefIsLadder \DIFadd{points per unit of $\log_{10}$ GDP, $p \pPooledIsLadder$), whereas the WVS survey has a flatter gradient than Gallup (}\pooledCoefSrcWvs\DIFadd{, $p \pPooledSrcWvs$) and the scale makes no significant difference. The model implies a }\DIFaddend Gallup--WVS \DIFdelbegin \DIFdel{gap, I define for each country $c$ the observed gap $D_c = W_c - G_c$, where $W_c$ is mean satisfaction in the WVS and $G_c$ the mean ladder in Gallup the same year (as in Section~\ref{subsec:ten_countries}), and the question effect $Q_c = F_c(\text{satisfaction 1--10}) - F_c(\text{ladder 0--10})$, the difference between the mean answers to the two original variants in the experiment, measured on the same sample. The residual $R_c = D_c - Q_c$ is }\DIFdelend \DIFaddbegin \DIFadd{difference in gradients of }\pooledTotal \DIFadd{points, close to the one observed directly (}\pooledObservedDiff\DIFadd{). In the model, the income gradient of each measure is that of the reference (life satisfaction, 0--10 scale, Gallup survey) plus the coefficients of its features: the Gallup measure adds the life-evaluation term, }\DIFaddend the \DIFdelbegin \DIFdel{part of }\DIFdelend \DIFaddbegin \DIFadd{WVS measure adds the 1--10 scale and WVS terms. The difference between the two gradients is therefore the coefficient of life evaluation $\times$ log GDP minus those of scale 1--10 $\times$ log GDP and of WVS $\times$ log GDP, and the share due to }\DIFaddend the \DIFdelbegin \DIFdel{gap due to samples in the broad sense. On average, WVS answers exceed Gallup answers by $D = \decompMeanGap$ points, and the question effect is even larger: $Q = \decompMeanQuestion$ points (Online Appendix Tables~\ref{OA-tab:decomposition_country} and \ref{OA-tab:decomposition_summary}). The question thus fully accounts for the higher level of WVS answers in high-income countries, }\DIFdelend \DIFaddbegin \DIFadd{question is the first of these three terms divided by their sum. The GFS, the Gallup World Poll of 2007--2009 and the new survey do not enter this difference: because each of them asks both questions (}\DIFaddend and the \DIFdelbegin \DIFdel{residual is small ($R = \decompMeanResidual$, }\DIFdelend \DIFaddbegin \DIFadd{new survey uses both scales), they serve to identify the question and scale coefficients. With all sources, the share due to the question is }\pooledShareQuestion\DIFadd{\% (}\DIFaddend 95\% CI [\DIFdelbegin %DIFDELCMD < \decompLowMeanResidual%%%
+\DIFdel{; }%DIFDELCMD < \decompHighMeanResidual%%%
+\DIFdelend \DIFaddbegin \pooledLowShareQuestion\DIFadd{\%; }\pooledHighShareQuestion\DIFadd{\%}\DIFaddend ]\DIFdelbegin \DIFdel{). 
+Since the two components move in opposite directions, another way to summarize the level difference is to compare the size of the two movements: }\DIFdelend \DIFaddbegin \DIFadd{, resampling countries), and the difference is attributed to the survey (}\pooledShareSurvey\DIFadd{\%).
+This attribution results from two within-survey comparisons pointing in opposite directions. Without the Gallup World Poll (column 3), }\DIFaddend the question accounts for \DIFdelbegin \DIFdel{$|\bar Q|/(|\bar Q|+|\bar R|) = \decompShareAbsQuestionPct\%$ (95\% CI }%DIFDELCMD < [\decompLowShareAbsQuestionPct%%%
 \DIFdel{\%; }%DIFDELCMD < \decompHighShareAbsQuestionPct%%%
-\DIFdel{\%}%DIFDELCMD < ]%%%
-\DIFdel{) of }\DIFdelend \DIFaddbegin \pooledCoefIsLadder \DIFadd{points per unit of $\log_{10}$ GDP, $p \pPooledIsLadder$), whereas the WVS survey has a much flatter gradient than Gallup (}\pooledCoefSrcWvs\DIFadd{, $p \pPooledSrcWvs$) and the scale makes no significant difference. The model implies a Gallup--WVS difference in gradients of }\pooledTotal \DIFadd{points, close to the one observed directly (}\pooledObservedDiff\DIFadd{). In the model, }\DIFaddend the \DIFdelbegin \DIFdel{gross differencein levels.
+\DIFdel{\% }%DIFDELCMD < ]%%%
+\DIFdel{) of the gross differencein levels.
 }%DIFDELCMD < 
 
 %DIFDELCMD < \begin{figure}[htbp]
@@ -838,37 +842,37 @@ Since the two components move in opposite directions, another way to summarize t
 %DIFDELCMD < \label{fig:decomposition}
 %DIFDELCMD <     \begin{minipage}{.9\textwidth}\footnotesize %%%
 \textit{\DIFdelFL{Note:}} %DIFAUXCMD
-\DIFdelFL{$D$: mean satisfaction (WVS/EVS, }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{income gradient of each measure is that of the reference (life satisfaction, 0--10 scale, Gallup survey) plus the coefficients of its features: the Gallup measure adds the life-evaluation term, the WVS measure adds the }\DIFaddendFL 1--10 \DIFdelbeginFL \DIFdelFL{) minus mean ladder (Gallup, 0--10), same year. $Q$: mean answer to satisfaction }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{scale and WVS terms. The difference between the two gradients is therefore the coefficient of life evaluation $\times$ log GDP minus those of scale }\DIFaddendFL 1--10 \DIFdelbeginFL \DIFdelFL{minus mean answer to ladder 0--10}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{$\times$ log GDP and of WVS $\times$ log GDP}\DIFaddendFL , \DIFdelbeginFL %DIFDELCMD < \newsurvey%%%
-\DIFdelFL{. $R = D - Q$.}%DIFDELCMD < \end{minipage}
+\DIFdelFL{$D$: mean satisfaction (WVS/EVS, 1--10) minus mean ladder (Gallup, 0--10), same year. $Q$: mean answer to satisfaction 1--10 minus mean answer to ladder 0--10}\DIFdelendFL \DIFaddbeginFL \pooledShareQuestionNoGwp\DIFaddFL{\% of the difference}\DIFaddendFL , \DIFdelbeginFL %DIFDELCMD < \newsurvey%%%
+\DIFdelFL{. $R = D - Q$. }%DIFDELCMD < \end{minipage}
 %DIFDELCMD < \end{figure}
 %DIFDELCMD < 
 
 %DIFDELCMD < %%%
 %DIF <  heterogeneous effects don't explain gap variation % could be cut
-\DIFdel{The heterogeneous question effect does not, however, explain why the gap varies across countries. Since $D_c = Q_c + R_c$, the cross-country variance of the gap splits into
+\DIFdel{The heterogeneous question effect does not, however, explain why the gap varies across countries. Since $D_c = Q_c + R_c$, }\DIFdelend \DIFaddbegin \DIFadd{as the GFS then identifies the question effect; without the GFS (column 4), for }\pooledShareQuestionNoGfs\DIFadd{\%. Without weights (column 2), }\DIFaddend the \DIFdelbegin \DIFdel{cross-country variance of the gap splits into
 }\begin{displaymath}
     \DIFdel{\mathrm{var}(D) = \mathrm{cov}(D,Q) + \mathrm{cov}(D,R).
 }\end{displaymath}%DIFAUXCMD
 %DIFDELCMD < 
 
 %DIFDELCMD < %%%
-\DIFdel{The share attributable }\DIFdelend \DIFaddbegin \DIFadd{and the share due to the question is the first of these three terms divided by their sum. The GFS, the Gallup World Poll of 2007--2009 and the new survey do not enter this difference: because each of them asks both questions (and the new survey uses both scales), they serve to identify the question and scale coefficients. With all sources, the share due }\DIFaddend to the question \DIFdelbegin \DIFdel{, $\mathrm{cov}(D,Q)/\mathrm{var}(D)$, is only }%DIFDELCMD < \decompVarShareQuestionPct%%%
-\DIFdelend \DIFaddbegin \DIFadd{is }\pooledShareQuestion\DIFaddend \% (95\% CI [\DIFdelbegin %DIFDELCMD < \decompLowVarShareQuestionPct%%%
+\DIFdel{The share attributable }\DIFdelend \DIFaddbegin \DIFadd{Gallup World Poll, which covers four times as many countries as the GFS, dominates and the share due }\DIFaddend to the question \DIFdelbegin \DIFdel{, $\mathrm{cov}(D,Q)/\mathrm{var}(D)$, is only }%DIFDELCMD < \decompVarShareQuestionPct%%%
+\DIFdel{\% (95\% CI }%DIFDELCMD < [\decompLowVarShareQuestionPct%%%
 \DIFdel{\%; }%DIFDELCMD < \decompHighVarShareQuestionPct%%%
-\DIFdelend \DIFaddbegin \pooledLowShareQuestion\DIFadd{\%; }\pooledHighShareQuestion\DIFaddend \%]\DIFdelbegin \DIFdel{): %DIF < , and the share attributable to the residual, $\mathrm{cov}(D,R)/\mathrm{var}(D)$, is \decompVarShareResidualPct\% ([\decompLowVarShareResidualPct\%; \decompHighVarShareResidualPct\%]): 
+\DIFdel{\%}%DIFDELCMD < ]%%%
+\DIFdel{): %DIF < , and the share attributable to the residual, $\mathrm{cov}(D,R)/\mathrm{var}(D)$, is \decompVarShareResidualPct\% ([\decompLowVarShareResidualPct\%; \decompHighVarShareResidualPct\%]): 
 countries with a larger question effect do not tend to have a larger gap. Accordingly, predicting each country's Gallup mean by subtracting its own question effect $Q_c$ from its WVS mean does worse (root mean squared error: }%DIFDELCMD < \decompRmsePredictionGallup%%%
-\DIFdel{)than simply subtracting the average gap (}%DIFDELCMD < \decompRmseNaive%%%
-\DIFdel{).
+\DIFdel{) than simply subtracting the average gap (}%DIFDELCMD < \decompRmseNaive%%%
+\DIFdel{) . 
 }%DIFDELCMD < 
 
 %DIFDELCMD < %%%
 %DIF <  new data lower than both WVS/Gallup in levels
-\DIFdel{Samples asked the same question also differ markedly. Gallup respondents (2023--2025)rate their lives }%DIFDELCMD < \meanSampleEffectGallup %%%
+\DIFdel{Samples asked the same question also differ markedly. Gallup respondents (2023--2025) rate their lives }%DIFDELCMD < \meanSampleEffectGallup %%%
 \DIFdel{points higher on the ladder 0--10 than online respondents in 2025, and WVS respondents }%DIFDELCMD < \meanSampleEffectWVS %%%
 \DIFdel{points higher on satisfaction 1--10 (even in the United States, where the 2017 WVS was itself conducted online: }%DIFDELCMD < \sampleEffectUSWVS %%%
-\DIFdel{points) . And in the }%DIFDELCMD < \nEVSvsWVS %%%
-\DIFdel{countriessurveyed separately by the EVS and }\DIFdelend \DIFaddbegin \DIFadd{, resampling countries), and the difference is attributed to the survey (}\pooledShareSurvey\DIFadd{\%).
-This attribution rests on the Gallup World Poll, which covers four times as many countries as the GFS. Without it (column 4), }\DIFaddend the \DIFdelbegin \DIFdel{WVS in 2017--2022, with }\DIFdelend \DIFaddbegin \DIFadd{question accounts for }\pooledShareQuestionNoGwp\DIFadd{\% of the difference, as the GFS then identifies the question effect; dropping the GFS (column 3) or the experiment (column 2) changes little. The conclusion thus depends on which within-survey comparison is more relevant. The Gallup World Poll has two advantages: it covers more countries, and its life-satisfaction question is worded as in the WVS, whereas the GFS uses a different wording and introduces it with the ladder image. Overall, the evidence does not support the view that the question explains }\DIFaddend the \DIFdelbegin \DIFdel{same question, mean satisfaction differs by }%DIFDELCMD < \meanAbsDiffEVSWVS %%%
+\DIFdel{points). And in the }%DIFDELCMD < \nEVSvsWVS %%%
+\DIFdel{countries surveyed separately by the EVS and the WVS in 2017--2022, with }\DIFdelend \DIFaddbegin \DIFadd{is }\pooledShareQuestionUnweighted\DIFadd{\%; dropping the experiment (column 5) changes nothing. The conclusion thus depends on which within-survey comparison is more relevant. The Gallup World Poll covers more countries and asks life satisfaction with the WVS wording; the GFS is more recent, but uses a different wording and introduces life satisfaction with the ladder image. Overall, the evidence does not support the view that the question explains }\DIFaddend the \DIFdelbegin \DIFdel{same question, mean satisfaction differs by }%DIFDELCMD < \meanAbsDiffEVSWVS %%%
 \DIFdel{points on average (up to }%DIFDELCMD < \maxAbsDiffEVSWVS%%%
 \DIFdel{). }%DIFDELCMD < 
 
