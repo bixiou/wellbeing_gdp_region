@@ -247,3 +247,10 @@ To do (A = Adrien):
 - [x] Pooled model weighted so that each source has the same total weight (main specification; Adrien's request): question 7% [−19%; 35%], survey 86%; unweighted −28%; without the GWP 98%; without the GFS −44%.
 - [ ] **(A)** Check the framing change (from "the question explains a substantial part" to "surveys matter more for gradients") and decide whether the title/abstract emphasis should change further.
 - [ ] Optional: GFS within-country mode test (web vs phone) is not identified across countries (mode collinear with income: correlation of the gap with the web share −0.64); a within-country comparison by mode in the GFS microdata could be explored.
+
+## 15. Adrien's comments of 16 December 2026 (evening)
+
+- [x] Gallup World Poll: both questions taken from the World Database of Happiness for the same country-year (same survey and weighting), 60 countries, 2007–2008; R² 78% vs 77%; gap slope 0.40 [0.15; 0.60]; share of the WVS − Gallup gap −2%. Our ladder tabulations matched with WDH satisfaction (103 country-years) as robustness.
+- [x] Pooled model: all GWP country-years, reference = Gallup's measure (life evaluation, 0–10, Gallup), equal weight per source: question 1% [−27%; 27%], survey 87%; without GWP 104%; without GFS −43%; unweighted −23%.
+- [x] "Samples in a broad sense" renamed "differences between surveys"; Section 4 and §5.2 retitled "Question vs. survey"; em-dashes removed; flagged semicolons rewritten; five hypotheses for the GFS–GWP disagreement; share explained by the question gap defined at first mention; Online Resource: figures of the other satisfaction / life-evaluation shares (WVS and Gallup side by side).
+- [x] PDF diff against the commented version 8169da6: `papers/wellbeing_jhs_diff_comments.pdf`.
