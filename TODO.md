@@ -237,3 +237,12 @@ To do (A = Adrien):
 - [x] Pooled model: how the attribution to question / scale / survey is computed; why the Gallup World Poll waves with both questions cannot be included (no country means available) and in which direction they would push.
 - [x] Representativeness: the reweighting is within each WVS survey (respondents aged 25+, benchmark shares of tertiary education from UNESCO or Barro–Lee).
 - [x] §5.2 shortened: the summary of the three sources no longer repeats Section 4.
+
+## 14. Gallup World Poll 2007–2009 and 13 WVS indicators (16 December 2026)
+
+- [x] Headline WVS set extended to 13 indicators (5 from happiness, 7 from life satisfaction built as for Gallup, Happy + Satisfied): GDP explains 14% on average vs 33% for region. Gallup averages over its seven indicators reported (42% vs 41%).
+- [x] Gallup World Poll 2007–2009 country means of life satisfaction (0–10, same respondents as the ladder) from the World Database of Happiness (Veenhoven), extracted with its search API (`data/wdh_gallup_world_poll.csv`; means and SDs only, no distributions; Gallup's published estimates, weighted per Gallup's methodology, consistent with the 0.09 mean absolute difference with our unweighted ladder tabulations). 103 country-years, 95 countries. R² 69% (ladder) vs 62% (satisfaction); the satisfaction − ladder gap increases with GDP (slope 0.40) and accounts for −1% of the WVS − Gallup gap (GFS: 41%). In the 21 countries covered by both, the GFS and GWP question gaps correlate at 0.06.
+- [x] Pooled model with the GWP as a fifth source: the question now accounts for −28% [−59%; 2%] of the Gallup − WVS difference in gradients and the survey for 120%; without the GWP, 99% question. Abstract, introduction, §4.2, §4.4, §5.2 and conclusion rewritten accordingly (the question matters for levels; for gradients, surveys matter more).
+- [x] Hypotheses for the GFS vs GWP disagreement written in §4.2 (questionnaire context/position and ladder reminder, mode, wording/translation, period and sample).
+- [ ] **(A)** Check the framing change (from "the question explains a substantial part" to "surveys matter more for gradients") and decide whether the title/abstract emphasis should change further.
+- [ ] Optional: GFS within-country mode test (web vs phone) is not identified across countries (mode collinear with income: correlation of the gap with the web share −0.64); a within-country comparison by mode in the GFS microdata could be explored.
