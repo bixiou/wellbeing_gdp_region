@@ -381,12 +381,14 @@ add_number("nEVSSurveys", nrow(joint_new |> filter(study == "EVS") |> distinct(c
 add_number("nNewWVSSurveys", nrow(joint_new |> filter(study == "WVS") |> distinct(code, year)), 0)
 add_number("nEVSSameYearWVS", nrow(joint_new |> filter(study == "EVS") |> distinct(code, year) |> semi_join(wvs_trend |> distinct(code, year), by = c("code", "year"))), 0)
 
-wellbeing_variables <- c("happy", "very_happy", "very_unhappy", "very_happy_minus_very_unhappy", "happiness_mean", "satisfied_mean", "satisfied", "happiness_layard")
+wellbeing_variables <- c("happy", "very_happy", "very_unhappy", "very_happy_minus_very_unhappy", "happiness_mean", "satisfied_mean", "satisfied",
+                         "very_satisfied", "extremely_satisfied", "completely_satisfied", "unsatisfied", "dissatisfied", "happiness_layard") # 5 from happiness, 7 from life satisfaction (as for Gallup), 1 combined
+negative_variables <- c("very_unhappy", "unsatisfied", "dissatisfied") # indicators of ill-being: the happiest country has the lowest value
 satisfaction_variables <- c("satisfied", "very_satisfied", "extremely_satisfied", "completely_satisfied", "unsatisfied", "dissatisfied", "satisfied_mean")
 wellbeing_names <- c("happy" = "Happy", "very_happy" = "Very Happy", "very_unhappy" = "Very Unhappy", "very_happy_minus_very_unhappy" = "V. Happy -- V. Unhappy",
                      "happiness_mean" = "Happiness (mean)", "satisfied_mean" = "Life satisfaction (mean)", "satisfied" = "Satisfied", "happiness_layard" = "Happy + Satisfied",
                      "very_satisfied" = "Very satisfied (8--10)", "extremely_satisfied" = "Extremely satisfied (9--10)", "completely_satisfied" = "Completely satisfied (10)",
-                     "unsatisfied" = "Unsatisfied (0/1--4)", "dissatisfied" = "Dissatisfied (0/1--2)", "low_satisfaction" = "Below 60\\% of mean satisfaction")
+                     "unsatisfied" = "Unsatisfied (1--4)", "dissatisfied" = "Dissatisfied (1--2)", "low_satisfaction" = "Below 60\\% of mean satisfaction")
 #' Labels of the Gallup indicators (life evaluation: Cantril ladder, 0--10)
 gallup_names <- c("satisfied_mean" = "Life evaluation (mean)", "satisfied" = "Life evaluation 6--10", "very_satisfied" = "Life evaluation 8--10", "extremely_satisfied" = "Life evaluation 9--10",
                   "completely_satisfied" = "Life evaluation 10", "unsatisfied" = "Life evaluation 0--4", "dissatisfied" = "Life evaluation 0--2")
@@ -714,6 +716,7 @@ add_number("shareRegionBetterWVSbest", mean(wvs_like$share_income[wvs_like$incom
 add_number("nSpecsWVS", nrow(wvs_like), 0)
 add_number("meanShareIncomeBest", mean(main_results$share_income[main_results$income == best_income]), 2, percent = TRUE)
 add_number("meanRtwoIncomeBest", mean(main_results$r2_income[main_results$income == best_income]), 2, percent = TRUE)
+add_number("nWVSIndicators", length(wellbeing_variables), 0)
 add_number("meanRtwoIncomePPP", mean(main_results$r2_income[main_results$income == "log_gdp_ppp"]), 2, percent = TRUE)
 add_number("meanRtwoRegion", mean(main_results$r2_region[main_results$income == "log_gdp_ppp"]), 2, percent = TRUE)
 add_number("RtwoSatisfiedMeanPPP", main_results$r2_income[main_results$income == "log_gdp_ppp" & main_results$indicator == "satisfied_mean"], 2, percent = TRUE)
@@ -807,7 +810,7 @@ add_p("pVeryHappy", slopes$p_value[slopes$data == "WVS" & slopes$indicator == "v
 happiest <- expand.grid(indicator = wellbeing_variables, wave = c(as.character(1:7), "all"), stringsAsFactors = FALSE)
 happiest$country <- sapply(seq_len(nrow(happiest)), function(i) {
   d <- if (happiest$wave[i] == "all") wvs_main else wvs_main[wvs_main$wave == as.numeric(happiest$wave[i]), ]
-  best <- if (happiest$indicator[i] == "very_unhappy") which.min(d[[happiest$indicator[i]]]) else which.max(d[[happiest$indicator[i]]])
+  best <- if (happiest$indicator[i] %in% negative_variables) which.min(d[[happiest$indicator[i]]]) else which.max(d[[happiest$indicator[i]]])
   paste(d$country[best], d$year[best]) })
 happiest$region <- wvs_main$region[match(happiest$country, paste(wvs_main$country, wvs_main$year))]
 write.csv(happiest, paste0(tables_folder, "happiest_countries.csv"), row.names = FALSE)
