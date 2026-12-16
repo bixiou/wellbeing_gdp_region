@@ -1805,7 +1805,8 @@ assign(".Random.seed", saved_seed_gfs, envir = .GlobalEnv)
 #     log GDP p.c. (averaged over its observations, centered) interacted with the question (ladder), the scale (1-10) and the source (Gallup = reference).
 #     As country fixed effects absorb the cross-country gradient common to all measures, the interactions are identified by how within-country differences
 #     between measures vary with income: the question effect on the gradient by the GFS and the experiment, the scale effect by the experiment, and the survey
-#     effects by comparisons of the same question across surveys. The Gallup - WVS difference in gradients, delta_ladder - delta_scale - delta_WVS, is then
+#     effects by comparisons of the same question across surveys. Main specification: each source gets the same total weight (otherwise the 95 countries of the Gallup World Poll 2007-2009 dominate the
+#     estimation of the question effect); the unweighted model is a robustness check. The Gallup - WVS difference in gradients, delta_ladder - delta_scale - delta_WVS, is then
 #     decomposed into these three terms. Standard errors clustered by country; shares with a country bootstrap.
 #     The Gallup World Poll waves of 2007-2009 that asked both questions (country means from the World Database of Happiness, see below) enter as a
 #     fifth source, with its own gradient term; specifications drop the experiment, the GFS or the Gallup World Poll 2007-2009 in turn.
@@ -1893,13 +1894,19 @@ pooled <- bind_rows(
                                                                      src_wvs = as.numeric(source == "WVS"), src_gfs = as.numeric(source == "GFS"), src_new = as.numeric(source == "New"),
                                                                      src_gwp = as.numeric(source == "GWP"))
 #' Pooled model of country mean answers (see the summary above)
-#' @param d Stacked data. @param terms Gradient interactions included. @return fixest model.
-pooled_model <- function(d, terms) feols(as.formula(paste("y ~", paste0("lg:", terms, collapse = " + "), "| code + item")), data = d, cluster = ~code)
-pooled_specs <- list(all = list(data = pooled, terms = c("is_ladder", "scale_1_10", "src_wvs", "src_gfs", "src_new", "src_gwp")),
-                     no_new = list(data = pooled |> filter(source != "New"), terms = c("is_ladder", "src_wvs", "src_gfs", "src_gwp")), # scale effect not identified (only the WVS uses 1-10)
-                     no_gfs = list(data = pooled |> filter(source != "GFS"), terms = c("is_ladder", "scale_1_10", "src_wvs", "src_new", "src_gwp")),
-                     no_gwp = list(data = pooled |> filter(source != "GWP"), terms = c("is_ladder", "scale_1_10", "src_wvs", "src_gfs", "src_new")))
-pooled_models <- lapply(pooled_specs, function(sp) pooled_model(sp$data, sp$terms))
+#' @param d Stacked data. @param terms Gradient interactions included.
+#' @param equal_sources If TRUE, each source gets the same total weight (weight 1 / number of observations of the source), so that sources covering many
+#'   countries (the Gallup World Poll 2007-2009) do not dominate the estimation of the question effect. @return fixest model.
+pooled_model <- function(d, terms, equal_sources = TRUE) {
+  d <- d |> group_by(source) |> mutate(w = if (equal_sources) 1 / n() else 1) |> ungroup() |> mutate(w = w / mean(w))
+  feols(as.formula(paste("y ~", paste0("lg:", terms, collapse = " + "), "| code + item")), data = d, weights = ~w, cluster = ~code) }
+all_terms <- c("is_ladder", "scale_1_10", "src_wvs", "src_gfs", "src_new", "src_gwp")
+pooled_specs <- list(all = list(data = pooled, terms = all_terms, equal = TRUE), # main specification: equal weight per source
+                     unweighted = list(data = pooled, terms = all_terms, equal = FALSE),
+                     no_gwp = list(data = pooled |> filter(source != "GWP"), terms = setdiff(all_terms, "src_gwp"), equal = TRUE),
+                     no_gfs = list(data = pooled |> filter(source != "GFS"), terms = setdiff(all_terms, "src_gfs"), equal = TRUE),
+                     no_new = list(data = pooled |> filter(source != "New"), terms = setdiff(all_terms, c("src_new", "scale_1_10")), equal = TRUE)) # scale effect not identified (only the WVS uses 1-10)
+pooled_models <- lapply(pooled_specs, function(sp) pooled_model(sp$data, sp$terms, sp$equal))
 print(etable(pooled_models))
 #' Decomposition of the Gallup - WVS difference in income gradients implied by a pooled model
 #' @param m Model. @return Named vector: difference, question, scale, survey components and shares.
@@ -1914,7 +1921,7 @@ pooled_boot <- t(sapply(1:n_bootstrap, function(b) { draw <- sample(names(by_cod
   d <- bind_rows(lapply(seq_along(draw), function(i) by_code[[draw[i]]] |> mutate(code = paste0(code, "_", i))))
   tryCatch(pooled_decomposition(pooled_model(d, pooled_specs$all$terms)), error = function(e) rep(NA, 7)) }))
 pooled_ci <- apply(pooled_boot, 2, quantile, c(0.025, 0.975), na.rm = TRUE)
-print(round(rbind(pooled_dec, pooled_ci, no_new = pooled_decomposition(pooled_models$no_new), no_gfs = pooled_decomposition(pooled_models$no_gfs)), 3))
+print(round(rbind(pooled_dec, pooled_ci, t(sapply(pooled_models[-1], pooled_decomposition))), 3))
 # Observed difference in gradients between Gallup and the WVS (stretched to 0-10) across the same country-years, for comparison
 observed_diff <- unname(coef(lm(gallup ~ log_gdp_ppp, common_latest))[2] - coef(lm(I((wvs - 1) * 10 / 9) ~ log_gdp_ppp, common_latest))[2])
 # Table: one column per model, then the decomposition of the Gallup - WVS difference in gradients
@@ -1923,12 +1930,12 @@ pooled_rows <- c("is_ladder" = "Life evaluation $\\times$ log GDP", "scale_1_10"
                  "src_gwp" = "Gallup World Poll 2007--09 $\\times$ log GDP")
 cell <- function(m, k) { ct <- coeftable(m); r <- paste0("lg:", k); if (!r %in% rownames(ct)) return(c("", "")) else c(with_stars(ct[r, 1], ct[r, 4], 2), paste0("(", fmt2(ct[r, 2]), ")")) }
 dec_cells <- function(m, s, pct = FALSE) { d <- pooled_decomposition(m); if (pct) sub("^-", "\\\\ensuremath{-}", paste0(round(100 * d[s]), "\\%")) else fmt2(d[s]) }
-lines <- c("\\begin{tabular}{lcccc}", "\\toprule", "& (1) All sources & (2) Without & (3) Without & (4) Without \\\\ & & new survey & GFS & GWP 2007--09 \\\\", "\\midrule",
+lines <- c("\\begin{tabular}{lccccc}", "\\toprule", "& (1) Equal weight & (2) Unweighted & (3) Without & (4) Without & (5) Without \\\\ & per source & & GWP 2007--09 & GFS & new survey \\\\", "\\midrule",
            unlist(lapply(names(pooled_rows), function(k) c(paste(paste(c(pooled_rows[k], sapply(pooled_models, function(m) cell(m, k)[1])), collapse = " & "), "\\\\"),
                                                            paste(paste(c("", sapply(pooled_models, function(m) cell(m, k)[2])), collapse = " & "), "\\\\[2pt]")))),
            paste("Observations (country $\\times$ measure) &", paste(sapply(pooled_models, nobs), collapse = " & "), "\\\\"),
            paste("Countries &", paste(sapply(pooled_specs, function(sp) length(unique(sp$data$code))), collapse = " & "), "\\\\"), "\\midrule",
-           "\\multicolumn{5}{l}{\\textit{Gallup $-$ WVS/EVS difference in income gradients, and its decomposition}} \\\\",
+           "\\multicolumn{6}{l}{\\textit{Gallup $-$ WVS/EVS difference in income gradients, and its decomposition}} \\\\",
            paste("Difference &", paste(sapply(pooled_models, dec_cells, "total"), collapse = " & "), "\\\\"),
            paste("\\quad due to the question &", paste(sapply(pooled_models, dec_cells, "share_question", TRUE), collapse = " & "), "\\\\"),
            paste("\\quad due to the scale &", paste(sapply(names(pooled_models), function(nm) if ("scale_1_10" %in% pooled_specs[[nm]]$terms) dec_cells(pooled_models[[nm]], "share_scale", TRUE) else "--"), collapse = " & "), "\\\\"),
@@ -1936,7 +1943,7 @@ lines <- c("\\begin{tabular}{lcccc}", "\\toprule", "& (1) All sources & (2) With
 writeLines(lines, paste0(tables_folder, "pooled_jhs.tex"))
 for (s in names(pooled_dec)) { pct <- grepl("^share", s)
   add_number(paste0("pooled", camel(s)), pooled_dec[s], 2, percent = pct); add_number(paste0("pooledLow", camel(s)), pooled_ci[1, s], 2, percent = pct); add_number(paste0("pooledHigh", camel(s)), pooled_ci[2, s], 2, percent = pct) }
-for (nm in c("no_new", "no_gfs", "no_gwp")) { d <- pooled_decomposition(pooled_models[[nm]]); add_number(paste0("pooledShareQuestion", camel(nm)), d["share_question"], 2, percent = TRUE)
+for (nm in c("unweighted", "no_new", "no_gfs", "no_gwp")) { d <- pooled_decomposition(pooled_models[[nm]]); add_number(paste0("pooledShareQuestion", camel(nm)), d["share_question"], 2, percent = TRUE)
   add_number(paste0("pooledShareSurvey", camel(nm)), d["share_survey"], 2, percent = TRUE) }
 ct_all <- coeftable(pooled_models$all)
 for (k in c("is_ladder", "scale_1_10", "src_wvs", "src_gfs", "src_new", "src_gwp")) { add_number(paste0("pooledCoef", camel(k)), ct_all[paste0("lg:", k), 1], 2); add_p(paste0("pPooled", camel(k)), ct_all[paste0("lg:", k), 4]) }
