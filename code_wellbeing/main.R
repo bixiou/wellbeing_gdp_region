@@ -959,6 +959,8 @@ add_number("veryHappyKGZ", kgz$very_happy[1], 2, percent = TRUE); add_number("sa
 add_number("maxVeryHappyIsKGZ", as.numeric(which.max(wvs_main$very_happy) == which(wvs_main$code == "KGZ" & wvs_main$year == 2020)[1]), 0)
 add_number("veryUnhappyEGY", wvs_main$very_unhappy[wvs_main$code == "EGY" & wvs_main$year == 2013][1], 2, percent = TRUE)
 scatter_wellbeing(gallup_main |> filter(year == last_year), "satisfied_mean", "gallup_ladder_mean_vs_gdp_ppp", label_year = FALSE, y_label = "Life evaluation (mean), Gallup, last year available")
+for (y in setdiff(satisfaction_variables, "satisfied_mean")) scatter_wellbeing(gallup_main |> filter(year == last_year), y, paste0("gallup_", y, "_vs_gdp_ppp"), label_year = FALSE,
+                                                                     y_label = paste0(gsub("--", "-", gallup_names[y]), ", Gallup, last year available")) # figures of the other Gallup indicators (Online Resource)
 scatter_wellbeing(whr_main |> filter(year == 2025), "satisfied_mean", "whr2025_ladder_vs_gdp_ppp", label_year = FALSE, y_label = "Life evaluation (mean), WHR 2023-2025")
 scatter_wellbeing(wvs_main |> filter(wave == 7), "happy", "wvs_happy_vs_gdp_wave7_weighted", x_var = "gdp", size_pop = TRUE) # as in the presentation: wave 7, nominal GDP, population-weighted
 p_happy_satisfied <- ggplot(wvs_main, aes(x = satisfied, y = happy, color = region, shape = region)) + geom_point() + scale_color_manual(values = region_colors) + scale_shape_manual(values = region_shapes) +
@@ -1822,14 +1824,17 @@ saved_seed_pooled <- .Random.seed; set.seed(20261214)
 # View", 2008) and from data provided by Gallup on request (2009). Only means and standard deviations are available, not the distributions. The extract
 # data/wdh_gallup_world_poll.csv was obtained on 16 December 2026 with the database's search API (POST https://worlddatabaseofhappiness.eur.nl/wp-json/wdoh/search
 # with form = "distributional"), keeping the Gallup World Poll findings for the ladder (WDH code C-BW-c-sq-l-11-c) and life satisfaction (O-SLW-c-sq-n-11-a).
-# Several findings for the same country-year and measure are averaged. Life satisfaction is matched with our tabulation of the ladder for the same country-year
-# (main specification) or with the WDH ladder (robustness).
+# Several findings for the same country-year and measure are averaged. Main specification: both questions from the WDH for the same country-year (same
+# survey, same weighting by Gallup). Robustness: life satisfaction from the WDH matched with our (unweighted) tabulation of the ladder, which covers more
+# country-years.
 wdh <- read.csv(paste0(data_folder, "wdh_gallup_world_poll.csv"), na.strings = "", colClasses = c(iso2 = "character")) |>
   filter(!iso2 %in% c("XY", "ZZ")) |> mutate(code = countrycode(iso2, "iso2c", "iso3c", custom_match = c(XK = "XKX"))) |> group_by(code, year, measure) |> summarise(mean = mean(mean), .groups = "drop") |>
   pivot_wider(names_from = measure, values_from = mean)
-gwp <- wdh |> filter(!is.na(life_satisfaction)) |> rename(ladder_wdh = ladder, satisfaction = life_satisfaction) |>
+gwp <- wdh |> filter(!is.na(life_satisfaction), !is.na(ladder), !is.na(code)) |> rename(satisfaction = life_satisfaction) |> add_gdp() |>
+  filter(!is.na(gdp_ppp)) |> mutate(log_gdp_ppp = log10(gdp_ppp), question = satisfaction - ladder, country = country_of_iso3[code], region = region5_of(code))
+gwp_ours <- wdh |> filter(!is.na(life_satisfaction)) |> select(code, year, satisfaction = life_satisfaction) |>
   inner_join(gallup_main |> select(code, year, ladder = satisfied_mean, gdp_ppp, region), by = c("code", "year")) |>
-  mutate(log_gdp_ppp = log10(gdp_ppp), question = satisfaction - ladder, country = country_of_iso3[code])
+  mutate(log_gdp_ppp = log10(gdp_ppp), question = satisfaction - ladder)
 gwp_check <- wdh |> inner_join(gallup_main |> select(code, year, ladder_ours = satisfied_mean), by = c("code", "year")) |> filter(!is.na(ladder))
 add_number("nGWPWDHLadderCheck", nrow(gwp_check), 0); add_number("corGWPWDHLadder", cor(gwp_check$ladder, gwp_check$ladder_ours), 3)
 add_number("madGWPWDHLadder", mean(abs(gwp_check$ladder - gwp_check$ladder_ours)), 2)
@@ -1845,15 +1850,14 @@ two_question_boot <- function(d) { by_c <- split(d, d$code)
   b <- t(sapply(1:n_bootstrap, function(i) two_question_stats(bind_rows(by_c[sample(names(by_c), replace = TRUE)]))))
   rbind(est = two_question_stats(d), apply(b, 2, quantile, c(0.025, 0.975), na.rm = TRUE)) }
 gwp_stats <- two_question_boot(gwp)
-gwp_wdh_ladder <- gwp |> filter(!is.na(ladder_wdh)) |> mutate(ladder = ladder_wdh, question = satisfaction - ladder)
-gwp_stats_wdh <- two_question_stats(gwp_wdh_ladder)
-print(round(gwp_stats, 3)); print(round(gwp_stats_wdh, 3)); print(gwp |> group_by(region) |> summarise(n = n(), gap = mean(question)))
+gwp_stats_ours <- two_question_stats(gwp_ours)
+print(round(gwp_stats, 3)); print(round(gwp_stats_ours, 3)); print(gwp |> group_by(region) |> summarise(n = n(), gap = mean(question)))
 add_number("nGWP", nrow(gwp), 0); add_number("nGWPCountries", length(unique(gwp$code)), 0); add_number("yearsGWP", paste0(min(gwp$year), "--", max(gwp$year)))
-add_number("nGWPPoor", sum(gwp$log_gdp_ppp < log10(30000)), 0); add_number("nGWPWDHLadder", nrow(gwp_wdh_ladder), 0)
+add_number("nGWPPoor", sum(gwp$log_gdp_ppp < log10(30000)), 0); add_number("nGWPOurs", nrow(gwp_ours), 0); add_number("nGWPOursCountries", length(unique(gwp_ours$code)), 0)
 for (s in colnames(gwp_stats)) { pct <- grepl("^r2", s); dg <- if (pct) 2 else 2
   add_number(paste0("gwp", camel(s)), gwp_stats["est", s], dg, percent = pct)
   add_number(paste0("gwpLow", camel(s)), gwp_stats[2, s], dg, percent = pct); add_number(paste0("gwpHigh", camel(s)), gwp_stats[3, s], dg, percent = pct) }
-for (s in c("r2_ladder", "r2_satisfaction", "slope_question")) add_number(paste0("gwpWDH", camel(s)), gwp_stats_wdh[s], 2, percent = grepl("^r2", s))
+for (s in c("r2_ladder", "r2_satisfaction", "slope_question")) add_number(paste0("gwpOurs", camel(s)), gwp_stats_ours[s], 2, percent = grepl("^r2", s))
 for (r in c("Africa", "Asia", "Eastern Europe", "Latin America", "Western")) add_number(paste0("gwpGap", camel(r)), mean(gwp$question[gwp$region == r]), 1)
 # Share of the cross-country variance of the WVS - Gallup gap (latest common year) accounted for by the Gallup World Poll question gap (latest GWP year)
 gwp_latest <- gwp |> group_by(code) |> slice_max(year, with_ties = FALSE) |> ungroup()
@@ -1887,10 +1891,10 @@ pooled <- bind_rows(
   gfs1 |> transmute(code, source = "GFS", is_ladder = 0, scale_1_10 = 0, y = satisfaction, log_gdp = log_gdp_ppp),
   fabre_means(fabre) |> left_join(gdp_ten |> select(code, log_gdp_2025), by = "code") |>
     transmute(code, source = "New", is_ladder = as.numeric(grepl("gallup", variant)), scale_1_10 = as.numeric(grepl("_1$", variant)), y = mean_0_10, log_gdp = log_gdp_2025),
-  gwp_latest |> transmute(code, source = "GWP", is_ladder = 1, scale_1_10 = 0, y = ladder, log_gdp = log_gdp_ppp),
-  gwp_latest |> transmute(code, source = "GWP", is_ladder = 0, scale_1_10 = 0, y = satisfaction, log_gdp = log_gdp_ppp)) |>
+  gwp |> transmute(code, source = "GWP", is_ladder = 1, scale_1_10 = 0, y = ladder, log_gdp = log_gdp_ppp), # all country-years with both questions
+  gwp |> transmute(code, source = "GWP", is_ladder = 0, scale_1_10 = 0, y = satisfaction, log_gdp = log_gdp_ppp)) |>
   filter(!is.na(y), !is.na(log_gdp)) |>
-  group_by(code) |> mutate(lg = mean(log_gdp)) |> ungroup() |> mutate(lg = lg - mean(lg), item = paste(source, is_ladder, scale_1_10),
+  group_by(code) |> mutate(lg = mean(log_gdp)) |> ungroup() |> mutate(lg = lg - mean(lg), item = paste(source, is_ladder, scale_1_10), is_satisfaction = 1 - is_ladder,
                                                                      src_wvs = as.numeric(source == "WVS"), src_gfs = as.numeric(source == "GFS"), src_new = as.numeric(source == "New"),
                                                                      src_gwp = as.numeric(source == "GWP"))
 #' Pooled model of country mean answers (see the summary above)
@@ -1900,7 +1904,7 @@ pooled <- bind_rows(
 pooled_model <- function(d, terms, equal_sources = TRUE) {
   d <- d |> group_by(source) |> mutate(w = if (equal_sources) 1 / n() else 1) |> ungroup() |> mutate(w = w / mean(w))
   feols(as.formula(paste("y ~", paste0("lg:", terms, collapse = " + "), "| code + item")), data = d, weights = ~w, cluster = ~code) }
-all_terms <- c("is_ladder", "scale_1_10", "src_wvs", "src_gfs", "src_new", "src_gwp")
+all_terms <- c("is_satisfaction", "scale_1_10", "src_wvs", "src_gfs", "src_new", "src_gwp") # reference: Gallup's measure (life evaluation, 0-10, Gallup survey)
 pooled_specs <- list(all = list(data = pooled, terms = all_terms, equal = TRUE), # main specification: equal weight per source
                      unweighted = list(data = pooled, terms = all_terms, equal = FALSE),
                      no_gwp = list(data = pooled |> filter(source != "GWP"), terms = setdiff(all_terms, "src_gwp"), equal = TRUE),
@@ -1912,7 +1916,7 @@ print(etable(pooled_models))
 #' @param m Model. @return Named vector: difference, question, scale, survey components and shares.
 pooled_decomposition <- function(m) {
   b <- coef(m); get <- function(k) if (paste0("lg:", k) %in% names(b)) unname(b[paste0("lg:", k)]) else 0
-  question <- get("is_ladder"); scale <- -get("scale_1_10"); survey <- -get("src_wvs"); total <- question + scale + survey
+  question <- -get("is_satisfaction"); scale <- -get("scale_1_10"); survey <- -get("src_wvs"); total <- question + scale + survey # Gallup - WVS = -(WVS features)
   c(total = total, question = question, scale = scale, survey = survey, share_question = question / total, share_scale = scale / total, share_survey = survey / total)
 }
 pooled_dec <- pooled_decomposition(pooled_models$all)
@@ -1925,7 +1929,7 @@ print(round(rbind(pooled_dec, pooled_ci, t(sapply(pooled_models[-1], pooled_deco
 # Observed difference in gradients between Gallup and the WVS (stretched to 0-10) across the same country-years, for comparison
 observed_diff <- unname(coef(lm(gallup ~ log_gdp_ppp, common_latest))[2] - coef(lm(I((wvs - 1) * 10 / 9) ~ log_gdp_ppp, common_latest))[2])
 # Table: one column per model, then the decomposition of the Gallup - WVS difference in gradients
-pooled_rows <- c("is_ladder" = "Life evaluation $\\times$ log GDP", "scale_1_10" = "Scale 1--10 $\\times$ log GDP", "src_wvs" = "WVS/EVS $\\times$ log GDP",
+pooled_rows <- c("is_satisfaction" = "Life satisfaction $\\times$ log GDP", "scale_1_10" = "Scale 1--10 $\\times$ log GDP", "src_wvs" = "WVS/EVS $\\times$ log GDP",
                  "src_gfs" = "GFS $\\times$ log GDP", "src_new" = "New survey $\\times$ log GDP",
                  "src_gwp" = "Gallup World Poll 2007--09 $\\times$ log GDP")
 cell <- function(m, k) { ct <- coeftable(m); r <- paste0("lg:", k); if (!r %in% rownames(ct)) return(c("", "")) else c(with_stars(ct[r, 1], ct[r, 4], 2), paste0("(", fmt2(ct[r, 2]), ")")) }
@@ -1946,7 +1950,7 @@ for (s in names(pooled_dec)) { pct <- grepl("^share", s)
 for (nm in c("unweighted", "no_new", "no_gfs", "no_gwp")) { d <- pooled_decomposition(pooled_models[[nm]]); add_number(paste0("pooledShareQuestion", camel(nm)), d["share_question"], 2, percent = TRUE)
   add_number(paste0("pooledShareSurvey", camel(nm)), d["share_survey"], 2, percent = TRUE) }
 ct_all <- coeftable(pooled_models$all)
-for (k in c("is_ladder", "scale_1_10", "src_wvs", "src_gfs", "src_new", "src_gwp")) { add_number(paste0("pooledCoef", camel(k)), ct_all[paste0("lg:", k), 1], 2); add_p(paste0("pPooled", camel(k)), ct_all[paste0("lg:", k), 4]) }
+for (k in all_terms) { add_number(paste0("pooledCoef", camel(k)), ct_all[paste0("lg:", k), 1], 2); add_p(paste0("pPooled", camel(k)), ct_all[paste0("lg:", k), 4]) }
 add_number("nPooledObs", nobs(pooled_models$all), 0); add_number("nPooledCountries", length(unique(pooled$code)), 0); add_number("pooledObservedDiff", observed_diff, 2)
 add_number("nPooledGallupWVS", nrow(common_latest), 0)
 
