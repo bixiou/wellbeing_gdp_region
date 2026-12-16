@@ -723,6 +723,13 @@ add_number("shareRegionBetterGallup", mean(results$share_income[grepl("^gallup",
 add_number("shareIncomeGallupMean", results$share_income[results$spec == "gallup_last" & results$income == "log_gdp_ppp" & results$indicator == "satisfied_mean"], 2, percent = TRUE)
 add_number("RtwoGallupMeanPPP", results$r2_income[results$spec == "gallup_last" & results$income == "log_gdp_ppp" & results$indicator == "satisfied_mean"], 2, percent = TRUE)
 add_number("RtwoGallupRegion", results$r2_region[results$spec == "gallup_last" & results$income == "log_gdp_ppp" & results$indicator == "satisfied_mean"], 2, percent = TRUE)
+# Averages over the seven indicators built from the 0-10 (Gallup) or 1-10 (WVS) answer distribution, for a like-for-like comparison of the two datasets
+mean_over <- function(sp, stat) mean(results[[stat]][results$spec == sp & results$income == "log_gdp_ppp"])
+add_number("meanRtwoIncomeGallup", mean_over("gallup_last", "r2_income"), 2, percent = TRUE); add_number("meanRtwoRegionGallup", mean_over("gallup_last", "r2_region"), 2, percent = TRUE)
+add_number("meanRtwoIncomeWVSSat", mean_over("wvs_satisfaction", "r2_income"), 2, percent = TRUE); add_number("meanRtwoRegionWVSSat", mean_over("wvs_satisfaction", "r2_region"), 2, percent = TRUE)
+r2_gallup_of <- function(y, stat = "r2_income") results[[stat]][results$spec == "gallup_last" & results$income == "log_gdp_ppp" & results$indicator == y]
+add_number("RtwoGallupExtremelyPPP", r2_gallup_of("extremely_satisfied"), 2, percent = TRUE); add_number("RtwoGallupExtremelyRegion", r2_gallup_of("extremely_satisfied", "r2_region"), 2, percent = TRUE)
+add_number("RtwoGallupCompletelyPPP", r2_gallup_of("completely_satisfied"), 2, percent = TRUE)
 add_number("RtwoWHRPPP", results$r2_income[results$spec == "whr_2025" & results$income == "log_gdp_ppp"], 2, percent = TRUE)
 add_number("RtwoWHRRegion", results$r2_region[results$spec == "whr_2025" & results$income == "log_gdp_ppp"], 2, percent = TRUE)
 add_number("shareRegionBetterWVSonly", robustness$region_better[robustness$spec == "wvs_only"], 2, percent = TRUE)
