@@ -229,3 +229,11 @@ To do (A = Adrien):
 - [x] GAM reduced to one sentence in the main text (details in Online Resource 1).
 - [x] Gallup World Poll waves asking both questions (2007–2010): not re-analyzed (Adrien's choice); the published tables (Barrington-Leigh 2025) are used and point the other way from the GFS (the two questions behave similarly by region). Stated in §4.2, §4.4 and §5.2.
 - [ ] **(A)** Optional: request the Gallup World Poll 2007–2010 microdata with both questions to include them in the pooled model (the main open threat to the GFS-based conclusion).
+
+## 13. Adrien's comments of 16 December 2026
+
+- [x] Gap figure: the slope is that of the WVS − Gallup difference in mean answers (stated explicitly).
+- [x] GFS wave 2: share of the cross-country variance of the WVS − Gallup gap accounted for by the question gap (new macros `gfsCommonTwo*`, `main.R` §3.6).
+- [x] Pooled model: how the attribution to question / scale / survey is computed; why the Gallup World Poll waves with both questions cannot be included (no country means available) and in which direction they would push.
+- [x] Representativeness: the reweighting is within each WVS survey (respondents aged 25+, benchmark shares of tertiary education from UNESCO or Barro–Lee).
+- [x] §5.2 shortened: the summary of the three sources no longer repeats Section 4.
