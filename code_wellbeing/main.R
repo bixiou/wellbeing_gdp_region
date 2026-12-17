@@ -1931,10 +1931,10 @@ observed_diff <- unname(coef(lm(gallup ~ log_gdp_ppp, common_latest))[2] - coef(
 # Table: one column per model, then the decomposition of the Gallup - WVS difference in gradients
 pooled_rows <- c("is_satisfaction" = "Life satisfaction $\\times$ log GDP", "scale_1_10" = "Scale 1--10 $\\times$ log GDP", "src_wvs" = "WVS/EVS $\\times$ log GDP",
                  "src_gfs" = "GFS $\\times$ log GDP", "src_new" = "New survey $\\times$ log GDP",
-                 "src_gwp" = "Gallup World Poll 2007--08 $\\times$ log GDP")
+                 "src_gwp" = "Gallup World Poll 2007--09 $\\times$ log GDP")
 cell <- function(m, k) { ct <- coeftable(m); r <- paste0("lg:", k); if (!r %in% rownames(ct)) return(c("", "")) else c(with_stars(ct[r, 1], ct[r, 4], 2), paste0("(", fmt2(ct[r, 2]), ")")) }
 dec_cells <- function(m, s, pct = FALSE) { d <- pooled_decomposition(m); if (pct) sub("^-", "\\\\ensuremath{-}", paste0(round(100 * d[s]), "\\%")) else fmt2(d[s]) }
-lines <- c("\\begin{tabular}{lccccc}", "\\toprule", "& (1) Equal weight & (2) Unweighted & (3) Without & (4) Without & (5) Without \\\\ & per source & & GWP 2007--08 & GFS & new survey \\\\", "\\midrule",
+lines <- c("\\begin{tabular}{lccccc}", "\\toprule", "& (1) Equal weight & (2) Unweighted & (3) Without & (4) Without & (5) Without \\\\ & per source & & GWP 2007--09 & GFS & new survey \\\\", "\\midrule",
            unlist(lapply(names(pooled_rows), function(k) c(paste(paste(c(pooled_rows[k], sapply(pooled_models, function(m) cell(m, k)[1])), collapse = " & "), "\\\\"),
                                                            paste(paste(c("", sapply(pooled_models, function(m) cell(m, k)[2])), collapse = " & "), "\\\\[2pt]")))),
            paste("Observations (country $\\times$ measure) &", paste(sapply(pooled_models, nobs), collapse = " & "), "\\\\"),

@@ -254,3 +254,5 @@ To do (A = Adrien):
 - [x] Pooled model: all GWP country-years, reference = Gallup's measure (life evaluation, 0–10, Gallup), equal weight per source: question 1% [−27%; 27%], survey 87%; without GWP 104%; without GFS −43%; unweighted −23%.
 - [x] "Samples in a broad sense" renamed "differences between surveys"; Section 4 and §5.2 retitled "Question vs. survey"; em-dashes removed; flagged semicolons rewritten; five hypotheses for the GFS–GWP disagreement; share explained by the question gap defined at first mention; Online Resource: figures of the other satisfaction / life-evaluation shares (WVS and Gallup side by side).
 - [x] PDF diff against the commented version 8169da6: `papers/wellbeing_jhs_diff_comments.pdf`.
+
+- [x] (17 Dec.) Gallup World Poll main specification reverted to WDH life satisfaction matched with our ladder tabulations (103 country-years, 95 countries, 2007–2009), at Adrien's request; WDH-only (60 country-years, same source and weighting) as robustness in a footnote. Pooled model: question 9% [−17%; 36%], survey 82%.
