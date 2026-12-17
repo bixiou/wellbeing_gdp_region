@@ -1,0 +1,1818 @@
+\documentclass[12pt]{article}
+\ifdefined\forceblind\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi \usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx} \usepackage[margin=1in]{geometry}
+\usepackage[natbibapa]{apacite} \bibliographystyle{apacite}
+\AtBeginDocument{\renewcommand{\BRetrievedFrom}{}} \usepackage{url}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, urlcolor=purple, linkcolor=blue, citecolor=violet}
+\urlstyle{same}
+\usepackage{setspace}
+\doublespacing
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs, makecell, threeparttable, adjustbox}
+\usepackage{caption}
+\captionsetup{font={small,stretch=1}, labelfont=bf, skip=6pt}
+\captionsetup[table]{position=above}
+\usepackage{float}
+\usepackage{xspace}
+\xspaceaddexceptions{]\%} \usepackage{xcolor}
+\usepackage{lineno}
+\setlength{\emergencystretch}{2em}
+\newenvironment{tablenote}{\begin{minipage}{\linewidth}\singlespacing\footnotesize}{\end{minipage}}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\nEVSSurveys}{36\xspace}
+\newcommand{\nNewWVSSurveys}{2\xspace}
+\newcommand{\nEVSSameYearWVS}{3\xspace}
+\newcommand{\corGallupWHR}{0.993\xspace}
+\newcommand{\nGallupCountryYears}{2,351\xspace}
+\newcommand{\nGallupCountries}{168\xspace}
+\newcommand{\nWVSCountries}{112\xspace}
+\newcommand{\nWVSRespondents}{501,911\xspace}
+\newcommand{\nNewSurvey}{11,000\xspace}
+\newcommand{\nNewSurveyCountries}{10\xspace}
+\newcommand{\shareRegionBetterNoLatam}{68\xspace}
+\newcommand{\shareRegionBetterNoEE}{84\xspace}
+\newcommand{\shareRegionBetterUN}{99\xspace}
+\newcommand{\bestIncome}{Cluster k=7 nominal\xspace}
+\newcommand{\shareRegionBetterWVS}{88\xspace}
+\newcommand{\shareRegionBetterWVSbest}{78\xspace}
+\newcommand{\nSpecsWVS}{1,547\xspace}
+\newcommand{\meanShareIncomeBest}{32\xspace}
+\newcommand{\meanRtwoIncomeBest}{20\xspace}
+\newcommand{\nWVSIndicators}{13\xspace}
+\newcommand{\meanRtwoIncomePPP}{14\xspace}
+\newcommand{\meanRtwoRegion}{33\xspace}
+\newcommand{\RtwoSatisfiedMeanPPP}{23\xspace}
+\newcommand{\RtwoHappinessMeanPPP}{4\xspace}
+\newcommand{\shareRegionBetterGallup}{34\xspace}
+\newcommand{\RtwoGallupMeanPPP}{61\xspace}
+\newcommand{\RtwoGallupRegion}{48\xspace}
+\newcommand{\meanRtwoIncomeGallup}{42\xspace}
+\newcommand{\meanRtwoRegionGallup}{41\xspace}
+\newcommand{\meanRtwoIncomeWVSSat}{19\xspace}
+\newcommand{\meanRtwoRegionWVSSat}{36\xspace}
+\newcommand{\RtwoGallupExtremelyPPP}{6\xspace}
+\newcommand{\RtwoGallupExtremelyRegion}{22\xspace}
+\newcommand{\RtwoWHRPPP}{63\xspace}
+\newcommand{\shareRegionBetterNoLatamEE}{44\xspace}
+\newcommand{\shareRegionBetterContinents}{51\xspace}
+\newcommand{\shareRegionBetterWB}{55\xspace}
+\newcommand{\cvIncomeSatisfiedMean}{0.21\xspace}
+\newcommand{\cvIncomeBestSatisfiedMean}{0.23\xspace}
+\newcommand{\cvRegionSatisfiedMean}{0.37\xspace}
+\newcommand{\ciLowWVSMeanRIncome}{9\xspace}
+\newcommand{\ciHighWVSMeanRIncome}{20\xspace}
+\newcommand{\ciLowWVSMeanRRegion}{27\xspace}
+\newcommand{\ciHighWVSMeanRRegion}{42\xspace}
+\newcommand{\ciLowWVSMeanShare}{16\xspace}
+\newcommand{\ciHighWVSMeanShare}{32\xspace}
+\newcommand{\ciLowGallupRIncome}{52\xspace}
+\newcommand{\ciHighGallupRIncome}{69\xspace}
+\newcommand{\ciLowGallupRRegion}{38\xspace}
+\newcommand{\ciHighGallupRRegion}{61\xspace}
+\newcommand{\meanShareIncomePPP}{23\xspace}
+\newcommand{\corHappySatisfied}{0.72\xspace}
+\newcommand{\corVeryHappySatisfiedMean}{0.60\xspace}
+\newcommand{\slopeVeryHappy}{0.002\xspace}
+\newcommand{\pVeryHappy}{= .948\xspace}
+\newcommand{\happiestFirst}{Mexico\xspace}
+\newcommand{\happiestFirstN}{16\xspace}
+\newcommand{\happiestSecond}{Switzerland\xspace}
+\newcommand{\happiestSecondN}{15\xspace}
+\newcommand{\happiestThird}{Colombia\xspace}
+\newcommand{\happiestThirdN}{10\xspace}
+\newcommand{\happiestRegionLatinAmerica}{38\xspace}
+\newcommand{\happiestRegionWestern}{36\xspace}
+\newcommand{\happiestRegionAsia}{25\xspace}
+\newcommand{\happiestRegionAfrica}{5\xspace}
+\newcommand{\nHappiestCells}{104\xspace}
+\newcommand{\happiestAllWavesTop}{Kyrgyzstan 2020 (5 indicators, including mean happiness)\xspace}
+\newcommand{\happiestAllWavesOthers}{Mexico 2012, Vietnam 2020, Finland 1981, Malaysia 2012, Qatar 2010 and Tajikistan 2020\xspace}
+\newcommand{\withinRtwoSatisfiedMeanPercent}{34\xspace}
+\newcommand{\withinSlopeSatisfiedMean}{2.31\xspace}
+\newcommand{\crossSlopeSatisfiedMean}{1.14\xspace}
+\newcommand{\RtwoFreedomSatisfaction}{63\xspace}
+\newcommand{\shapleyFreedom}{42\xspace}
+\newcommand{\shapleyFreedomRegion}{21\xspace}
+\newcommand{\shapleyFreedomIncome}{11\xspace}
+\newcommand{\RtwoTolerance}{24\xspace}
+\newcommand{\RtwoGod}{1\xspace}
+\newcommand{\RtwoGrowth}{2\xspace}
+\newcommand{\RtwoMedianIncome}{19\xspace}
+\newcommand{\RtwoHFCE}{30\xspace}
+\newcommand{\RtwoGDPMedianSample}{23\xspace}
+\newcommand{\deatonGrowth}{\ensuremath{-}5.50\xspace}
+\newcommand{\pDeatonGrowth}{= .017\xspace}
+\newcommand{\deatonGrowthNoExCommunist}{\ensuremath{-}0.53\xspace}
+\newcommand{\pDeatonGrowthNoExCommunist}{= .855\xspace}
+\newcommand{\growthCoefWVS}{0.039\xspace}
+\newcommand{\pGrowthWVS}{= .044\xspace}
+\newcommand{\pGrowthGallup}{= .957\xspace}
+\newcommand{\nonresponseSatisfactionWVS}{1.4\xspace}
+\newcommand{\nonresponseHappinessWVS}{1.7\xspace}
+\newcommand{\corNonresponseGDP}{\ensuremath{-}0.09\xspace}
+\newcommand{\gdpKGZ}{5,500\xspace}
+\newcommand{\effectLadder}{\ensuremath{-}0.45\xspace}
+\newcommand{\seLadder}{0.05\xspace}
+\newcommand{\effectScale}{0.14\xspace}
+\newcommand{\interactionLadderIncome}{\ensuremath{-}0.004\xspace}
+\newcommand{\ciLowInteractionLadderIncome}{\ensuremath{-}0.086\xspace}
+\newcommand{\ciHighInteractionLadderIncome}{0.077\xspace}
+\newcommand{\pHeterogeneityWording}{< .001\xspace}
+\newcommand{\decompMeanGap}{0.60\xspace}
+\newcommand{\decompMeanQuestion}{0.71\xspace}
+\newcommand{\decompShareRWordingPooledPct}{56\xspace}
+\newcommand{\decompVarShareQuestionPct}{11\xspace}
+\newcommand{\slopeTenGallup}{4.20\xspace}
+\newcommand{\slopeTenWVS}{1.36\xspace}
+\newcommand{\RtwoTenGallupPercent}{75\xspace}
+\newcommand{\RtwoTenWVSPercent}{16\xspace}
+\newcommand{\RtwoTenNewSurveyLadderPercent}{76\xspace}
+\newcommand{\RtwoTenNewSurveySatisfactionPercent}{31\xspace}
+\newcommand{\slopeTenNewSurveyLadderPooled}{3.60\xspace}
+\newcommand{\slopeTenNewSurveySatisfactionPooled}{3.86\xspace}
+\newcommand{\RtwoTenNewSurveyLadderPooledPercent}{61\xspace}
+\newcommand{\RtwoTenNewSurveySatisfactionPooledPercent}{28\xspace}
+\newcommand{\RtwoTenNewSurveyLadderOneTenPercent}{33\xspace}
+\newcommand{\RtwoTenNewSurveySatisfactionZeroTenPercent}{23\xspace}
+\newcommand{\nCommon}{187\xspace}
+\newcommand{\nCommonCountries}{99\xspace}
+\newcommand{\RtwoCommonGallupPercent}{53\xspace}
+\newcommand{\RtwoCommonWVSPercent}{16\xspace}
+\newcommand{\slopeGapGDP}{\ensuremath{-}1.08\xspace}
+\newcommand{\seSlopeGapGDP}{0.14\xspace}
+\newcommand{\shareIncomeCommonGallup}{51\xspace}
+\newcommand{\shareIncomeCommonWVS}{24\xspace}
+\newcommand{\ratioTertiaryLow}{1.98\xspace}
+\newcommand{\ratioTertiaryHigh}{1.05\xspace}
+\newcommand{\RtwoCommonWVSrawPercent}{19\xspace}
+\newcommand{\RtwoCommonWVSeduAdjPercent}{20\xspace}
+\newcommand{\RtwoCommonGallupSubPercent}{54\xspace}
+\newcommand{\looShareWordingMin}{25\xspace}
+\newcommand{\looShareWordingMax}{107\xspace}
+\newcommand{\looShareWordingMinCountry}{Switzerland\xspace}
+\newcommand{\looShareWordingMaxCountry}{United States\xspace}
+\newcommand{\ciBothLowRDiffNewSurveyPooledPercent}{\ensuremath{-}20\xspace}
+\newcommand{\ciBothHighRDiffNewSurveyPooledPercent}{71\xspace}
+\newcommand{\ciBothLowMeanQuestion}{0.38\xspace}
+\newcommand{\ciBothHighMeanQuestion}{1.04\xspace}
+\newcommand{\nGallupWHR}{1,445\xspace}
+\newcommand{\meanAbsDiffGallupWHR}{0.10\xspace}
+\newcommand{\RtwoGallupUnweightedWHRSample}{0.64\xspace}
+\newcommand{\RtwoWVSSatisfactionUnweighted}{24\xspace}
+\newcommand{\corWVSWeightedUnweighted}{0.999\xspace}
+\newcommand{\RtwoWVSLastSatisfaction}{22\xspace}
+\newcommand{\RtwoGallupAllYears}{61\xspace}
+\newcommand{\shareRegionSignificantlyBetter}{56\xspace}
+\newcommand{\regionBetterByIndicatorMin}{73\xspace}
+\newcommand{\regionBetterByIndicatorMax}{100\xspace}
+\newcommand{\regionBetterByIndicatorMinName}{Dissatisfied (1--2)\xspace}
+\newcommand{\gamCvRegionBetterWVS}{13\xspace}
+\newcommand{\nWVSSurveys}{342\xspace}
+\newcommand{\listWVSNoHappiness}{Colombia 1997 and South Korea 1982\xspace}
+\newcommand{\listWVSNoSatisfaction}{Pakistan 1997 and South Korea 1996\xspace}
+\newcommand{\nWVSSatisfactionMean}{340\xspace}
+\newcommand{\nWVSMinIndicator}{338\xspace}
+\newcommand{\nWVSMainCountries}{112\xspace}
+\newcommand{\nGallupMain}{2,344\xspace}
+\newcommand{\nGallupLast}{167\xspace}
+\newcommand{\nGFSRespondentsOne}{207,919\xspace}
+\newcommand{\nGFSRespondentsTwo}{128,868\xspace}
+\newcommand{\nGFSCountries}{23\xspace}
+\newcommand{\yearsGFSOne}{2022--2024\xspace}
+\newcommand{\gfsRLadderPercent}{45\xspace}
+\newcommand{\gfsLowRLadderPercent}{11\xspace}
+\newcommand{\gfsHighRLadderPercent}{75\xspace}
+\newcommand{\gfsRSatisfactionPercent}{4\xspace}
+\newcommand{\gfsLowRSatisfactionPercent}{0\xspace}
+\newcommand{\gfsHighRSatisfactionPercent}{35\xspace}
+\newcommand{\gfsTwoRLadderPercent}{24\xspace}
+\newcommand{\gfsTwoRSatisfactionPercent}{5\xspace}
+\newcommand{\pGFSSwap}{< .001\xspace}
+\newcommand{\nGFSRich}{11\xspace}
+\newcommand{\gfsRichMeanQuestion}{0.08\xspace}
+\newcommand{\gfsPoorMeanQuestion}{0.92\xspace}
+\newcommand{\nGFSPoor}{12\xspace}
+\newcommand{\gfsRichRLadderPercent}{34\xspace}
+\newcommand{\gfsRichRSatisfactionPercent}{22\xspace}
+\newcommand{\gfsPoorRLadderPercent}{54\xspace}
+\newcommand{\gfsPoorRSatisfactionPercent}{54\xspace}
+\newcommand{\gfsShareIncomeLadder}{45\xspace}
+\newcommand{\gfsShareIncomeSatisfaction}{10\xspace}
+\newcommand{\gfsQuestionEGY}{2.6\xspace}
+\newcommand{\gfsQuestionIND}{1.4\xspace}
+\newcommand{\nGFSCommon}{21\xspace}
+\newcommand{\gfsCommonCorGapQuestion}{0.51\xspace}
+\newcommand{\gfsCommonVarShareQuestion}{41\xspace}
+\newcommand{\gfsCommonLowVarShareQuestion}{13\xspace}
+\newcommand{\gfsCommonHighVarShareQuestion}{85\xspace}
+\newcommand{\gfsCommonTwoVarShareQuestion}{28\xspace}
+\newcommand{\gfsCommonTwoLowVarShareQuestion}{5\xspace}
+\newcommand{\gfsCommonTwoHighVarShareQuestion}{66\xspace}
+\newcommand{\nGWPWDHLadderCheck}{316\xspace}
+\newcommand{\corGWPWDHLadder}{0.994\xspace}
+\newcommand{\madGWPWDHLadder}{0.09\xspace}
+\newcommand{\nGWP}{103\xspace}
+\newcommand{\nGWPCountries}{95\xspace}
+\newcommand{\yearsGWP}{2007--2009\xspace}
+\newcommand{\nGWPWDH}{60\xspace}
+\newcommand{\nGWPWDHCountries}{60\xspace}
+\newcommand{\gwpRLadder}{69\xspace}
+\newcommand{\gwpLowRLadder}{61\xspace}
+\newcommand{\gwpHighRLadder}{76\xspace}
+\newcommand{\gwpRSatisfaction}{62\xspace}
+\newcommand{\gwpLowRSatisfaction}{49\xspace}
+\newcommand{\gwpHighRSatisfaction}{73\xspace}
+\newcommand{\gwpMeanQuestion}{0.36\xspace}
+\newcommand{\gwpSlopeQuestion}{0.40\xspace}
+\newcommand{\gwpLowSlopeQuestion}{0.11\xspace}
+\newcommand{\gwpHighSlopeQuestion}{0.64\xspace}
+\newcommand{\gwpWDHRLadder}{78\xspace}
+\newcommand{\gwpWDHRSatisfaction}{77\xspace}
+\newcommand{\gwpWDHSlopeQuestion}{0.40\xspace}
+\newcommand{\gwpGapAfrica}{\ensuremath{-}0.4\xspace}
+\newcommand{\gwpGapLatinAmerica}{1.4\xspace}
+\newcommand{\gwpCommonVarShareQuestion}{\ensuremath{-}1\xspace}
+\newcommand{\gwpCommonLowVarShareQuestion}{\ensuremath{-}14\xspace}
+\newcommand{\gwpCommonHighVarShareQuestion}{16\xspace}
+\newcommand{\nGFSGWP}{21\xspace}
+\newcommand{\gfsGWPGwpSlopeQuestion}{0.89\xspace}
+\newcommand{\gfsGWPGfsSlopeQuestion}{\ensuremath{-}1.00\xspace}
+\newcommand{\gfsGWPCorQuestions}{0.06\xspace}
+\newcommand{\gfsGWPCorLadders}{0.70\xspace}
+\newcommand{\pooledTotal}{0.94\xspace}
+\newcommand{\pooledShareQuestion}{9\xspace}
+\newcommand{\pooledLowShareQuestion}{\ensuremath{-}17\xspace}
+\newcommand{\pooledHighShareQuestion}{36\xspace}
+\newcommand{\pooledShareSurvey}{82\xspace}
+\newcommand{\pooledShareQuestionUnweighted}{\ensuremath{-}27\xspace}
+\newcommand{\pooledShareQuestionNoGfs}{\ensuremath{-}42\xspace}
+\newcommand{\pooledShareQuestionNoGwp}{98\xspace}
+\newcommand{\pooledCoefIsSatisfaction}{\ensuremath{-}0.08\xspace}
+\newcommand{\pPooledIsSatisfaction}{= .517\xspace}
+\newcommand{\pooledCoefSrcWvs}{\ensuremath{-}0.77\xspace}
+\newcommand{\pPooledSrcWvs}{= .065\xspace}
+\newcommand{\pooledObservedDiff}{0.95\xspace}
+\newcommand{\nPooledGallupWVS}{99\xspace}
+\newcommand{\gallupHappiestFirst}{Denmark\xspace}
+\newcommand{\gallupHappiestFirstN}{22\xspace}
+\newcommand{\gallupHappiestSecond}{Finland\xspace}
+\newcommand{\gallupHappiestSecondN}{21\xspace}
+\newcommand{\gallupHappiestThird}{Netherlands\xspace}
+\newcommand{\gallupHappiestThirdN}{20\xspace}
+\newcommand{\nGallupHappiestCells}{133\xspace}
+\newcommand{\gallupHappiestTopTenAll}{Liberia 2019\xspace}
+\newcommand{\shapleyFreedomGallup}{13\xspace}
+\newcommand{\shapleyFreedomGallupIncome}{32\xspace}
+\newcommand{\shapleyFreedomGallupRegion}{29\xspace}
+\newcommand{\shapleyFreedomMin}{9\xspace}
+\newcommand{\shapleyFreedomMax}{43\xspace}
+ \newcommand{\Rsq}{\ensuremath{R^2}\xspace}
+\newcommand{\newsurvey}{ New survey (2025)\xspace}
+\newcommand{\citeownsurvey}{(reference anonymized)}
+\newif\ifshowregion
+\showregiontrue
+ \newcommand{\ESM}{Online Resource~1}
+
+\title{Does Money Buy National Happiness?\\It Depends on Who You Ask and How}
+
+  \author{}
+
+\date{}
+
+\begin{document}
+\begin{singlespace}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+\noindent Is GDP per capita a good predictor of national well-being? I compare it with a simple alternative, a country's broad world region, in the two main sources of cross-national well-being data. In the World Values Survey and European Values Study (WVS, 1981--2023, \nWVSCountries countries), log GDP per capita explains on average \meanRtwoIncomePPP\% of the cross-country variance of \nWVSIndicators well-being indicators, against \meanRtwoRegion\% for region, mainly because Latin America is happier and Eastern Europe unhappier than their incomes predict. In the Gallup World Poll (\nGallupLast countries), income predicts life evaluation (the Cantril ladder) at least as well as region. Is it because Gallup asks a different question than the WVS's life satisfaction, or because of other differences between the two surveys? Two surveys asking both questions to the same respondents disagree. In the Global Flourishing Study (\nGFSCountries countries, 2022--2024), log GDP explains \gfsRLadderPercent\% of the variance of life evaluation but \gfsRSatisfactionPercent\% of life satisfaction. There, satisfaction exceeds evaluation by about one point in poorer countries only, just as WVS answers exceed Gallup answers. In the Gallup World Poll of 2007--2009 (\nGWPCountries countries), both are about equally related to GDP (\gwpRLadder\% and \gwpRSatisfaction\%). A pooled model of all sources, including an original survey experiment randomizing the question and the scale among \nNewSurvey respondents in ten high-income countries, attributes the Gallup--WVS difference in income gradients to the survey rather than to the question, although the question explains why WVS answers are higher in rich countries.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Subjective well-being $\cdot$ Life satisfaction $\cdot$ Cantril ladder $\cdot$ GDP per capita $\cdot$ World regions $\cdot$ Survey experiment\\
+\noindent\textbf{JEL Classification:} I31 $\cdot$ O15 $\cdot$ O57 $\cdot$ C83
+\end{singlespace}
+\clearpage
+\linenumbers
+
+\section{Introduction}\label{sec:intro}
+
+Which country is the happiest? The answer most often heard, based on the World Happiness Report, is a Scandinavian, high-income country. Behind this answer lies one of the most robust stylized facts of well-being research: across countries, average life evaluations increase with the logarithm of GDP per capita \citep{deaton_income_2008,stevenson_economic_2008,sacks_new_2012}. Using the Gallup World Poll, \citet{deaton_income_2008} finds a correlation above 0.8 between average life evaluation and log GDP per capita; using the World Values Survey (WVS), \citet{inglehart_genes_2000} reported an $R^2$ of about one half for an index of happiness and satisfaction. These correlations are frequently invoked to support the view that economic growth is a reliable route to higher well-being.
+
+This paper revisits the predictive capacity of GDP per capita for national well-being and asks two questions. First, does GDP per capita predict national well-being better than a very simple alternative, the country's world region? Second, why do the two main sources of cross-national data, the Gallup World Poll and the WVS, give different answers to the first question? The two surveys differ in their question. Gallup asks respondents to place their life on a ladder from 0 (worst possible life) to 10 (best possible life), the Cantril ladder, which I call \textit{life evaluation}; the WVS asks how satisfied they are with their life, from 1 to 10, which I call \textit{life satisfaction}.\footnote{I use \textit{well-being} for all the measures studied, including happiness. Life evaluation and life satisfaction are both often called ``life evaluations'' in the literature; I follow \citet{padgett_life_2026} and \citet{tamberg_can_2026} in reserving the term for the Cantril ladder.} But the surveys also differ in everything else (sample composition, sampling frames, interview modes, questionnaires, translations and survey years), which I refer to as differences between \textit{surveys}.
+
+Previous work has noted that income is more strongly related to Gallup's life evaluation than to WVS measures, and hypothesized that WVS samples in developing countries, ``mostly literate and urban'', were less representative \citep{deaton_income_2008}. It has also shown that national income is more closely related to life evaluations than to happiness or emotions \citep{inglehart_development_2008,kahneman_high_2010}. \citet{helliwell_international_2010} suspected instead that the vertical framing of the ladder made respondents think in more material terms. But when the Gallup World Poll asked both questions to the same respondents, in 2007--2010, they had very similar correlates, and their country rankings were much more alike (rank correlation of 0.92) than the rankings of life satisfaction across the Gallup World Poll and the WVS (0.69), which suggests that samples matter more than the question \citep{barrington-leigh_are_2025}. In the Global Flourishing Study (GFS), by contrast, which also asks both questions to the same respondents, the country means of life evaluation correlate with GDP per capita (0.58) but those of life satisfaction do not (0.05) \citep{lomas_exploring_2026}. Life satisfaction is also more strongly correlated with other dimensions of flourishing \citep{padgett_life_2026}, while the ladder evokes power and wealth \citep{nilsson_cantril_2024}. These comparisons hold the sample constant, but they ask the two questions in a fixed order and on the same scale, and none of them decomposes the Gallup--WVS discrepancy.
+
+For the first question, I compare the variance of national well-being explained by income and by region in all waves of the WVS, complemented with the European Values Study (EVS), and of the Gallup World Poll. I use a Shapley decomposition of $R^2$ \citep{lindeman_introduction_1980,gromping_estimators_2007} and leave-one-country-out cross-validation, with confidence intervals that treat countries as the sampling unit. For the second question, I combine three sources of evidence: the GFS, which asks both questions to the same respondents in \nGFSCountries countries at all income levels; a survey experiment that randomizes the question and the response scale among \nNewSurvey respondents in ten high-income countries; and a pooled model of all sources, which decomposes the Gallup--WVS difference in income gradients into the effects of the question, the scale and the survey.
+
+The results are threefold. First, the two datasets show contrasting results. In the WVS, GDP per capita is a weak predictor of national well-being: on average over \nWVSIndicators indicators, it explains \meanRtwoIncomePPP\% of the cross-country variance (95\% CI [\ciLowWVSMeanRIncome\%; \ciHighWVSMeanRIncome\%]), against \meanRtwoRegion\% for region ([\ciLowWVSMeanRRegion\%; \ciHighWVSMeanRRegion\%]), which is the better predictor in and out of sample. In Gallup, by contrast, log GDP per capita explains on average \meanRtwoIncomeGallup\% of the cross-country variance of seven indicators of life evaluation, against \meanRtwoRegionGallup\% for region (\RtwoGallupMeanPPP\% against \RtwoGallupRegion\% for mean life evaluation).
+Second, the region advantage in the WVS rests on two regional deviations from the income gradient: Latin America, happier than its income predicts, and Eastern Europe, unhappier. Third, the question asked does not robustly explain the discrepancy in income gradients. Two surveys asked both questions to the same respondents, with opposite results. In the GFS, log GDP explains \gfsRLadderPercent\% of the cross-country variance of life evaluation but only \gfsRSatisfactionPercent\% of life satisfaction, because life satisfaction exceeds life evaluation by about one point in poorer countries but not in rich ones. This is the same income pattern as the gap between WVS and Gallup answers: the GFS question gap accounts for \gfsCommonVarShareQuestion\% of the cross-country variance of the WVS--Gallup gap. In the Gallup World Poll of 2007--2009, which asked the WVS's life-satisfaction question in \nGWPCountries countries, the two questions are about equally related to GDP, and the question gap accounts for none of the WVS--Gallup gap. Pooling all sources, the Gallup--WVS difference in income gradients is attributed to the survey rather than to the question, which accounts for only \pooledShareQuestion\% of it (95\% CI [\pooledLowShareQuestion\%; \pooledHighShareQuestion\%]), whereas the GFS alone would attribute it to the question. Finally, the experiment shows that the question has a large causal effect on levels, which explains why WVS answers are higher than Gallup answers in rich countries, but its ten countries are too few, and too similar in income, to pin down its effect on the income gradient.
+
+The paper contributes to three literatures. It adds to the debate on the relationship between income and well-being across countries \citep{easterlin_does_1974,easterlin_happiness_2010,stevenson_economic_2008,deaton_income_2008,jebb_happiness_2018,proto_life_2015,powdthavee_top_2017,tamberg_can_2026} by showing that the strength of the cross-country relationship depends on the dataset and on the question, and by benchmarking income against regions. It relates to work on regional and cultural differences in well-being, in particular the high well-being of Latin America \citep{graham_paradox_2009,rojas_handbook_2016,helliwell_international_2010} and the low well-being of transition countries \citep{guriev_unhappiness_2009}, and on the cross-cultural comparability of well-being \citep{diener_culture_2000,exton_comparing_2015,senik_french_2014,conzo_cultural_2017,barrington-leigh_are_2025}. Finally, it contributes to the literature on the measurement of subjective well-being \citep{kahneman_developments_2006,oecd_guidelines_2013,stone_subjective_2013,bond_sad_2019,kaiser_scientific_2022} in two ways. It shows that conclusions depend on how answers are aggregated: in Gallup, income explains \RtwoGallupMeanPPP\% of the cross-country variance of mean life evaluation (against \RtwoGallupRegion\% for region) but only \RtwoGallupExtremelyPPP\% of the share of respondents answering 9 or 10 (against \RtwoGallupExtremelyRegion\% for region), so that national well-being should be assessed with several indicators, not only the mean of one variable.
+And it adds to the comparison of life evaluation and life satisfaction \citep{bjornskov_how_2010,helliwell_international_2010,nilsson_cantril_2024,lomas_exploring_2026,padgett_life_2026,barrington-leigh_are_2025} a randomized comparison crossing the question with the response scale and a decomposition of the Gallup--WVS difference in income gradients, whereas previous work compared rankings and correlates.
+
+Section~\ref{sec:data} presents the data. Section~\ref{sec:region} compares income and region as predictors of national well-being. Section~\ref{sec:discrepancy} investigates the discrepancy between Gallup and the WVS. Section~\ref{sec:discussion} discusses the results and their limitations, and Section~\ref{sec:conclusion} concludes.
+
+\section{Data}\label{sec:data}
+\subsection{World Values Survey}\label{subsec:wvs}
+
+The World Values Survey (WVS) is the longest-running cross-national survey of values and subjective well-being. I use the WVS time-series file \citep{wvs_trend_2022}, which pools the seven waves conducted between 1981 and 2022, and complete it with the Joint EVS/WVS 2017--2022 dataset \citep{evs_wvs_joint_2024}, which adds the \nEVSSurveys national surveys of the 2017 wave of the European Values Study (EVS, conducted in 2017--2021) and \nNewWVSSurveys recent WVS surveys (India 2023, Uzbekistan 2022). The EVS asks the same well-being questions, and the combination of the two surveys is standard practice (the so-called Integrated Values Surveys). When both surveyed the same country the same year (\nEVSSameYearWVS cases), I keep both surveys as separate observations.
+For brevity, I refer to the combined data as the WVS: it comprises \nWVSRespondents respondents in \nWVSSurveys national surveys (country-years) of \nWVSCountries countries. National samples are designed to be representative of the adult population, typically with 1,000 to 3,000 respondents, and most interviews are conducted face-to-face.\footnote{Some recent national surveys used web, mail or mixed modes, e.g.\ the WVS in the United States in 2017 and in Japan in 2019, or the EVS in Switzerland in 2017.} Country-year statistics use the survey weights provided by the WVS and the EVS.\footnote{Unweighted means give virtually identical results: their correlation with weighted means is \corWVSWeightedUnweighted across country-years.}
+
+The WVS contains two questions on subjective well-being:
+\begin{itemize}
+    \item \textit{Happiness}: ``Taking all things together, would you say you are: \textit{Very happy}; \textit{Quite happy}; \textit{Not very happy}; \textit{Not at all happy}.''
+    \item \textit{Life satisfaction}: ``All things considered, how satisfied are you with your life as a whole these days?'', answered on a scale from 1 (\textit{Completely dissatisfied}) to 10 (\textit{Completely satisfied}).
+\end{itemize}
+Two surveys did not ask the happiness question (\listWVSNoHappiness) and two did not ask the life-satisfaction question (\listWVSNoSatisfaction), so that each indicator below is available for \nWVSSatisfactionMean country-years (and the combined index for \nWVSMinIndicator).\footnote{GDP per capita is available for all country-years (Section~\ref{subsec:income}). Within surveys, non-responses are rare (\nonresponseSatisfactionWVS\% for satisfaction and \nonresponseHappinessWVS\% for happiness on average) and uncorrelated with GDP per capita (correlation: \corNonresponseGDP); they are excluded.}
+
+\paragraph{Indicators of national well-being.}
+Because there is no consensus on how to aggregate ordinal answers into a national indicator, and because the ranking of countries can depend on this choice \citep{bond_sad_2019}, I compute \nWVSIndicators indicators for each country-year. Five are built from happiness: \textit{Happy} (share answering \textit{Quite} or \textit{Very happy}); \textit{Very Happy}; \textit{Very Unhappy} (share answering \textit{Not at all happy}); \textit{V.~Happy -- V.~Unhappy} (difference between the two previous shares); and \textit{Happiness (mean)} (answers coded $+3$, $+1$, $-1$, $-3$). Seven are built from life satisfaction, as for Gallup (Section~\ref{subsec:gallup}): \textit{Life satisfaction (mean)} and the shares answering 6 to 10 (\textit{Satisfied}), 8 to 10 (\textit{Very satisfied}), 9 to 10 (\textit{Extremely satisfied}), 10 (\textit{Completely satisfied}), 1 to 4 (\textit{Unsatisfied}) and 1 to 2 (\textit{Dissatisfied}). The last one, \textit{Happy + Satisfied}, averages \textit{Happy} and \textit{Satisfied}, as in the index of \citet{inglehart_genes_2000}.
+The indicators are positively but imperfectly correlated: across country-years, the correlation between \textit{Happy} and \textit{Satisfied} is \corHappySatisfied, and between \textit{Very Happy} and \textit{Life satisfaction (mean)} it is only \corVeryHappySatisfiedMean (\ESM, Table~A1).
+
+\subsection{Gallup World Poll and World Happiness Report}\label{subsec:gallup}
+
+The Gallup World Poll interviews around 1,000 adults per country and year in more than 140 countries, by telephone where coverage is high (typically in high-income countries) and face-to-face elsewhere \citep{gallup_methodology_2023}. Its life-evaluation question is the Cantril ladder \citep{cantril_pattern_1965}, which I call life evaluation: ``Please imagine a ladder, with steps numbered from 0 at the bottom to 10 at the top. The top of the ladder represents the best possible life for you and the bottom of the ladder represents the worst possible life for you. On which step of the ladder would you say you personally feel you stand at this time?''
+
+I use the distribution of answers by country and wave (\nGallupCountryYears country-years, \nGallupCountries countries, 2006--2023; \nGallupMain country-years and \nGallupLast countries with GDP data), from which I compute seven indicators, as for the WVS: the mean and the shares answering 6--10, 8--10, 9--10, 10, 0--4 and 0--2. These tabulations, obtained without the underlying microdata, count respondents without Gallup's survey weights. To check that this does not matter, I compare them with the means published in the World Happiness Report 2026 \citep{whr_2026}, which use Gallup's weights and average three years of data: in the \nGallupWHR country-years where both are available, the three-year averages of the unweighted means correlate at \corGallupWHR with the weighted ones, differ from them by \meanAbsDiffGallupWHR points on average, and have the same $R^2$ on log GDP per capita (\RtwoGallupUnweightedWHRSample). I also use the World Happiness Report data to cover the most recent years (up to 2023--2025).
+
+\subsection{Income}\label{subsec:income}
+
+My benchmark income measure is the log of GDP per capita at purchasing power parity (PPP, constant 2021 international dollars) from the World Development Indicators \citep{worldbank_wdi_2026}. As an alternative, I use GDP per capita at market exchange rates (constant 2015 US dollars). Missing values are imputed.\footnote{Imputation proceeds in three steps. First, PPP series, which start in 1990, are extended backwards (and gaps filled) using the growth rate of real GDP per capita. Second, for countries absent from the World Bank data (e.g.\ Taiwan, or Venezuela in recent years), I use the IMF World Economic Outlook \citep{imf_weo_2026}, converted into the constant dollars of the World Bank series with a U.S. price deflator. Third, remaining gaps are filled with the closest year available (Montenegro 1996). Territories without national accounts use the GDP of the closest entity (e.g.\ the United Kingdom for Northern Ireland).}
+A robustness check excludes all imputed values. 
+
+Region is a categorical variable: region dummies let the fitted mean of well-being vary freely across regions, whereas log GDP imposes a single linear gradient. To compare income and region on an equal footing, I also use categorical income indicators, which let the fitted mean vary freely across income groups: income sextiles and income clusters obtained by $k$-means clustering of log GDP per capita, with $k = 5$, 6 or 7, recomputed in each estimation sample.
+
+\subsection{Regions}\label{subsec:regions}
+
+My main classification groups countries based on the five UN regional groups (Figure~\ref{fig:regions}): \textit{Africa}, \textit{Asia} (the Asia-Pacific group, which includes the Middle East and Central Asia), \textit{Eastern Europe} (the former Eastern Bloc, excluding Central Asia), \textit{Latin America} (including the Caribbean), and \textit{Western} countries (Western Europe, North America, Australia, New Zealand, and Turkey).\footnote{Territories that are not UN members (e.g.\ Taiwan, Hong Kong, Puerto Rico, Kosovo) are assigned to the group of their neighbors.} 
+It departs from the UN groups for two countries only: Israel, a member of the Western group since 2000 because it was denied access to the Asia-Pacific group, is classified in Asia, and Cyprus, a member of the Asia-Pacific group, is classified with Western countries. 
+For robustness, I use four alternative classifications: the exact UN regional groups; a six-region variant separating the Middle East and grouping Central Asia with Eastern Europe; the seven World Bank regions (East Asia and Pacific, Europe and Central Asia, Latin America and the Caribbean, Middle East and North Africa, North America, South Asia, Sub-Saharan Africa); and six continents (Africa, North America including Central America and the Caribbean, South America, Asia, Europe, Oceania). The World Bank regions isolate Latin America but group Eastern and Western Europe; the continents isolate neither.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=.85\textwidth]{figures/region_groupings.png}
+    \caption{Main classification of countries into five world regions}\label{fig:regions}
+\end{figure}
+
+\subsection{A survey experiment on question wording and scale}\label{subsec:newsurvey}
+
+To separate the question from the samples, I embedded a randomized experiment in an original survey \citeownsurvey. The survey was conducted online between April 15 and July 3, 2025, by Bilendi (or Kantar in Saudi Arabia) on \nNewSurvey respondents in \nNewSurveyCountries high-income countries: the United States (3,000), Japan (2,000), Saudi Arabia (1,000), Germany (1,048), the United Kingdom (826), France (798), Italy (756), Spain (603), Poland (500) and Switzerland (469).\footnote{The survey also covered Russia, where the well-being question was censored.} 
+Samples were stratified with quotas on gender, age, income, education, region and urbanicity (as well as race in the U.S. and citizenship in Saudi Arabia), and results are reweighted to match population frequencies along these dimensions (with weights trimmed between 0.25 and 4). The survey's 
+main purpose was to study attitudes toward global policies, which are analyzed in a separate paper \citeownsurvey; the well-being question is the only part of the survey used here. 
+
+At the end of the questionnaire, each respondent was randomly assigned to one of four questions on their subjective well-being: \textit{Life evaluation 0--10} (Gallup's original Cantril ladder, quoted in Section~\ref{subsec:gallup}); \textit{Life evaluation 1--10} (same wording, with steps numbered from 1 to 10); \textit{Life satisfaction 0--10} (the WVS question quoted in Section~\ref{subsec:wvs}, with answers from 0 to 10); and \textit{Life satisfaction 1--10} (the WVS's original question). This $2 \times 2$ design identifies the effects of the question (life evaluation vs.\ life satisfaction) and of the scale (0--10 vs.\ 1--10), and their interaction, holding the sample, interview mode, context and time constant. The exact wording of the questions and of the answer labels is reproduced in \ESM, Section~A1.
+
+\subsection{Global Flourishing Study}\label{subsec:gfs}
+
+The Global Flourishing Study (GFS) is a panel survey of nationally representative samples in \nGFSCountries countries, whose data were collected by Gallup by telephone, web or face-to-face depending on the country \citep{vanderweele_global_2025,lomas_exploring_2026,gfs_data_2026}. I use its public data: wave 1 (\nGFSRespondentsOne respondents, interviewed in \yearsGFSOne) and wave 2 (\nGFSRespondentsTwo re-interviewed in 2024), with cross-sectional weights. The GFS asks the Cantril ladder (life evaluation) at the beginning of the questionnaire and, a few questions later, life satisfaction (``Overall, how satisfied are you with life as a whole these days?'') and how happy respondents usually feel, all on 0--10 scales. Unlike the experiment, the GFS does not randomize the question: life evaluation always comes first, and the satisfaction question is introduced with a reminder of the ladder image \citep{barrington-leigh_are_2025}. But it covers more countries spanning all income levels.
+
+\section{Income and region as predictors of national well-being}\label{sec:region}
+\subsection{Empirical strategy}\label{subsec:method_region}
+
+\paragraph{Variance explained.} For each well-being indicator and each income indicator, I estimate three linear regressions across country-years $i$:
+\begin{align}
+    well\text{-}being_i &= \alpha_1 + \beta_1\, income_i + u_i \label{eq:income}\\
+    well\text{-}being_i &= \alpha_2 + \gamma_2\, region_i + e_i \label{eq:region}\\
+    well\text{-}being_i &= \alpha_3 + \beta_3\, income_i + \gamma_3\, region_i + \varepsilon_i \label{eq:both}
+\end{align}
+where $region_i$ denotes the vector of region dummies. Denoting $R^2_1$, $R^2_2$ and $R^2_3$ their coefficients of determination, the share of the variance explained by income alone is $R^2_1$. To compare income and region, I decompose $R^2_3$ between the two regressors following \citet{lindeman_introduction_1980} (LMG), i.e.\ using the Shapley value \citep{gromping_estimators_2007}. With two (groups of) regressors, the LMG contribution of income is the average of its contribution when entered first ($R^2_1$) and when entered second ($R^2_3 - R^2_2$). The \textit{share of explained variance due to income} is therefore
+\begin{equation}
+    s = \frac{R^2_1 + (R^2_3 - R^2_2)}{2\, R^2_3}, \label{eq:share}
+\end{equation}
+and region is the better predictor whenever $s < 50\%$.
+
+\paragraph{Degrees of freedom and out-of-sample prediction.} One feature of this comparison could favor region: region has four degrees of freedom while log GDP has one. I address this concern in three ways. First, I use categorical income variables (sextiles and clusters) with as many or more categories as regions. Second, I compute $s$ with adjusted $R^2$. Third, and more directly relevant to \textit{predictive} capacity, I compute leave-one-country-out cross-validated $R^2$: each country's observations are predicted by a model estimated on all other countries. Unlike the in-sample $R^2$, the cross-validated $R^2$ decreases when a model has superfluous parameters, and it is negative when a model predicts worse than the sample mean.
+
+\paragraph{Samples.} The WVS surveys a country every five years or so, Gallup almost every year. My main WVS sample pools all country-years (\nWVSSatisfactionMean, of \nWVSMainCountries countries); my main Gallup sample keeps the last observation of each country (\nGallupLast countries), as pooling all Gallup years would weight countries by their number of waves (up to 18) and mostly replicate the same cross-section. To make the two datasets comparable, I also estimate the main statistics on the opposite samples: the last observation per country in the WVS, and all country-years in Gallup.
+
+\paragraph{Inference.} The relations of interest are between countries. All confidence intervals and standard errors of Section~\ref{sec:region} therefore come from 1,000 bootstrap samples of countries, each drawn with all its country-years (income sextiles and clusters being recomputed in each bootstrap sample), which accounts for the repeated observations of the same countries; regression coefficients use standard errors clustered by country.
+
+\paragraph{Robustness.} Other robustness checks include testing each WVS wave separately, excluding the EVS surveys, weighting countries by their population, excluding the pandemic years 2020--2021, excluding imputed GDP values, using the previous vintage of GDP data (PPP in constant 2017 dollars), a flexible (nonlinear) specification of income with generalized additive models \citep{wood_generalized_2017}, alternative region classifications, and excluding Latin America or Eastern Europe.
+
+\paragraph{Other correlates.} To explore what regions capture, I add to the regression of each WVS indicator, and of Gallup's mean life evaluation, on log GDP and region one other country-level variable at a time and compute the Shapley decomposition of the $R^2$ among the three groups of regressors. The variables are country-year averages of WVS questions (\textit{perceived freedom of choice and control} (``how much freedom of choice and control you feel you have over the way your life turns out'', from 1, \textit{None at all}, to 10, \textit{A great deal}), the importance of God in one's life (1--10), the justifiability of homosexuality (1--10) and the importance of living in a democracy (1--10, waves 5--7)), and alternative measures of material living standards: median income or consumption per capita from household surveys \citep{worldbank_pip_2026}, household final consumption expenditure per capita, and the average annual growth of real GDP per capita over the previous five years. For Gallup, I use the WVS variables of the same country-year. Finally, to relate the cross-sectional and the time-series relations, I estimate regressions of national well-being on log GDP with country fixed effects, over countries surveyed at least twice.
+
+\subsection{Income explains a small share of national well-being in the WVS}\label{subsec:r2_income}
+
+Figure~\ref{fig:satisfaction_gdp} plots mean life satisfaction against GDP per capita for all WVS country-years. The relationship is positive, but the dispersion at any given income level is large: countries with a GDP per capita around 10,000 dollars span most of the range of observed life satisfaction, from the former Eastern Bloc at the bottom to Latin American countries at the top. Log GDP per capita explains \RtwoSatisfiedMeanPPP\% of the variance of mean satisfaction. The relation is even weaker for happiness (Figure~\ref{fig:happiness_mean_gdp}; other indicators: \ESM, Figures~A1--A13).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=.95\textwidth]{figures/wvs_satisfied_mean_vs_gdp_ppp.pdf}
+    \caption{Mean life satisfaction vs.\ GDP per capita (PPP), WVS/EVS 1981--2023}\label{fig:satisfaction_gdp}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=.95\textwidth]{figures/wvs_happiness_mean_vs_gdp_ppp.pdf}
+    \caption{Mean happiness vs.\ GDP per capita (PPP), WVS/EVS 1981--2023}\label{fig:happiness_mean_gdp}
+    \begin{minipage}{.95\textwidth}\singlespacing\footnotesize \textit{Note:} Answers coded $+3$ (\textit{Very happy}), $+1$, $-1$, $-3$ (\textit{Not at all happy}).\end{minipage}
+\end{figure}
+
+Table~\ref{tab:r2_income} generalizes this result to all indicators and income measures. On average over the \nWVSIndicators indicators, log GDP per capita at PPP explains \meanRtwoIncomePPP\% of the variance (95\% CI [\ciLowWVSMeanRIncome\%; \ciHighWVSMeanRIncome\%]), and the best-performing income measure (\bestIncome) explains \meanRtwoIncomeBest\%. Satisfaction-based indicators are better explained than happiness-based ones: log GDP explains \RtwoHappinessMeanPPP\% of the variance of mean happiness and none of the share of \textit{Very happy} people, whose slope with respect to log GDP is not significantly different from zero (slope \slopeVeryHappy, $p \pVeryHappy$; \ESM, Table~A2). This confirms the observation of \citet{deaton_income_2008} and \citet{inglehart_development_2008} that income is more closely related to life satisfaction and life evaluation than to happiness.
+By contrast, region alone explains \meanRtwoRegion\% of the variance on average ([\ciLowWVSMeanRRegion\%; \ciHighWVSMeanRRegion\%]), and scores high even on happiness-based indicators (last column).
+
+\begin{table}[htbp]
+    \centering
+    \caption{Share of the variance of national well-being explained by income alone ($R^2$), WVS/EVS 1981--2023}\label{tab:r2_income}
+    \begin{adjustbox}{max width=\textwidth}
+    \begin{tabular}{lcccccccc}
+\toprule
+Well-being indicator & \multicolumn{2}{c}{log GDP p.c.} & Sextile & \multicolumn{4}{c}{Income cluster} \\ & PPP & nominal & PPP & $k$=5 PPP & $k$=6 PPP & $k$=7 PPP & $k$=7 nominal & Region \\
+\midrule
+Happy & 0.14 & 0.20 & 0.20 & 0.19 & 0.20 & 0.20 & 0.23 & 0.30 \\
+ & \footnotesize{(0.04)} & \footnotesize{(0.05)} & \footnotesize{(0.04)} & \footnotesize{(0.04)} & \footnotesize{(0.04)} & \footnotesize{(0.04)} & \footnotesize{(0.05)} & \footnotesize{(0.06)} \\[2pt]
+Very Happy & 0.00 & 0.00 & 0.03 & 0.03 & 0.04 & 0.05 & 0.04 & 0.33 \\
+ & \footnotesize{(0.01)} & \footnotesize{(0.01)} & \footnotesize{(0.03)} & \footnotesize{(0.03)} & \footnotesize{(0.03)} & \footnotesize{(0.03)} & \footnotesize{(0.03)} & \footnotesize{(0.06)} \\[2pt]
+Very Unhappy & 0.07 & 0.10 & 0.12 & 0.10 & 0.13 & 0.13 & 0.14 & 0.14 \\
+ & \footnotesize{(0.04)} & \footnotesize{(0.04)} & \footnotesize{(0.04)} & \footnotesize{(0.04)} & \footnotesize{(0.04)} & \footnotesize{(0.04)} & \footnotesize{(0.05)} & \footnotesize{(0.05)} \\[2pt]
+V. Happy -- V. Unhappy & 0.00 & 0.01 & 0.04 & 0.04 & 0.04 & 0.05 & 0.05 & 0.33 \\
+ & \footnotesize{(0.01)} & \footnotesize{(0.02)} & \footnotesize{(0.03)} & \footnotesize{(0.03)} & \footnotesize{(0.03)} & \footnotesize{(0.03)} & \footnotesize{(0.03)} & \footnotesize{(0.06)} \\[2pt]
+Happiness (mean) & 0.04 & 0.08 & 0.10 & 0.08 & 0.09 & 0.10 & 0.11 & 0.33 \\
+ & \footnotesize{(0.03)} & \footnotesize{(0.04)} & \footnotesize{(0.04)} & \footnotesize{(0.04)} & \footnotesize{(0.04)} & \footnotesize{(0.04)} & \footnotesize{(0.04)} & \footnotesize{(0.06)} \\[2pt]
+Life satisfaction (mean) & 0.23 & 0.29 & 0.23 & 0.21 & 0.22 & 0.23 & 0.29 & 0.41 \\
+ & \footnotesize{(0.05)} & \footnotesize{(0.05)} & \footnotesize{(0.05)} & \footnotesize{(0.05)} & \footnotesize{(0.05)} & \footnotesize{(0.05)} & \footnotesize{(0.05)} & \footnotesize{(0.05)} \\[2pt]
+Satisfied & 0.32 & 0.38 & 0.32 & 0.30 & 0.32 & 0.32 & 0.38 & 0.39 \\
+ & \footnotesize{(0.05)} & \footnotesize{(0.05)} & \footnotesize{(0.05)} & \footnotesize{(0.05)} & \footnotesize{(0.05)} & \footnotesize{(0.05)} & \footnotesize{(0.05)} & \footnotesize{(0.05)} \\[2pt]
+Very satisfied (8--10) & 0.21 & 0.27 & 0.20 & 0.19 & 0.20 & 0.21 & 0.26 & 0.41 \\
+ & \footnotesize{(0.05)} & \footnotesize{(0.06)} & \footnotesize{(0.05)} & \footnotesize{(0.05)} & \footnotesize{(0.05)} & \footnotesize{(0.05)} & \footnotesize{(0.06)} & \footnotesize{(0.06)} \\[2pt]
+Extremely satisfied (9--10) & 0.04 & 0.06 & 0.03 & 0.04 & 0.04 & 0.04 & 0.06 & 0.34 \\
+ & \footnotesize{(0.02)} & \footnotesize{(0.03)} & \footnotesize{(0.03)} & \footnotesize{(0.03)} & \footnotesize{(0.03)} & \footnotesize{(0.03)} & \footnotesize{(0.04)} & \footnotesize{(0.06)} \\[2pt]
+Completely satisfied (10) & 0.00 & 0.00 & 0.01 & 0.03 & 0.03 & 0.03 & 0.04 & 0.31 \\
+ & \footnotesize{(0.01)} & \footnotesize{(0.01)} & \footnotesize{(0.03)} & \footnotesize{(0.03)} & \footnotesize{(0.03)} & \footnotesize{(0.03)} & \footnotesize{(0.03)} & \footnotesize{(0.07)} \\[2pt]
+Unsatisfied (1--4) & 0.27 & 0.33 & 0.29 & 0.26 & 0.28 & 0.29 & 0.35 & 0.38 \\
+ & \footnotesize{(0.05)} & \footnotesize{(0.05)} & \footnotesize{(0.05)} & \footnotesize{(0.05)} & \footnotesize{(0.05)} & \footnotesize{(0.05)} & \footnotesize{(0.05)} & \footnotesize{(0.05)} \\[2pt]
+Dissatisfied (1--2) & 0.23 & 0.27 & 0.25 & 0.21 & 0.26 & 0.26 & 0.29 & 0.28 \\
+ & \footnotesize{(0.04)} & \footnotesize{(0.04)} & \footnotesize{(0.04)} & \footnotesize{(0.04)} & \footnotesize{(0.04)} & \footnotesize{(0.04)} & \footnotesize{(0.04)} & \footnotesize{(0.04)} \\[2pt]
+Happy + Satisfied & 0.27 & 0.35 & 0.30 & 0.28 & 0.30 & 0.30 & 0.35 & 0.38 \\
+ & \footnotesize{(0.05)} & \footnotesize{(0.05)} & \footnotesize{(0.05)} & \footnotesize{(0.05)} & \footnotesize{(0.05)} & \footnotesize{(0.05)} & \footnotesize{(0.05)} & \footnotesize{(0.05)} \\[2pt]
+\midrule
+Mean & 0.14 & 0.18 & 0.16 & 0.15 & 0.16 & 0.17 & 0.20 & 0.33 \\
+ & \footnotesize{(0.03)} & \footnotesize{(0.03)} & \footnotesize{(0.03)} & \footnotesize{(0.03)} & \footnotesize{(0.03)} & \footnotesize{(0.03)} & \footnotesize{(0.03)} & \footnotesize{(0.04)} \\[2pt]
+Max & 0.32 & 0.38 & 0.32 & 0.30 & 0.32 & 0.32 & 0.38 & 0.41 \\
+\bottomrule
+\end{tabular}
+     \end{adjustbox}
+    \begin{tablenote} \textit{Note:} $R^2$ of the regression of each well-being indicator (rows) on each income indicator (columns), over the \nWVSSatisfactionMean WVS/EVS country-years where the indicator is available (\nWVSMinIndicator for \textit{Happy + Satisfied}). The last column gives the $R^2$ of the regression on region dummies. Bootstrap standard errors in parentheses (1,000 replications resampling countries with all their country-years). The replication files include a version of this table with the $R^2$ of all region classifications.\end{tablenote}
+\end{table}
+
+\subsection{Region predicts national well-being better than income in the WVS}\label{subsec:region_wvs}
+
+Table~\ref{tab:share_income} reports the share of explained variance due to income, $s$, for each indicator and income measure. It is below 50\% in all cases but one, where income and region are tied (0.50), and significantly so (by more than 1.96 bootstrap standard errors) in \shareRegionSignificantlyBetter\% of cases. On average, log GDP per capita accounts for \meanShareIncomePPP\% of the variance explained jointly by income and region (95\% CI [\ciLowWVSMeanShare\%; \ciHighWVSMeanShare\%]), and the best income measure for \meanShareIncomeBest\%. The first split of a regression tree using log GDP and region as candidate variables is on region for all national well-being indicators.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Share of explained variance due to income rather than region (LMG), WVS/EVS 1981--2023}\label{tab:share_income}
+    \begin{adjustbox}{max width=\textwidth}
+    \begin{tabular}{lccccccc}
+\toprule
+Well-being indicator & \multicolumn{2}{c}{log GDP p.c.} & Sextile & \multicolumn{4}{c}{Income cluster} \\ & PPP & nominal & PPP & $k$=5 PPP & $k$=6 PPP & $k$=7 PPP & $k$=7 nominal \\
+\midrule
+Happy & 0.29 & 0.36 & 0.38 & 0.35 & 0.37 & 0.38 & 0.41 \\
+ & \footnotesize{(0.08)} & \footnotesize{(0.08)} & \footnotesize{(0.08)} & \footnotesize{(0.08)} & \footnotesize{(0.08)} & \footnotesize{(0.08)} & \footnotesize{(0.08)} \\[2pt]
+Very Happy & 0.00 & 0.01 & 0.07 & 0.06 & 0.08 & 0.10 & 0.10 \\
+ & \footnotesize{(0.01)} & \footnotesize{(0.02)} & \footnotesize{(0.06)} & \footnotesize{(0.06)} & \footnotesize{(0.06)} & \footnotesize{(0.06)} & \footnotesize{(0.06)} \\[2pt]
+Very Unhappy & 0.28 & 0.38 & 0.43 & 0.40 & 0.47 & 0.47 & 0.50 \\
+ & \footnotesize{(0.10)} & \footnotesize{(0.10)} & \footnotesize{(0.10)} & \footnotesize{(0.10)} & \footnotesize{(0.10)} & \footnotesize{(0.10)} & \footnotesize{(0.10)} \\[2pt]
+V. Happy -- V. Unhappy & 0.01 & 0.02 & 0.09 & 0.07 & 0.09 & 0.11 & 0.11 \\
+ & \footnotesize{(0.02)} & \footnotesize{(0.03)} & \footnotesize{(0.06)} & \footnotesize{(0.06)} & \footnotesize{(0.06)} & \footnotesize{(0.06)} & \footnotesize{(0.07)} \\[2pt]
+Happiness (mean) & 0.09 & 0.13 & 0.18 & 0.14 & 0.17 & 0.19 & 0.19 \\
+ & \footnotesize{(0.05)} & \footnotesize{(0.06)} & \footnotesize{(0.07)} & \footnotesize{(0.06)} & \footnotesize{(0.07)} & \footnotesize{(0.07)} & \footnotesize{(0.07)} \\[2pt]
+Life satisfaction (mean) & 0.32 & 0.38 & 0.32 & 0.29 & 0.31 & 0.32 & 0.38 \\
+ & \footnotesize{(0.06)} & \footnotesize{(0.06)} & \footnotesize{(0.07)} & \footnotesize{(0.06)} & \footnotesize{(0.06)} & \footnotesize{(0.06)} & \footnotesize{(0.06)} \\[2pt]
+Satisfied & 0.43 & 0.49 & 0.43 & 0.41 & 0.43 & 0.44 & 0.49 \\
+ & \footnotesize{(0.06)} & \footnotesize{(0.05)} & \footnotesize{(0.06)} & \footnotesize{(0.06)} & \footnotesize{(0.06)} & \footnotesize{(0.06)} & \footnotesize{(0.05)} \\[2pt]
+Very satisfied (8--10) & 0.29 & 0.35 & 0.28 & 0.26 & 0.27 & 0.29 & 0.34 \\
+ & \footnotesize{(0.06)} & \footnotesize{(0.07)} & \footnotesize{(0.07)} & \footnotesize{(0.07)} & \footnotesize{(0.07)} & \footnotesize{(0.06)} & \footnotesize{(0.07)} \\[2pt]
+Extremely satisfied (9--10) & 0.07 & 0.10 & 0.06 & 0.07 & 0.06 & 0.08 & 0.11 \\
+ & \footnotesize{(0.05)} & \footnotesize{(0.06)} & \footnotesize{(0.05)} & \footnotesize{(0.05)} & \footnotesize{(0.05)} & \footnotesize{(0.05)} & \footnotesize{(0.06)} \\[2pt]
+Completely satisfied (10) & 0.00 & 0.00 & 0.03 & 0.06 & 0.06 & 0.06 & 0.08 \\
+ & \footnotesize{(0.02)} & \footnotesize{(0.02)} & \footnotesize{(0.05)} & \footnotesize{(0.05)} & \footnotesize{(0.06)} & \footnotesize{(0.06)} & \footnotesize{(0.06)} \\[2pt]
+Unsatisfied (1--4) & 0.40 & 0.46 & 0.41 & 0.38 & 0.41 & 0.41 & 0.47 \\
+ & \footnotesize{(0.06)} & \footnotesize{(0.06)} & \footnotesize{(0.06)} & \footnotesize{(0.06)} & \footnotesize{(0.06)} & \footnotesize{(0.06)} & \footnotesize{(0.06)} \\[2pt]
+Dissatisfied (1--2) & 0.43 & 0.48 & 0.46 & 0.41 & 0.46 & 0.47 & 0.51 \\
+ & \footnotesize{(0.07)} & \footnotesize{(0.07)} & \footnotesize{(0.07)} & \footnotesize{(0.07)} & \footnotesize{(0.07)} & \footnotesize{(0.07)} & \footnotesize{(0.07)} \\[2pt]
+Happy + Satisfied & 0.39 & 0.46 & 0.42 & 0.39 & 0.41 & 0.42 & 0.47 \\
+ & \footnotesize{(0.06)} & \footnotesize{(0.06)} & \footnotesize{(0.06)} & \footnotesize{(0.06)} & \footnotesize{(0.06)} & \footnotesize{(0.06)} & \footnotesize{(0.06)} \\[2pt]
+\midrule
+Mean & 0.23 & 0.28 & 0.27 & 0.25 & 0.28 & 0.29 & 0.32 \\
+ & \footnotesize{(0.04)} & \footnotesize{(0.04)} & \footnotesize{(0.05)} & \footnotesize{(0.04)} & \footnotesize{(0.05)} & \footnotesize{(0.05)} & \footnotesize{(0.05)} \\[2pt]
+Max & 0.43 & 0.49 & 0.46 & 0.41 & 0.47 & 0.47 & 0.51 \\
+\bottomrule
+\end{tabular}
+     \end{adjustbox}
+    \begin{tablenote} \textit{Note:} Share of the $R^2$ of Equation~\eqref{eq:both} attributed to income by the LMG (Shapley) decomposition, Equation~\eqref{eq:share}. Values below 0.5 indicate that region is the better predictor. Bootstrap standard errors in parentheses (1,000 replications resampling countries with all their country-years).\end{tablenote}
+\end{table}
+
+Out of sample, region predicts better than income for every indicator (\ESM, Table~A3): for mean satisfaction, the leave-one-country-out $R^2$ is \cvRegionSatisfiedMean with region, against \cvIncomeSatisfiedMean with log GDP and \cvIncomeBestSatisfiedMean with the best income measure (\bestIncome), and for several happiness indicators, income has no out-of-sample predictive power at all (negative cross-validated $R^2$). Nor is it an artifact of the linear specification: with generalized additive models, the income gradient of mean satisfaction is almost linear, and region remains the better out-of-sample predictor for \gamCvRegionBetterWVS of the eight indicators (\ESM, Table~A4).
+
+Across the \nSpecsWVS estimates of the robustness checks (indicator $\times$ income measure $\times$ specification, where a specification is a sample such as a given wave, a weighting scheme, a GDP series, or a region classification; \ESM, Table~A5), region is the better predictor in \shareRegionBetterWVS\% of cases (\shareRegionBetterWVSbest\% with the best income measure). 
+By indicator, it ranges from \regionBetterByIndicatorMin\% (\textit{\regionBetterByIndicatorMinName}) to \regionBetterByIndicatorMax\%. The result holds when countries are weighted by population; with the last observation of each country only; without the EVS surveys; without the pandemic years; without imputed GDP values; with the previous vintage of GDP data; and in each wave except wave 4 (1999--2004, 40 countries), where income and region perform similarly.
+
+\subsection{Where the region advantage comes from}\label{subsec:region_limits}
+
+Table~\ref{tab:region_classifications} shows that the region advantage rests on two well-known ``anomalies'': Latin America, happier than its income would predict \citep{graham_paradox_2009,rojas_handbook_2016}, a ``positive boost'' also found by \citet{helliwell_international_2010} after controlling for a rich set of individual and social circumstances, and Eastern Europe, unhappier \citep{guriev_unhappiness_2009}. Region remains the better predictor when either one is excluded (in \shareRegionBetterNoLatam\% of cases without Latin America and \shareRegionBetterNoEE\% without Eastern Europe), but not when both are (\shareRegionBetterNoLatamEE\%). Consistently, the result holds with classifications that isolate both groups (exact UN groups and six regions: \shareRegionBetterUN\%), weakens with the World Bank regions, which isolate Latin America but merge Eastern and Western Europe (\shareRegionBetterWB\%), and disappears with continents, which isolate neither (\shareRegionBetterContinents\%). 
+
+\begin{table}[htbp]
+    \centering
+    \caption{Income vs.\ region by region classification and without Latin America or Eastern Europe (WVS/EVS)}\label{tab:region_classifications}
+    \begin{adjustbox}{max width=\textwidth}
+    \begin{tabular}{lcccccc}
+\toprule
+Region classification & Groups & Obs. & $R^2$ income & $R^2$ region & Share due to income & Region better \\ & & & (log PPP) & & (log PPP) & (share of cases) \\
+\midrule
+5 UN regional groups (main) & 5 & 340 & 0.14 & 0.33 & 0.23 & 0.98 \\
+Exact UN regional groups & 5 & 340 & 0.14 & 0.33 & 0.23 & 0.99 \\
+6 regions (Middle East separate) & 6 & 340 & 0.14 & 0.32 & 0.23 & 0.99 \\
+World Bank regions & 7 & 340 & 0.14 & 0.20 & 0.36 & 0.55 \\
+Continents & 6 & 340 & 0.14 & 0.19 & 0.38 & 0.51 \\
+\midrule
+Main, w/o Latin America & 4 & 285 & 0.16 & 0.28 & 0.28 & 0.68 \\
+Main, w/o Eastern Europe & 4 & 256 & 0.16 & 0.27 & 0.26 & 0.84 \\
+Main, w/o both & 3 & 201 & 0.18 & 0.22 & 0.36 & 0.44 \\
+\bottomrule
+\end{tabular}
+     \end{adjustbox}
+    \begin{tablenote} \textit{Note:} Averages over the \nWVSIndicators well-being indicators. $R^2$ and share of explained variance due to income (Equation~\eqref{eq:share}) with log GDP p.c.\ (PPP). ``Obs.'': number of country-years with all indicators but \textit{Happy + Satisfied} (\nWVSMinIndicator for this one). ``Region better'': share of the indicator $\times$ income-measure combinations for which $s < 0.5$. Region classifications are described in Section~\ref{subsec:regions}.\end{tablenote}
+\end{table}
+
+\subsection{Income predicts national well-being as well as region in Gallup}\label{subsec:gallup_results}
+
+The conclusion does not carry over to Gallup data (Figure~\ref{fig:gallup_gdp} and Table~\ref{tab:share_gallup}). In Gallup's latest observation for each of \nGallupLast countries, log GDP explains \RtwoGallupMeanPPP\% of the variance of mean life evaluation (95\% CI [\ciLowGallupRIncome\%; \ciHighGallupRIncome\%]), against \RtwoGallupRegion\% for region ([\ciLowGallupRRegion\%; \ciHighGallupRRegion\%]). Income is the better predictor for the mean and for the shares of respondents in the middle and bottom of the distribution, with all income measures. Over all Gallup specifications, region is the better predictor in only \shareRegionBetterGallup\% of cases, mostly for indicators of the upper tail of the distribution (shares answering 9--10 or 10), which are almost unrelated to income. This echoes the weak relation between income and the share of \textit{Very happy} people in the WVS. On average over the seven indicators, log GDP explains \meanRtwoIncomeGallup\% of the variance, against \meanRtwoRegionGallup\% for region. The contrast with the WVS does not come from the choice of indicators: over the seven WVS indicators built in the same way from life satisfaction, log GDP explains on average \meanRtwoIncomeWVSSat\%, against \meanRtwoRegionWVSSat\% for region.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=.95\textwidth]{figures/gallup_ladder_mean_vs_gdp_ppp.pdf}
+    \caption{Mean life evaluation vs.\ GDP per capita (PPP), Gallup World Poll, last observation per country}\label{fig:gallup_gdp}
+\end{figure}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Share of explained variance due to income rather than region (LMG), Gallup World Poll, last observation per country}\label{tab:share_gallup}
+    \begin{adjustbox}{max width=\textwidth}
+    \begin{tabular}{lccccccc}
+\toprule
+Well-being indicator & \multicolumn{2}{c}{log GDP p.c.} & Sextile & \multicolumn{4}{c}{Income cluster} \\ & PPP & nominal & PPP & $k$=5 PPP & $k$=6 PPP & $k$=7 PPP & $k$=7 nominal \\
+\midrule
+Life evaluation 6--10 & 0.58 & 0.61 & 0.59 & 0.58 & 0.60 & 0.59 & 0.60 \\
+ & \footnotesize{(0.04)} & \footnotesize{(0.04)} & \footnotesize{(0.03)} & \footnotesize{(0.04)} & \footnotesize{(0.04)} & \footnotesize{(0.04)} & \footnotesize{(0.04)} \\[2pt]
+Life evaluation 8--10 & 0.44 & 0.51 & 0.49 & 0.47 & 0.49 & 0.51 & 0.53 \\
+ & \footnotesize{(0.05)} & \footnotesize{(0.05)} & \footnotesize{(0.05)} & \footnotesize{(0.05)} & \footnotesize{(0.05)} & \footnotesize{(0.05)} & \footnotesize{(0.05)} \\[2pt]
+Life evaluation 9--10 & 0.16 & 0.25 & 0.24 & 0.27 & 0.22 & 0.30 & 0.28 \\
+ & \footnotesize{(0.09)} & \footnotesize{(0.09)} & \footnotesize{(0.09)} & \footnotesize{(0.09)} & \footnotesize{(0.09)} & \footnotesize{(0.09)} & \footnotesize{(0.09)} \\[2pt]
+Life evaluation 10 & 0.02 & 0.02 & 0.08 & 0.09 & 0.06 & 0.08 & 0.08 \\
+ & \footnotesize{(0.04)} & \footnotesize{(0.03)} & \footnotesize{(0.06)} & \footnotesize{(0.07)} & \footnotesize{(0.07)} & \footnotesize{(0.07)} & \footnotesize{(0.08)} \\[2pt]
+Life evaluation 0--4 & 0.61 & 0.60 & 0.60 & 0.59 & 0.61 & 0.60 & 0.59 \\
+ & \footnotesize{(0.05)} & \footnotesize{(0.05)} & \footnotesize{(0.05)} & \footnotesize{(0.05)} & \footnotesize{(0.05)} & \footnotesize{(0.05)} & \footnotesize{(0.05)} \\[2pt]
+Life evaluation 0--2 & 0.66 & 0.63 & 0.67 & 0.66 & 0.67 & 0.67 & 0.65 \\
+ & \footnotesize{(0.06)} & \footnotesize{(0.06)} & \footnotesize{(0.06)} & \footnotesize{(0.06)} & \footnotesize{(0.06)} & \footnotesize{(0.06)} & \footnotesize{(0.06)} \\[2pt]
+Life evaluation (mean) & 0.60 & 0.62 & 0.59 & 0.58 & 0.60 & 0.59 & 0.60 \\
+ & \footnotesize{(0.05)} & \footnotesize{(0.04)} & \footnotesize{(0.04)} & \footnotesize{(0.05)} & \footnotesize{(0.04)} & \footnotesize{(0.04)} & \footnotesize{(0.04)} \\[2pt]
+\midrule
+Mean & 0.44 & 0.46 & 0.47 & 0.46 & 0.47 & 0.48 & 0.48 \\
+ & \footnotesize{(0.04)} & \footnotesize{(0.04)} & \footnotesize{(0.04)} & \footnotesize{(0.04)} & \footnotesize{(0.04)} & \footnotesize{(0.04)} & \footnotesize{(0.04)} \\[2pt]
+Max & 0.66 & 0.63 & 0.67 & 0.66 & 0.67 & 0.67 & 0.65 \\
+\bottomrule
+\end{tabular}
+     \end{adjustbox}
+    \begin{tablenote} \textit{Note:} \nGallupLast countries, last Gallup observation available (2006--2023). Indicators: mean life evaluation, and shares of respondents whose answer (0--10) lies in the range shown. Other definitions as in Table~\ref{tab:share_income}; values above 0.5 indicate that income is the better predictor. Bootstrap standard errors in parentheses (1,000 replications resampling countries). The corresponding $R^2$ are in \ESM, Table~A6.\end{tablenote}
+\end{table}
+
+Table~\ref{tab:samples} shows that the contrast between the datasets does not stem from their different samples of country-years. In the WVS, the $R^2$ of log GDP on mean satisfaction is \RtwoWVSLastSatisfaction\% with the last observation per country, as with all country-years; it is \RtwoWVSSatisfactionUnweighted\% with unweighted means. In Gallup, it is \RtwoGallupAllYears\% with all country-years, as with the last observation; and it is \RtwoWHRPPP\% with the weighted World Happiness Report means of 2023--2025. Whichever sample is used, the share of explained variance due to income is around one third in the WVS and around 60\% in Gallup, and the confidence intervals of the two main samples (all WVS country-years, last Gallup observation) do not overlap. Whether ``GDP is a poor predictor of national well-being'' therefore depends on the dataset, a question I turn to in Section~\ref{sec:discrepancy}.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Mean life satisfaction (WVS/EVS) and life evaluation (Gallup) explained by income and region: alternative samples}\label{tab:samples}
+    \begin{adjustbox}{max width=\textwidth}
+    \begin{tabular}{lcccccccccc}
+\toprule
+Data and sample & Obs. & Countries & \multicolumn{2}{c}{$R^2$ income} & \multicolumn{2}{c}{$R^2$ region} & \multicolumn{2}{c}{Share due to income} & \multicolumn{2}{c}{Cross-validated $R^2$} \\ \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9} \cmidrule(lr){10-11} & & & Estimate & 95\% CI & Estimate & 95\% CI & Estimate & 95\% CI & Income & Region \\
+\midrule
+WVS/EVS, all country-years & 340 & 112 & 0.23 & [0.14; 0.33] & 0.41 & [0.33; 0.52] & 0.32 & [0.20; 0.44] & 0.21 & 0.37 \\
+WVS/EVS, last obs. per country & 115 & 112 & 0.22 & [0.09; 0.37] & 0.36 & [0.23; 0.55] & 0.32 & [0.13; 0.51] & 0.18 & 0.30 \\
+WVS/EVS, all country-years, unweighted means & 340 & 112 & 0.24 & [0.15; 0.34] & 0.41 & [0.31; 0.52] & 0.33 & [0.21; 0.46] & 0.22 & 0.37 \\
+\midrule
+Gallup, all country-years & 2344 & 167 & 0.61 & [0.54; 0.68] & 0.52 & [0.43; 0.62] & 0.57 & [0.49; 0.63] & 0.61 & 0.49 \\
+Gallup, last obs. per country & 167 & 167 & 0.61 & [0.52; 0.69] & 0.48 & [0.38; 0.60] & 0.60 & [0.50; 0.68] & 0.60 & 0.45 \\
+WHR 2023--2025 (weighted) & 147 & 147 & 0.63 & [0.55; 0.71] & 0.55 & [0.45; 0.68] & 0.56 & [0.46; 0.64] & 0.62 & 0.52 \\
+\bottomrule
+\end{tabular}
+     \end{adjustbox}
+    \begin{tablenote} \textit{Note:} Mean life satisfaction (WVS/EVS, 1--10) or mean life evaluation (Gallup, WHR, 0--10) regressed on log GDP per capita (PPP), region dummies, or both. Share due to income: Equation~\eqref{eq:share}. 95\% confidence intervals from 1,000 bootstrap replications resampling countries with all their country-years. Cross-validated $R^2$: leave-one-country-out. WHR: World Happiness Report 2026, three-year averages of Gallup data weighted with Gallup's survey weights.\end{tablenote}
+\end{table}
+
+\subsection{Other correlates and within-country evidence}\label{subsec:correlates}
+
+What do regions capture? Average perceived freedom of choice and control over one's life alone explains \RtwoFreedomSatisfaction\% of the variance of mean satisfaction; in a Shapley decomposition with income and region, it accounts for \shapleyFreedom percentage points, against \shapleyFreedomRegion for region and \shapleyFreedomIncome for income (\ESM, Table~A7). Across the \nWVSIndicators WVS indicators, freedom of choice contributes between \shapleyFreedomMin and \shapleyFreedomMax percentage points of explained variance, roughly as much as region or more. For Gallup's mean life evaluation, it contributes only \shapleyFreedomGallup points, against \shapleyFreedomGallupIncome for income and \shapleyFreedomGallupRegion for region (\ESM, Table~A8). This variable is itself a subjective evaluation, so the correlation should not be read causally, but it suggests that non-material dimensions of life are central to regional differences \citep{inglehart_development_2008,helliwell_international_2010}. In Gallup microdata, the satisfaction of basic needs, including freedom of choice and social support, accounts for much of the association between income and life evaluation \citep{tamberg_can_2026}. The importance of God (\RtwoGod\%), GDP growth over the previous five years (\RtwoGrowth\%) and tolerance of homosexuality (\RtwoTolerance\%) explain much less. Other measures of material living standards do not predict better than GDP: median income or consumption per capita explains \RtwoMedianIncome\% of the variance of mean satisfaction (against \RtwoGDPMedianSample\% for log GDP in the same country-years), and household final consumption expenditure per capita \RtwoHFCE\%. In Shapley decompositions that include them along with GDP and region, region remains the largest contributor.
+
+The cross-sectional relation should not be confused with the relation over time. Within countries, mean satisfaction increases with log GDP per capita, with a slope of \withinSlopeSatisfiedMean per unit of $\log_{10}$ GDP, larger than the cross-sectional slope (\crossSlopeSatisfiedMean), although income growth explains only \withinRtwoSatisfiedMeanPercent\% of the within-country variance (\ESM, Table~A9). These associations are consistent with \citet{stevenson_economic_2008} and \citet{sacks_new_2012}, who find similar well-being--income gradients across countries, within countries and over time, rather than with a strict version of the Easterlin paradox \citep{easterlin_does_1974,easterlin_happiness_2010}, although they may reflect common shocks (e.g.\ transition recessions) rather than the effect of income per se. \citet{deaton_income_2008} found that, controlling for the level of GDP per capita, growth was negatively associated with life evaluations in the 2006 Gallup World Poll. His specification replicates with the present data (coefficient \deatonGrowth, $p \pDeatonGrowth$), but, as he noted, the result is driven by former communist countries (without them: \deatonGrowthNoExCommunist, $p \pDeatonGrowthNoExCommunist$), and it does not extend to other periods: over all country-years, controlling for log GDP, growth over the previous five years is not significantly related to Gallup's life evaluation ($p \pGrowthGallup$) and is slightly positively related to WVS satisfaction (\growthCoefWVS points per percentage point, $p \pGrowthWVS$).
+
+\subsection{What are the happiest countries?}\label{subsec:happiest}
+
+Rankings of countries depend on the indicator. Looking at all WVS waves combined, the happiest country-year is \happiestAllWavesTop, and \happiestAllWavesOthers for one indicator each. Counting the happiest country-year for each of the \nWVSIndicators WVS indicators in each wave and in all waves combined, \happiestFirst appears most often (\happiestFirstN times out of \nHappiestCells), followed by \happiestSecond (\happiestSecondN) and \happiestThird (\happiestThirdN); the happiest country-years are Western (\happiestRegionWestern), Latin American (\happiestRegionLatinAmerica), Asian (\happiestRegionAsia) or African (\happiestRegionAfrica). Gallup rankings are more stable: over its seven indicators, each year and all years combined, \gallupHappiestFirst (\gallupHappiestFirstN times out of \nGallupHappiestCells), \gallupHappiestSecond (\gallupHappiestSecondN) and the \gallupHappiestThird (\gallupHappiestThirdN) are most often at the top, although the highest share of respondents answering 10 is found in \gallupHappiestTopTenAll (\ESM, Tables~A10 and A11). With Gallup data on emotions, \citet{blanchflower_wellbeing_2024} find that the top-ranked country or U.S.\ state differs across measures: Denmark for life evaluation, Hawaii for enjoyment, Paraguay for smiling, Bhutan for being well-rested, and Vietnam, Taiwan, Uzbekistan and Finland for the lowest prevalence of pain, sadness, worry and anger, respectively. Beyond nationally representative surveys, high life satisfaction is also reported in small-scale societies with very low monetary incomes \citep{galbraith_high_2024}; and in the GFS, a broader index of flourishing is highest in Indonesia, Mexico and the Philippines \citep{vanderweele_global_2025}, while Indonesia ranks first on life satisfaction but only fifth on life evaluation \citep{lomas_exploring_2026}. The link between income and well-being seems to be that rich countries rarely experience low well-being, rather than that they reach the highest levels.
+
+\section{Why do Gallup and the WVS disagree? Question vs.\ survey}\label{sec:discrepancy}
+
+Gallup and the WVS differ in their question and in everything else. After characterizing the discrepancy (Section~\ref{subsec:global_gap}), I use three sources of evidence to separate the question from the other differences between surveys. Two surveys, the GFS and the Gallup World Poll of 2007--2009, asked both questions to the same respondents in rich and poorer countries (Section~\ref{subsec:gfs_results}). A survey experiment randomizes the question and the scale in rich countries (Section~\ref{subsec:ten_countries}). A pooled model combines all sources (Section~\ref{subsec:pooled}).
+
+\subsection{The discrepancy}\label{subsec:global_gap}
+
+Restricting both datasets to the \nCommon country-years (\nCommonCountries countries) observed by both surveys the same year, log GDP explains \RtwoCommonGallupPercent\% of the variance of mean life evaluation in Gallup but only \RtwoCommonWVSPercent\% of mean life satisfaction in the WVS, and income accounts for \shareIncomeCommonGallup\% of the variance explained jointly with region in Gallup, against \shareIncomeCommonWVS\% in the WVS. The discrepancy is thus not due to different country coverage. It follows a clear income pattern (Figure~\ref{fig:gap_gdp}): WVS answers exceed Gallup answers by around two points in low-income countries, against less than half a point in high-income countries (the WVS--Gallup difference in mean answers decreases by \slopeGapGDP points per unit of $\log_{10}$ GDP, s.e.\ \seSlopeGapGDP, clustered by country).
+The question is whether this pattern comes from the question asked or from other differences between the surveys.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=.9\textwidth]{figures/gap_gallup_wvs_vs_gdp.pdf}
+    \caption{WVS life satisfaction minus Gallup life evaluation in the same country-year, by GDP per capita}\label{fig:gap_gdp}
+    \begin{minipage}{.9\textwidth}\singlespacing\footnotesize \textit{Note:} Mean answers on native scales (WVS: 1--10; Gallup: 0--10), \nCommon country-years observed by both surveys. Line: OLS fit; band: 95\% confidence interval based on standard errors clustered by country.\end{minipage}
+\end{figure}
+
+\subsection{Same respondents, two questions: the Global Flourishing Study and the Gallup World Poll}\label{subsec:gfs_results}
+
+The GFS asks both questions, on the same 0--10 scale, to the same respondents in \nGFSCountries countries at all income levels, so that comparing them holds the sample constant. As for Gallup and the WVS, I regress the country means of each question on log GDP per capita of the interview year.
+
+The GFS reproduces, within a single survey, the contrast between Gallup and the WVS (Table~\ref{tab:gfs} and Figure~\ref{fig:gfs}). In wave 1, log GDP explains \gfsRLadderPercent\% of the cross-country variance of life evaluation (95\% CI [\gfsLowRLadderPercent\%; \gfsHighRLadderPercent\%], resampling countries) but only \gfsRSatisfactionPercent\% of the variance of life satisfaction ([\gfsLowRSatisfactionPercent\%; \gfsHighRSatisfactionPercent\%]), and none of happiness. Could such a difference arise by chance? If the two questions were interchangeable, a country's mean life evaluation and mean life satisfaction (net of their average difference) could be swapped without changing the expected difference in $R^2$. Among 100,000 random sets of such swaps across countries, a difference as large as the observed one occurs with a probability $p \pGFSSwap$. Life evaluation is also about as well predicted by income as by region (share of explained variance due to income: \gfsShareIncomeLadder\%), as in Gallup, whereas region predicts life satisfaction much better (\gfsShareIncomeSatisfaction\%), as in the WVS. As life satisfaction is more strongly correlated than life evaluation with the other dimensions of flourishing measured in the GFS \citep{padgett_life_2026}, the more comprehensive of the two measures is also the one that income predicts worse.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Life evaluation and life satisfaction asked to the same respondents: Global Flourishing Study}\label{tab:gfs}
+    \begin{adjustbox}{max width=\textwidth}
+    \begin{tabular}{lcccccccc}
+\toprule
+Measure & Mean & Slope on & s.e. & $R^2$ & $R^2$ & Share due & \multicolumn{2}{c}{Cross-validated $R^2$} \\ \cmidrule(lr){8-9}
+& & $\log_{10}$ GDP & (HC3) & income & region & to income & Income & Region \\
+\midrule
+\multicolumn{9}{l}{\textit{Wave 1 (2022--2024), 23 countries}} \\
+Life evaluation (0--10) & 6.34 & 1.36$^{***}$ & (0.34) & 0.45 & 0.50 & 0.45 & 0.34 & 0.24 \\
+Life satisfaction (0--10) & 6.86 & 0.37 & (0.52) & 0.04 & 0.32 & 0.10 & \ensuremath{-}0.19 & \ensuremath{-}0.05 \\
+Happiness (0--10) & 7.00 & \ensuremath{-}0.04 & (0.26) & 0.00 & 0.27 & 0.00 & \ensuremath{-}0.15 & \ensuremath{-}0.07 \\
+Life satisfaction $-$ life evaluation & 0.52 & \ensuremath{-}0.99$^{**}$ & (0.28) & 0.36 & 0.38 & 0.48 & 0.25 & 0.07 \\
+\midrule
+\multicolumn{9}{l}{\textit{Wave 2 (2024), 23 countries}} \\
+Life evaluation (0--10)  & 6.22 & 1.00$^{**}$ & (0.35) & 0.24 & 0.52 & 0.24 & 0.11 & 0.20 \\
+Life satisfaction (0--10)  & 6.68 & 0.48 & (0.55) & 0.05 & 0.31 & 0.09 & \ensuremath{-}0.17 & \ensuremath{-}0.11 \\
+Happiness (0--10)  & 6.78 & 0.16 & (0.29) & 0.01 & 0.36 & 0.02 & \ensuremath{-}0.15 & \ensuremath{-}0.05 \\
+Life satisfaction $-$ life evaluation  & 0.46 & \ensuremath{-}0.52 & (0.32) & 0.13 & 0.19 & 0.35 & \ensuremath{-}0.05 & \ensuremath{-}0.23 \\
+\bottomrule
+\end{tabular}
+     \end{adjustbox}
+    \begin{tablenote} \textit{Note:} Each row regresses the country means (with cross-sectional weights) of a GFS measure on $\log_{10}$ GDP per capita (PPP) of the interview year, one observation per country. HC3 standard errors. * $p<.05$, ** $p<.01$, *** $p<.001$. Share due to income: Equation~\eqref{eq:share}. Cross-validated $R^2$: leave-one-country-out. Wave 2: respondents re-interviewed in 2024.\end{tablenote}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=.9\textwidth]{figures/gfs_ladder_satisfaction_vs_gdp.pdf}
+    \caption{Mean life evaluation and life satisfaction of the same respondents vs.\ GDP per capita (PPP), Global Flourishing Study, wave 1}\label{fig:gfs}
+    \begin{minipage}{.9\textwidth}\singlespacing\footnotesize \textit{Note:} Country means with cross-sectional weights, \nGFSCountries countries, interviews in \yearsGFSOne. Lines: OLS fits.\end{minipage}
+\end{figure}
+
+Why is life satisfaction so weakly related to income? Not because it ranks countries differently within income groups: among the \nGFSPoor countries with a GDP per capita below 30,000 dollars, log GDP explains \gfsPoorRLadderPercent\% of the variance of life evaluation and \gfsPoorRSatisfactionPercent\% of life satisfaction; among the \nGFSRich richer ones, \gfsRichRLadderPercent\% and \gfsRichRSatisfactionPercent\%. Rather, life satisfaction exceeds life evaluation by \gfsPoorMeanQuestion points on average in poorer countries (up to \gfsQuestionEGY in Egypt and \gfsQuestionIND in India), but only by \gfsRichMeanQuestion in richer ones, which flattens the income gradient of life satisfaction across all countries. This question gap mirrors the gap between WVS and Gallup answers (Figure~\ref{fig:gap_gdp}). In the \nGFSCommon GFS countries also observed by Gallup and the WVS the same year, the two gaps are correlated (\gfsCommonCorGapQuestion), and the GFS question gap accounts for \gfsCommonVarShareQuestion\% (95\% CI [\gfsCommonLowVarShareQuestion\%; \gfsCommonHighVarShareQuestion\%]) of the cross-country variance of the WVS--Gallup gap. This share is $\mathrm{cov}(D, Q)/\mathrm{var}(D)$, where $D$ is the WVS--Gallup gap and $Q$ the question gap of a country, that is, the slope of a regression of $Q$ on $D$: it would be 100\% if the question gap moved one for one with the WVS--Gallup gap across countries, and 0\% if the two were unrelated. The results are similar, though weaker, in wave 2 ($R^2$ of \gfsTwoRLadderPercent\% for life evaluation and \gfsTwoRSatisfactionPercent\% for life satisfaction), whose panel retained 62\% of the respondents of wave 1; there, the question gap accounts for \gfsCommonTwoVarShareQuestion\% ([\gfsCommonTwoLowVarShareQuestion\%; \gfsCommonTwoHighVarShareQuestion\%]) of the cross-country variance of the WVS--Gallup gap.
+
+The GFS does not randomize the question, however, and another survey that asked both questions to the same respondents points the other way. In 2007--2009, the Gallup World Poll asked life satisfaction (``All things considered, how satisfied are you with your life as a whole these days?'', 0--10) in some countries, in addition to the ladder. The country means of both questions, as published by Gallup, are compiled in the World Database of Happiness \citep{veenhoven_world_2026}. As the database reports life evaluation for fewer country-years than life satisfaction, life satisfaction is matched with the mean life evaluation of the same country-year computed from the Gallup answer distributions used in Section~\ref{sec:region} (\nGWP country-years in \nGWPCountries countries, \yearsGWP).\footnote{Only means and standard deviations are available. Gallup's published estimates use its survey weights \citep{gallup_methodology_2023}, whereas the means computed from the answer distributions are unweighted. Accordingly, the life-evaluation means of the database differ slightly from the latter in the same country-years (correlation \corGWPWDHLadder, mean absolute difference \madGWPWDHLadder over \nGWPWDHLadderCheck country-years). Taking both questions from the database, so that they share the same source and weighting, restricts the sample to \nGWPWDH country-years in \nGWPWDHCountries countries and gives similar results ($R^2$ of \gwpWDHRLadder\% and \gwpWDHRSatisfaction\%, slope of the gap \gwpWDHSlopeQuestion).} Log GDP explains \gwpRLadder\% of the variance of life evaluation (95\% CI [\gwpLowRLadder\%; \gwpHighRLadder\%]) and \gwpRSatisfaction\% of life satisfaction ([\gwpLowRSatisfaction\%; \gwpHighRSatisfaction\%]). Life satisfaction exceeds life evaluation by \gwpMeanQuestion points on average, but the gap does not shrink with income. Its slope on $\log_{10}$ GDP is \gwpSlopeQuestion ([\gwpLowSlopeQuestion; \gwpHighSlopeQuestion]), as life satisfaction is lower than life evaluation in Africa (\gwpGapAfrica) and furthest above it in Latin America (\gwpGapLatinAmerica), consistent with \citet{barrington-leigh_are_2025}. This question gap accounts for \gwpCommonVarShareQuestion\% ([\gwpCommonLowVarShareQuestion\%; \gwpCommonHighVarShareQuestion\%]) of the cross-country variance of the WVS--Gallup gap, against \gfsCommonVarShareQuestion\% for the GFS. The disagreement holds in the \nGFSGWP countries covered by both surveys. There, the slope of the question gap on $\log_{10}$ GDP is \gfsGWPGfsSlopeQuestion in the GFS and \gfsGWPGwpSlopeQuestion in the Gallup World Poll, and the question gaps of the two surveys are correlated at only \gfsGWPCorQuestions, whereas their life-evaluation means are correlated at \gfsGWPCorLadders.
+
+Several differences between the two surveys could explain why they disagree. First, the questionnaire context. In the GFS, life satisfaction comes near the start of the interview, right after the ladder, the ladder five years ahead and happiness, and is introduced by a reminder of the ladder image (``the top of the ladder at ten being the best possible state or arrangement''). In the Gallup World Poll, it came near the end of the interview, just before the questions on household income, long after the ladder \citep{barrington-leigh_are_2025}, and thus after most of the core questionnaire, which usually covers food and shelter, jobs, personal finances, the local economy, institutions, and law and order \citep{gallup_methodology_2023}. Asked right after the ladder, life satisfaction may be answered in contrast to it, as respondents who have just rated their material standing avoid repeating themselves. Asked after many questions on living conditions, it may instead be answered in material terms, like the ladder. Second, the interview mode. Gallup interviewed face-to-face where telephone coverage was low, whereas the GFS annual survey was conducted mostly by telephone or web. In the GFS, the share of web interviews is lower in poorer countries, and modes are known to affect reported well-being \citep{dolan_happy_2016,conti_survey_2011}. Third, the wording and translation might slightly differ. Fourth, the samples: the GFS panel was recruited partly by telephone and web, which in poorer countries may reach a more educated, urban and connected population than the face-to-face samples of the Gallup World Poll, so that the two surveys may not be equally representative of these countries. Fifth, the period: fifteen years separate the two surveys. These hypotheses cannot be told apart with the available data, as the mode, the questionnaire, the samples and the period all differ between the two surveys.
+
+\subsection{A randomized test in rich countries: the survey experiment}\label{subsec:ten_countries}
+
+The survey experiment randomizes the question and the scale within the same online samples, so that differences between variants are causal, but it covers only ten high-income countries. For each country, I compare the variant means with the latest WVS/EVS survey and with Gallup data of the same year (except for Saudi Arabia: WVS 2003, Gallup 2006), and I pool both scales of each question by averaging the variant means after stretching 1--10 answers to 0--10, using $x \mapsto (x-1) \times 10/9$. Confidence intervals resample countries and, within them, respondents; \ESM, Section~A3.1, reports the details and other measures of uncertainty.
+
+The experiment is most informative about levels, which are estimated from thousands of respondents per country (\ESM, Table~A15). The life-evaluation wording lowers answers by \effectLadder points on average (s.e.\ \seLadder): respondents rate their lives lower on the ``best possible life'' ladder than when asked how satisfied they are. Together with the scale (answers on the 1--10 scale are \effectScale points higher than on the 0--10 scale), Gallup's question yields answers \decompMeanQuestion points lower than the WVS question (95\% CI [\ciBothLowMeanQuestion; \ciBothHighMeanQuestion]), more than the average gap between WVS and Gallup answers in these countries (\decompMeanGap points): the question fully explains why WVS answers are higher in rich countries. The question effect varies across countries ($p \pHeterogeneityWording$) but not with income within countries (interaction with the respondent's income quartile: \interactionLadderIncome, 95\% CI [\ciLowInteractionLadderIncome; \ciHighInteractionLadderIncome]), and it accounts for only \decompVarShareQuestionPct\% of the variation of the WVS--Gallup gap across the ten countries.
+
+The experiment is less informative about predictive capacity (Figure~\ref{fig:newsurvey_gdp}; \ESM, Table~A12). In the past data, the ten countries reproduce the discrepancy: log GDP explains \RtwoTenGallupPercent\% of the cross-country variance of Gallup's life evaluation but \RtwoTenWVSPercent\% of WVS life satisfaction. Asked to the same online samples, life evaluation is also better predicted by GDP than life satisfaction ($R^2$ of \RtwoTenNewSurveyLadderPooledPercent\% vs.\ \RtwoTenNewSurveySatisfactionPooledPercent\%, pooling scales). Overall, the question reproduces about half (\decompShareRWordingPooledPct\%) of the Gallup--WVS difference in $R^2$, the rest being attributable to the differences in samples and questionnaires. But with ten countries this estimate is very imprecise: the 95\% confidence interval of the difference between the two questions is [\ciBothLowRDiffNewSurveyPooledPercent; \ciBothHighRDiffNewSurveyPooledPercent] percentage points, and leaving out one country at a time, the share due to the question ranges from \looShareWordingMin\% (without \looShareWordingMinCountry) to \looShareWordingMax\% (without the \looShareWordingMaxCountry). The difference also comes from the 0--10 scale only ($R^2$ of \RtwoTenNewSurveyLadderPercent\% vs.\ \RtwoTenNewSurveySatisfactionZeroTenPercent\%), not the 1--10 scale (\RtwoTenNewSurveyLadderOneTenPercent\% vs.\ \RtwoTenNewSurveySatisfactionPercent\%). Finally, the estimated income gradients of the two questions are similar (\slopeTenNewSurveyLadderPooled and \slopeTenNewSurveySatisfactionPooled points per unit of $\log_{10}$ GDP, against \slopeTenGallup for Gallup and \slopeTenWVS for the WVS) but too imprecise to be compared. This is not surprising: rich countries span a narrow range of incomes, over which the GFS finds little difference between the two questions.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=.9\textwidth]{figures/new_survey_mean_vs_gdp_ppp.pdf}
+    \caption{Mean answer vs.\ GDP per capita (PPP), by question variant, \newsurvey}\label{fig:newsurvey_gdp}
+    \begin{minipage}{.9\textwidth}\singlespacing\footnotesize \textit{Note:} Mean answer on the native scale of each variant (0--10 or 1--10), ten countries surveyed in 2025. Colors: question; shapes and line types: scale. Lines: OLS fits by variant.\end{minipage}
+\end{figure}
+
+\subsection{Combining the evidence: a pooled model}\label{subsec:pooled}
+
+To use all sources at once, I stack the country means of Gallup and the WVS (in the latest year observed by both surveys, \nPooledGallupWVS countries), of the GFS and of the Gallup World Poll of 2007--2009 (both questions, all country-years where both were asked) and of the experiment (four variants), with 1--10 answers stretched to 0--10. I regress these means on country fixed effects, on fixed effects for each combination of source, question and scale, and on log GDP per capita interacted with the question (life satisfaction vs.\ life evaluation), the scale (1--10 vs.\ 0--10) and the source (WVS, GFS, new survey or Gallup World Poll 2007--2009 vs.\ Gallup). In our main specification, each source receives the same total weight, so that the sources covering many countries do not dominate the estimates. Country fixed effects absorb all differences between countries, including their common income gradient, so that the interactions measure how the differences between measures in a given country vary with income. The Gallup--WVS difference in income gradients then splits into a question, a scale and a survey component.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Pooled model of country means: income gradients by question, scale and survey}\label{tab:pooled}
+    \begin{adjustbox}{max width=\textwidth}
+    \begin{tabular}{lccccc}
+\toprule
+& (1) Equal weight & (2) Unweighted & (3) Without & (4) Without & (5) Without \\ & per source & & GWP 2007--09 & GFS & new survey \\
+\midrule
+Life satisfaction $\times$ log GDP & \ensuremath{-}0.08 & 0.25$^{*}$ & \ensuremath{-}0.92$^{***}$ & 0.39$^{**}$ & \ensuremath{-}0.09 \\
+ & (0.13) & (0.12) & (0.21) & (0.13) & (0.13) \\[2pt]
+Scale 1--10 $\times$ log GDP & \ensuremath{-}0.08 & \ensuremath{-}0.08 & \ensuremath{-}0.08 & \ensuremath{-}0.08 &  \\
+ & (0.35) & (0.35) & (0.35) & (0.35) &  \\[2pt]
+WVS/EVS $\times$ log GDP & \ensuremath{-}0.77 & \ensuremath{-}1.10$^{**}$ & 0.06 & \ensuremath{-}1.25$^{**}$ & \ensuremath{-}0.85$^{***}$ \\
+ & (0.41) & (0.41) & (0.46) & (0.42) & (0.19) \\[2pt]
+GFS $\times$ log GDP & \ensuremath{-}1.46$^{***}$ & \ensuremath{-}1.59$^{***}$ & \ensuremath{-}1.10$^{***}$ &  & \ensuremath{-}1.50$^{***}$ \\
+ & (0.25) & (0.26) & (0.28) &  & (0.26) \\[2pt]
+New survey $\times$ log GDP & 0.84 & 0.48 & 1.14 & \ensuremath{-}0.16 &  \\
+ & (1.21) & (1.19) & (1.27) & (0.79) &  \\[2pt]
+Gallup World Poll 2007--09 $\times$ log GDP & 0.20 & 0.06 &  & \ensuremath{-}0.02 & 0.25 \\
+ & (0.17) & (0.17) &  & (0.16) & (0.17) \\[2pt]
+Observations (country $\times$ measure) & 490 & 490 & 284 & 444 & 450 \\
+Countries & 129 & 129 & 102 & 129 & 129 \\
+\midrule
+\multicolumn{6}{l}{\textit{Gallup $-$ WVS/EVS difference in income gradients, and its decomposition}} \\
+Difference & 0.94 & 0.94 & 0.94 & 0.94 & 0.94 \\
+\quad due to the question & 9\% & \ensuremath{-}27\% & 98\% & \ensuremath{-}42\% & 9\% \\
+\quad due to the scale & 9\% & 9\% & 9\% & 9\% & -- \\
+\quad due to the survey & 82\% & 118\% & \ensuremath{-}7\% & 133\% & 91\% \\
+\bottomrule
+\end{tabular}
+     \end{adjustbox}
+    \begin{tablenote} \textit{Note:} OLS regression of country mean answers (1--10 answers stretched to 0--10) on country fixed effects, source $\times$ question $\times$ scale fixed effects, and the country's log GDP per capita (centered) interacted with the variables shown. Sources: Gallup and WVS/EVS (latest year observed by both), GFS wave 1, Gallup World Poll 2007--2009 (GWP, both questions, latest year of each country; life satisfaction from the World Database of Happiness), \newsurvey. Reference: Gallup, life evaluation, 0--10 scale. Standard errors clustered by country in parentheses. * $p<.05$, ** $p<.01$, *** $p<.001$. Difference in income gradients: (life evaluation, Gallup, 0--10) minus (life satisfaction, WVS, 1--10), in points per unit of $\log_{10}$ GDP, split into the shares due to each term. Column (1): each source has the same total weight; column (2): unweighted; columns (3)--(5): same total weight per source, dropping one source. In column (5), the scale effect cannot be separated from the WVS survey effect.\end{tablenote}
+\end{table}
+
+With all sources (Table~\ref{tab:pooled}, column 1), the income gradient of life satisfaction hardly differs from that of life evaluation (\pooledCoefIsSatisfaction points per unit of $\log_{10}$ GDP, $p \pPooledIsSatisfaction$), whereas the WVS survey has a flatter gradient than Gallup (\pooledCoefSrcWvs, $p \pPooledSrcWvs$) and the scale makes no significant difference to the gradient. The model implies a Gallup--WVS difference in gradients of \pooledTotal points, close to the one observed directly (\pooledObservedDiff). The reference of the model is Gallup's measure (life evaluation, 0--10 scale, Gallup survey). The WVS measure differs from it by its question, its scale and its survey, so that its income gradient is that of Gallup plus the coefficients of life satisfaction, scale 1--10 and WVS (each interacted with log GDP). The Gallup--WVS difference in gradients is therefore minus the sum of these three coefficients, 
+and the share due to the question is minus the coefficient of life satisfaction divided by this difference. With all sources, the share due to the question is \pooledShareQuestion\% (95\% CI [\pooledLowShareQuestion\%; \pooledHighShareQuestion\%], resampling countries), and the difference is attributed to the survey (\pooledShareSurvey\%).
+This attribution reflects two within-survey comparisons pointing in opposite directions. Without the Gallup World Poll (column 3), the effect of the question on the gradient is estimated from the GFS and the experiment only, and the question accounts for \pooledShareQuestionNoGwp\% of the difference. Without the GFS (column 4), this effect is estimated mostly from the Gallup World Poll, and the question accounts for \pooledShareQuestionNoGfs\%.
+Without weights (column 2), the Gallup World Poll, which covers four times as many countries as the GFS, dominates and the share due to the question is \pooledShareQuestionUnweighted\%. Dropping the experiment (column 5) changes nothing. The conclusion thus depends on which within-survey comparison is more relevant. The Gallup World Poll covers more countries and asks life satisfaction with the WVS wording. The GFS is more recent, but uses a different wording and introduces life satisfaction with the ladder image. Overall, the evidence does not support the view that the question explains the whole Gallup--WVS discrepancy in income gradients, although it explains the difference in levels in rich countries.
+
+\subsection{Sample representativeness}\label{subsec:data_quality}
+
+If samples also matter, which dataset is more representative? There is no clear-cut answer. Gallup applies a centralized, standardized design, with probability samples of about 1,000 adults per year and post-stratification weights \citep{gallup_methodology_2023}. But response rates are not published, interview modes changed during the pandemic, a fifth of its 2023 interviews in 27 high-income countries came from mostly opt-in web panels \citep{gallup_methodology_2023}, its subgroup estimates have been questioned \citep{blanchflower_gallup_2024}, and its microdata are not public. The WVS requires probability samples of at least 1,200 respondents but allows quota selection at the last stage, and its designs, modes and survey years vary across countries \citep{wvs_rules_wave8}. WVS samples over-represent tertiary-educated adults much more in poorer countries (by a median factor of \ratioTertiaryLow below 10,000 dollars of GDP per capita, against \ratioTertiaryHigh above 30,000; \ESM, Table~A18), as \citet{deaton_income_2008} suspected. But this imbalance does not explain the gap with Gallup: reweighting the respondents of each WVS survey so that the share of tertiary-educated adults aged 25 and over matches its value in the population (from UNESCO or \citealp{barro_new_2013}) barely changes the $R^2$ of mean satisfaction on log GDP (from \RtwoCommonWVSrawPercent\% to \RtwoCommonWVSeduAdjPercent\%, against \RtwoCommonGallupSubPercent\% for Gallup in the same country-years).
+
+\section{Discussion}\label{sec:discussion}
+\subsection{Income vs.\ region}
+
+Region is not a mechanism: it bundles culture, history, institutions, social ties, and possibly cross-cultural differences in how people use response scales \citep{chen_response_1995,diener_personality_2003,exton_comparing_2015}. If regional differences partly reflect response styles, region predicts \textit{measured} rather than \textit{experienced} well-being. Studies of migrants suggest that national differences partly reflect a cultural determinant of well-being rather than translation artifacts \citep{senik_french_2014,exton_comparing_2015}; cultural values such as generalized trust are associated with higher happiness among Europeans \citep{conzo_cultural_2017}; and the low well-being of transition countries has been related to the deterioration of institutions, economic conditions, and public goods provision \citep{guriev_unhappiness_2009}. The present analysis cannot separate these interpretations. Anchoring vignettes (short descriptions of hypothetical people whose lives respondents rate on the same scale as their own; \citealp{kapteyn_life_2010}) or measures of emotional well-being would help. Moreover, the advantage of region rests on Latin America and Eastern Europe. The fairest summary is that GDP per capita leaves much of the cross-country variation unexplained, and that a few large regional deviations explain more of it than income does in the WVS.
+
+The modest cross-country role of income echoes within-country evidence. Studies comparing people within countries find a small effect of income on life satisfaction relative to other circumstances such as employment or marital status \citep{helliwell_hows_2003,blanchflower_well-being_2004}. \citet{kahneman_would_2006} argue that even these estimates overstate the role of income, because of a ``focusing illusion'' when people evaluate their lives; and in German panel data, about two thirds of the effect of an income increase on happiness vanish within four years \citep{di_tella_happiness_2010}. Finally, emotional well-being increases with log income in the United States \citep{killingsworth_income_2023}, but the dispersion due to income is small compared to the overall dispersion. 
+\subsection{Question vs.\ survey}
+The evidence on the question is mixed (Section~\ref{sec:discrepancy}): the GFS points to a large effect of the question on income gradients, the Gallup World Poll of 2007--2009, which covers more countries, to none, and the experiment identifies a large effect on levels but not on gradients. The questionnaire context, the interview mode, the wording, the period and the samples may explain why the two surveys disagree (Section~\ref{subsec:gfs_results}). Where the question matters, as in the GFS, the evidence suggests that the ladder taps the material and status dimensions of life more than life satisfaction \citep{nilsson_cantril_2024,padgett_life_2026}, especially where material deprivation is widespread, so that the stronger link between GDP and life evaluation is plausibly a substantive difference between two concepts of well-being rather than a measurement artifact.
+
+Several limitations should be kept in mind. First, neither the GFS nor the Gallup World Poll randomizes the question, and the experiment covers only ten high-income countries. An experiment in low- and middle-income countries, conducted with the official translations of both surveys and varying the position of the question and the interview mode, would settle whether the question gap found in poorer countries in the GFS is causal, and why the Gallup World Poll does not show it. Second, the residual lumps together several factors that the designs cannot separate (sample composition, interview mode \citep{dolan_happy_2016,conti_survey_2011}, questionnaire context \citep{deaton_financial_2012,deaton_understanding_2016}, translations, and time) and should not be read as a pure effect of sampling. Third, the comparisons between sources assume that question effects are stable over time, as the surveys were conducted in different years (2013--2025).
+
+\section{Conclusion}\label{sec:conclusion}
+
+GDP per capita is a weaker predictor of national well-being than is often assumed, but how weak depends on the data. In the WVS, it explains a small share of the cross-country variance of life satisfaction, less than a country's world region, and an even smaller share of the variance of self-declared happiness, which region predicts nearly as well as life satisfaction. The richest countries are not necessarily the happiest: the country-year with the highest mean happiness in the WVS is Kyrgyzstan in 2020, with a GDP per capita of about \gdpKGZ dollars, and many middle-income countries, especially in Latin America, are as satisfied as the richest ones. In the Gallup World Poll, however, income predicts life evaluation as well as region does. The question asked explains why WVS answers are higher than Gallup answers in rich countries, but whether it explains the difference in income gradients depends on the survey. Asked to the same respondents in the GFS, life evaluation is closely related to GDP and life satisfaction hardly at all, whereas in the Gallup World Poll of 2007--2009 the two questions are about equally related to GDP. Pooling all sources, differences between surveys (samples, modes and questionnaires) seem to matter more than the question.
+
+These findings have implications for research and policy. For research, cross-country conclusions about the income--well-being relationship should be checked across datasets, questions and indicators, as no dataset is clearly more representative. Randomizing the question, its position in the questionnaire and the interview mode in low- and middle-income countries, where the GFS and the Gallup World Poll disagree most, is the natural next step. Other research avenues include testing whether region also predicts emotions better than income \citep{blanchflower_wellbeing_2024,killingsworth_income_2023} and using anchoring vignettes to rule out response styles as an explanation of regional differences. For policy, the results suggest that absolute income is less determining for national well-being than is often thought: rich countries rarely have low satisfaction but sometimes have lower happiness than average, while middle-income countries can be as happy as the richest, so that high GDP is neither necessary nor sufficient for high well-being. This is consistent with \citet{tamberg_can_2026}, who find in Gallup World Poll microdata that, once the satisfaction of basic needs and governance quality are accounted for, the association between a doubling of GDP per capita and life evaluation falls from more than half a step of the ladder to about a tenth, and that a country meeting nearly all needs with a GDP per capita of 10,000 international dollars would reach the life evaluations of today's highest-scoring countries. Well-being itself, rather than GDP, an imprecise proxy, should be the primary target when evaluating policies \citep{stiglitz_report_2009,frijters_happy_2020}. And since non-material dimensions of life seem central to the regional differences in well-being, understanding their mechanisms deserves more attention.
+
+\section*{Statements and Declarations}
+\begin{singlespace}
+
+\paragraph{Funding, competing interests and ethics approval.} Provided on the separate title page (anonymized for review).
+
+\paragraph{Data and code availability.} The code, the data of the survey experiment, the GDP and other World Bank and IMF series, and the country-level well-being indicators computed from the WVS, EVS and Gallup data are publicly available at [link anonymized], with instructions to reproduce all results. The WVS time-series file (version 3.0.0) is freely available, upon registration, at \href{https://doi.org/10.14281/18241.23}{https://doi.org/10.14281/18241.23}, and the Joint EVS/WVS 2017--2022 dataset (ZA7505, version 5.0.0) from GESIS at \href{https://doi.org/10.4232/1.14320}{https://doi.org/10.4232/1.14320}. The Global Flourishing Study data (waves 1 and 2, non-sensitive) are available from the Center for Open Science at \href{https://doi.org/10.17605/OSF.IO/3JTZ8}{https://doi.org/10.17605/OSF.IO/3JTZ8}. The World Happiness Report data are available at \href{https://worldhappiness.report/data-sharing/}{https://worldhappiness.report/data-sharing/}, World Bank data at \href{https://databank.worldbank.org/source/world-development-indicators}{https://databank.worldbank.org} and \href{https://pip.worldbank.org}{https://pip.worldbank.org}, and IMF data at \href{https://www.imf.org/external/datamapper}{https://www.imf.org/external/datamapper}. The Gallup World Poll microdata are proprietary and must be licensed from Gallup; the distributions of answers to the Cantril ladder by country and wave used in this paper are included in the repository. The country means of life satisfaction in the Gallup World Poll of 2007--2009 come from the World Database of Happiness (\href{https://worlddatabaseofhappiness.eur.nl}{https://worlddatabaseofhappiness.eur.nl}); the extract used is included in the repository.
+
+\paragraph{Use of generative AI.} During the preparation of this work I used Claude Opus 5.5 to write analysis code and draft parts of the manuscript. After using this tool, I reviewed and edited the code and content as needed and takes full responsibility for the content of the publication.
+
+\end{singlespace}
+
+\clearpage
+\begin{singlespace}
+\begin{thebibliography}{}
+
+\bibitem [\protect \citeauthoryear {Barrington-Leigh}{Barrington-Leigh}{{\protect \APACyear {2025}}}]{barrington-leigh_are_2025}
+\APACinsertmetastar {barrington-leigh_are_2025}\begin{APACrefauthors}Barrington-Leigh, C\BPBI P.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYearMonthDay{2025}{}{}.
+\newblock
+\APACrefbtitle {Are International Happiness Rankings Reliable?} {Are
+  international happiness rankings reliable?}
+\newblock
+\APAChowpublished {arXiv preprint 2509.06867}.
+\newblock
+\begin{APACrefURL} \url{https://arxiv.org/abs/2509.06867} \end{APACrefURL}
+\newblock
+\begin{APACrefDOI} \doi{10.48550/arXiv.2509.06867} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {Barro\ \BBA {} Lee}{Barro\ \BBA {} Lee}{{\protect \APACyear {2013}}}]{barro_new_2013}
+\APACinsertmetastar {barro_new_2013}\begin{APACrefauthors}Barro, R\BPBI J.\BCBT {}\ \BBA {} Lee, J\BPBI W.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYearMonthDay{2013}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {A New Data Set of Educational Attainment in the World,
+  1950--2010} {A new data set of educational attainment in the world,
+  1950--2010}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Journal of Development Economics}{104}{}{184--198}.
+\newblock
+\begin{APACrefURL} \url{https://doi.org/10.1016/j.jdeveco.2012.10.001}
+  \end{APACrefURL}
+\newblock
+\begin{APACrefDOI} \doi{10.1016/j.jdeveco.2012.10.001} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {Bj{\o}rnskov}{Bj{\o}rnskov}{{\protect \APACyear {2010}}}]{bjornskov_how_2010}
+\APACinsertmetastar {bjornskov_how_2010}\begin{APACrefauthors}Bj{\o}rnskov, C.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYearMonthDay{2010}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {How Comparable Are the {Gallup World Poll} Life
+  Satisfaction Data?} {How comparable are the {Gallup World Poll} life
+  satisfaction data?}{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Journal of Happiness Studies}{11}{1}{41--60}.
+\newblock
+\begin{APACrefURL} \url{https://doi.org/10.1007/s10902-008-9121-6}
+  \end{APACrefURL}
+\newblock
+\begin{APACrefDOI} \doi{10.1007/s10902-008-9121-6} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {Blanchflower}{Blanchflower}{{\protect \APACyear {2024}}}]{blanchflower_gallup_2024}
+\APACinsertmetastar {blanchflower_gallup_2024}\begin{APACrefauthors}Blanchflower, D\BPBI G.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYearMonthDay{2024}{}{}.
+\newblock
+\APACrefbtitle {Is the {Gallup World Poll} Reliable?} {Is the {Gallup World
+  Poll} reliable?}
+\newblock
+\APAChowpublished {After Babel}.
+\newblock
+\begin{APACrefURL} \url{https://www.afterbabel.com/p/gallup-world-poll}
+  \end{APACrefURL}
+\newblock
+\APACrefnote{{Last} accessed 19 October 2026}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {Blanchflower\ \BBA {} Bryson}{Blanchflower\ \BBA {} Bryson}{{\protect \APACyear {2024}}}]{blanchflower_wellbeing_2024}
+\APACinsertmetastar {blanchflower_wellbeing_2024}\begin{APACrefauthors}Blanchflower, D\BPBI G.\BCBT {}\ \BBA {} Bryson, A.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYearMonthDay{2024}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Wellbeing Rankings} {Wellbeing rankings}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Social Indicators Research}{171}{2}{513--565}.
+\newblock
+\begin{APACrefURL} \url{https://doi.org/10.1007/s11205-023-03262-y}
+  \end{APACrefURL}
+\newblock
+\begin{APACrefDOI} \doi{10.1007/s11205-023-03262-y} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {Blanchflower\ \BBA {} Oswald}{Blanchflower\ \BBA {} Oswald}{{\protect \APACyear {2004}}}]{blanchflower_well-being_2004}
+\APACinsertmetastar {blanchflower_well-being_2004}\begin{APACrefauthors}Blanchflower, D\BPBI G.\BCBT {}\ \BBA {} Oswald, A\BPBI J.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYearMonthDay{2004}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Well-Being over Time in {Britain} and the {USA}}
+  {Well-being over time in {Britain} and the {USA}}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Journal of Public Economics}{88}{7--8}{1359--1386}.
+\newblock
+\begin{APACrefURL} \url{https://doi.org/10.1016/s0047-2727(02)00168-8}
+  \end{APACrefURL}
+\newblock
+\begin{APACrefDOI} \doi{10.1016/s0047-2727(02)00168-8} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {Bond\ \BBA {} Lang}{Bond\ \BBA {} Lang}{{\protect \APACyear {2019}}}]{bond_sad_2019}
+\APACinsertmetastar {bond_sad_2019}\begin{APACrefauthors}Bond, T\BPBI N.\BCBT {}\ \BBA {} Lang, K.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYearMonthDay{2019}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {The Sad Truth about Happiness Scales} {The sad truth
+  about happiness scales}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Journal of Political Economy}{127}{4}{1629--1640}.
+\newblock
+\begin{APACrefURL} \url{https://doi.org/10.1086/701679} \end{APACrefURL}
+\newblock
+\begin{APACrefDOI} \doi{10.1086/701679} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {Cantril}{Cantril}{{\protect \APACyear {1965}}}]{cantril_pattern_1965}
+\APACinsertmetastar {cantril_pattern_1965}\begin{APACrefauthors}Cantril, H.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYear{1965}.
+\newblock
+\APACrefbtitle {The Pattern of Human Concerns} {The pattern of human concerns}.
+\newblock
+\APACaddressPublisher{New Brunswick, NJ}{Rutgers University Press}.
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {Chen, Lee\BCBL {}\ \BBA {} Stevenson}{Chen\ \protect \BOthers {.}}{{\protect \APACyear {1995}}}]{chen_response_1995}
+\APACinsertmetastar {chen_response_1995}\begin{APACrefauthors}Chen, C., Lee, S\BHBI Y.\BCBL {}\ \BBA {} Stevenson, H\BPBI W.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYearMonthDay{1995}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Response Style and Cross-Cultural Comparisons of Rating
+  Scales among {East Asian} and {North American} Students} {Response style and
+  cross-cultural comparisons of rating scales among {East Asian} and {North
+  American} students}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Psychological Science}{6}{3}{170--175}.
+\newblock
+\begin{APACrefURL} \url{https://doi.org/10.1111/j.1467-9280.1995.tb00327.x}
+  \end{APACrefURL}
+\newblock
+\begin{APACrefDOI} \doi{10.1111/j.1467-9280.1995.tb00327.x} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {Conti\ \BBA {} Pudney}{Conti\ \BBA {} Pudney}{{\protect \APACyear {2011}}}]{conti_survey_2011}
+\APACinsertmetastar {conti_survey_2011}\begin{APACrefauthors}Conti, G.\BCBT {}\ \BBA {} Pudney, S.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYearMonthDay{2011}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Survey Design and the Analysis of Satisfaction} {Survey
+  design and the analysis of satisfaction}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Review of Economics and Statistics}{93}{3}{1087--1093}.
+\newblock
+\begin{APACrefURL} \url{https://doi.org/10.1162/rest_a_00202} \end{APACrefURL}
+\newblock
+\begin{APACrefDOI} \doi{10.1162/rest_a_00202} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {Conzo, Aassve, Fuochi\BCBL {}\ \BBA {} Mencarini}{Conzo\ \protect \BOthers {.}}{{\protect \APACyear {2017}}}]{conzo_cultural_2017}
+\APACinsertmetastar {conzo_cultural_2017}\begin{APACrefauthors}Conzo, P., Aassve, A., Fuochi, G.\BCBL {}\ \BBA {} Mencarini, L.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYearMonthDay{2017}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {The Cultural Foundations of Happiness} {The cultural
+  foundations of happiness}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Journal of Economic Psychology}{62}{}{268--283}.
+\newblock
+\begin{APACrefURL} \url{https://doi.org/10.1016/j.joep.2017.08.001}
+  \end{APACrefURL}
+\newblock
+\begin{APACrefDOI} \doi{10.1016/j.joep.2017.08.001} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {Deaton}{Deaton}{{\protect \APACyear {2008}}}]{deaton_income_2008}
+\APACinsertmetastar {deaton_income_2008}\begin{APACrefauthors}Deaton, A.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYearMonthDay{2008}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Income, Health, and Well-Being around the World:
+  Evidence from the {Gallup World Poll}} {Income, health, and well-being around
+  the world: Evidence from the {Gallup World Poll}}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Journal of Economic Perspectives}{22}{2}{53--72}.
+\newblock
+\begin{APACrefURL} \url{https://doi.org/10.1257/jep.22.2.53} \end{APACrefURL}
+\newblock
+\begin{APACrefDOI} \doi{10.1257/jep.22.2.53} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {Deaton}{Deaton}{{\protect \APACyear {2012}}}]{deaton_financial_2012}
+\APACinsertmetastar {deaton_financial_2012}\begin{APACrefauthors}Deaton, A.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYearMonthDay{2012}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {The Financial Crisis and the Well-Being of {Americans}}
+  {The financial crisis and the well-being of {Americans}}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Oxford Economic Papers}{64}{1}{1--26}.
+\newblock
+\begin{APACrefURL} \url{https://doi.org/10.1093/oep/gpr051} \end{APACrefURL}
+\newblock
+\begin{APACrefDOI} \doi{10.1093/oep/gpr051} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {Deaton\ \BBA {} Stone}{Deaton\ \BBA {} Stone}{{\protect \APACyear {2016}}}]{deaton_understanding_2016}
+\APACinsertmetastar {deaton_understanding_2016}\begin{APACrefauthors}Deaton, A.\BCBT {}\ \BBA {} Stone, A\BPBI A.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYearMonthDay{2016}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Understanding Context Effects for a Measure of Life
+  Evaluation: How Responses Matter} {Understanding context effects for a
+  measure of life evaluation: How responses matter}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Oxford Economic Papers}{68}{4}{861--870}.
+\newblock
+\begin{APACrefURL} \url{https://doi.org/10.1093/oep/gpw022} \end{APACrefURL}
+\newblock
+\begin{APACrefDOI} \doi{10.1093/oep/gpw022} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {Diener, Oishi\BCBL {}\ \BBA {} Lucas}{Diener\ \protect \BOthers {.}}{{\protect \APACyear {2003}}}]{diener_personality_2003}
+\APACinsertmetastar {diener_personality_2003}\begin{APACrefauthors}Diener, E., Oishi, S.\BCBL {}\ \BBA {} Lucas, R\BPBI E.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYearMonthDay{2003}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Personality, Culture, and Subjective Well-Being:
+  Emotional and Cognitive Evaluations of Life} {Personality, culture, and
+  subjective well-being: Emotional and cognitive evaluations of life}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Annual Review of Psychology}{54}{}{403--425}.
+\newblock
+\begin{APACrefURL} \url{https://doi.org/10.1146/annurev.psych.54.101601.145056}
+  \end{APACrefURL}
+\newblock
+\begin{APACrefDOI} \doi{10.1146/annurev.psych.54.101601.145056}
+  \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {Diener\ \BBA {} Suh}{Diener\ \BBA {} Suh}{{\protect \APACyear {2000}}}]{diener_culture_2000}
+\APACinsertmetastar {diener_culture_2000}\begin{APACrefauthors}Diener, E.\BCBT {}\ \BBA {} Suh, E\BPBI M.\end{APACrefauthors}\ (\BEDS).
+\unskip\
+\newblock
+\APACrefYear{2000}.
+\newblock
+\APACrefbtitle {Culture and Subjective Well-Being} {Culture and subjective
+  well-being}.
+\newblock
+\APACaddressPublisher{Cambridge, MA}{MIT Press}.
+\newblock
+\begin{APACrefURL} \url{https://doi.org/10.7551/mitpress/2242.001.0001}
+  \end{APACrefURL}
+\newblock
+\begin{APACrefDOI} \doi{10.7551/mitpress/2242.001.0001} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {Di~Tella, Haisken-De~New\BCBL {}\ \BBA {} MacCulloch}{Di~Tella\ \protect \BOthers {.}}{{\protect \APACyear {2010}}}]{di_tella_happiness_2010}
+\APACinsertmetastar {di_tella_happiness_2010}\begin{APACrefauthors}Di~Tella, R., Haisken-De~New, J.\BCBL {}\ \BBA {} MacCulloch, R.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYearMonthDay{2010}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Happiness Adaptation to Income and to Status in an
+  Individual Panel} {Happiness adaptation to income and to status in an
+  individual panel}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Journal of Economic Behavior \&
+  Organization}{76}{3}{834--852}.
+\newblock
+\begin{APACrefURL} \url{https://doi.org/10.1016/j.jebo.2010.09.016}
+  \end{APACrefURL}
+\newblock
+\begin{APACrefDOI} \doi{10.1016/j.jebo.2010.09.016} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {Dolan\ \BBA {} Kavetsos}{Dolan\ \BBA {} Kavetsos}{{\protect \APACyear {2016}}}]{dolan_happy_2016}
+\APACinsertmetastar {dolan_happy_2016}\begin{APACrefauthors}Dolan, P.\BCBT {}\ \BBA {} Kavetsos, G.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYearMonthDay{2016}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Happy Talk: Mode of Administration Effects on Subjective
+  Well-Being} {Happy talk: Mode of administration effects on subjective
+  well-being}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Journal of Happiness Studies}{17}{3}{1273--1291}.
+\newblock
+\begin{APACrefURL} \url{https://doi.org/10.1007/s10902-015-9642-8}
+  \end{APACrefURL}
+\newblock
+\begin{APACrefDOI} \doi{10.1007/s10902-015-9642-8} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {Easterlin}{Easterlin}{{\protect \APACyear {1974}}}]{easterlin_does_1974}
+\APACinsertmetastar {easterlin_does_1974}\begin{APACrefauthors}Easterlin, R\BPBI A.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYearMonthDay{1974}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Does Economic Growth Improve the Human Lot? {Some}
+  Empirical Evidence} {Does economic growth improve the human lot? {Some}
+  empirical evidence}.{\BBCQ}
+\newblock
+\BIn{} P\BPBI A.~David\ \BBA {} M\BPBI W.~Reder\ (\BEDS), \APACrefbtitle
+  {Nations and Households in Economic Growth} {Nations and households in
+  economic growth}\ (\BPGS\ 89--125).
+\newblock
+\APACaddressPublisher{New York}{Academic Press}.
+\newblock
+\begin{APACrefURL} \url{https://doi.org/10.1016/b978-0-12-205050-3.50008-7}
+  \end{APACrefURL}
+\newblock
+\begin{APACrefDOI} \doi{10.1016/b978-0-12-205050-3.50008-7} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {Easterlin, McVey, Switek, Sawangfa\BCBL {}\ \BBA {} Zweig}{Easterlin\ \protect \BOthers {.}}{{\protect \APACyear {2010}}}]{easterlin_happiness_2010}
+\APACinsertmetastar {easterlin_happiness_2010}\begin{APACrefauthors}Easterlin, R\BPBI A., McVey, L\BPBI A., Switek, M., Sawangfa, O.\BCBL {}\ \BBA {} Zweig, J\BPBI S.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYearMonthDay{2010}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {The Happiness--Income Paradox Revisited} {The
+  happiness--income paradox revisited}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Proceedings of the National Academy of
+  Sciences}{107}{52}{22463--22468}.
+\newblock
+\begin{APACrefURL} \url{https://doi.org/10.1073/pnas.1015962107}
+  \end{APACrefURL}
+\newblock
+\begin{APACrefDOI} \doi{10.1073/pnas.1015962107} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {{EVS/WVS}}{{EVS/WVS}}{{\protect \APACyear {2024}}}]{evs_wvs_joint_2024}
+\APACinsertmetastar {evs_wvs_joint_2024}\begin{APACrefauthors}{EVS/WVS}.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYearMonthDay{2024}{}{}.
+\newblock
+\APACrefbtitle {{Joint EVS/WVS} 2017--2022 Dataset.} {{Joint EVS/WVS}
+  2017--2022 dataset.}
+\newblock
+\APAChowpublished {GESIS, Cologne, ZA7505, data file version 5.0.0
+  (2024-06-24)}.
+\newblock
+\begin{APACrefURL} \url{https://doi.org/10.4232/1.14320} \end{APACrefURL}
+\newblock
+\begin{APACrefDOI} \doi{10.4232/1.14320} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {Exton, Smith\BCBL {}\ \BBA {} Vandendriessche}{Exton\ \protect \BOthers {.}}{{\protect \APACyear {2015}}}]{exton_comparing_2015}
+\APACinsertmetastar {exton_comparing_2015}\begin{APACrefauthors}Exton, C., Smith, C.\BCBL {}\ \BBA {} Vandendriessche, D.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYearMonthDay{2015}{}{}.
+\newblock
+\APACrefbtitle {Comparing Happiness across the World: Does Culture Matter?}
+  {Comparing happiness across the world: Does culture matter?}\ \APACbVolEdTR
+  {}{OECD Statistics Working Papers\ \BNUM\ 2015/04}.
+\newblock
+\APACaddressInstitution{}{OECD Publishing}.
+\newblock
+\begin{APACrefURL} \url{https://doi.org/10.1787/5jrqppzd9bs2-en}
+  \end{APACrefURL}
+\newblock
+\begin{APACrefDOI} \doi{10.1787/5jrqppzd9bs2-en} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {Frijters, Clark, Krekel\BCBL {}\ \BBA {} Layard}{Frijters\ \protect \BOthers {.}}{{\protect \APACyear {2020}}}]{frijters_happy_2020}
+\APACinsertmetastar {frijters_happy_2020}\begin{APACrefauthors}Frijters, P., Clark, A\BPBI E., Krekel, C.\BCBL {}\ \BBA {} Layard, R.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYearMonthDay{2020}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {A Happy Choice: Wellbeing as the Goal of Government} {A
+  happy choice: Wellbeing as the goal of government}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Behavioural Public Policy}{4}{2}{126--165}.
+\newblock
+\begin{APACrefURL} \url{https://doi.org/10.1017/bpp.2019.39} \end{APACrefURL}
+\newblock
+\begin{APACrefDOI} \doi{10.1017/bpp.2019.39} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {Galbraith\ \protect \BOthers {.}}{Galbraith\ \protect \BOthers {.}}{{\protect \APACyear {2024}}}]{galbraith_high_2024}
+\APACinsertmetastar {galbraith_high_2024}\begin{APACrefauthors}Galbraith, E\BPBI D., Barrington-Leigh, C., Mi{\~n}arro, S., {\'A}lvarez-Fern{\'a}ndez, S., Attoh, E\BPBI M\BPBI N\BPBI A\BPBI N., Benyei, P.\BDBL {}Reyes-Garc{\'i}a, V.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYearMonthDay{2024}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {High Life Satisfaction Reported among Small-Scale
+  Societies with Low Incomes} {High life satisfaction reported among
+  small-scale societies with low incomes}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Proceedings of the National Academy of
+  Sciences}{121}{7}{e2311703121}.
+\newblock
+\begin{APACrefURL} \url{https://doi.org/10.1073/pnas.2311703121}
+  \end{APACrefURL}
+\newblock
+\begin{APACrefDOI} \doi{10.1073/pnas.2311703121} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {{Gallup}}{{Gallup}}{{\protect \APACyear {2023}}}]{gallup_methodology_2023}
+\APACinsertmetastar {gallup_methodology_2023}\begin{APACrefauthors}{Gallup}.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYearMonthDay{2023}{}{}.
+\newblock
+\APACrefbtitle {Worldwide Research Methodology and Codebook (Updated {October}
+  2023).} {Worldwide research methodology and codebook (updated {October}
+  2023).}
+\newblock
+\APAChowpublished {Gallup, Washington, DC}.
+\newblock
+\begin{APACrefURL}
+  \url{https://www.unicef.org/innocenti/media/3346/file/Gallup-World-Poll-Methodology-2023.pdf}
+  \end{APACrefURL}
+\newblock
+\APACrefnote{{Last} accessed 19 October 2026}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {{Global Flourishing Study}}{{Global Flourishing Study}}{{\protect \APACyear {2026}}}]{gfs_data_2026}
+\APACinsertmetastar {gfs_data_2026}\begin{APACrefauthors}{Global Flourishing Study}.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYearMonthDay{2026}{}{}.
+\newblock
+\APACrefbtitle {Global Flourishing Study, Waves 1--2 (Non-Sensitive Data).}
+  {Global flourishing study, waves 1--2 (non-sensitive data).}
+\newblock
+\APAChowpublished {Center for Open Science}.
+\newblock
+\begin{APACrefURL} \url{https://doi.org/10.17605/OSF.IO/3JTZ8} \end{APACrefURL}
+\newblock
+\begin{APACrefDOI} \doi{10.17605/OSF.IO/3JTZ8} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {Graham\ \BBA {} Lora}{Graham\ \BBA {} Lora}{{\protect \APACyear {2009}}}]{graham_paradox_2009}
+\APACinsertmetastar {graham_paradox_2009}\begin{APACrefauthors}Graham, C.\BCBT {}\ \BBA {} Lora, E.\end{APACrefauthors}\ (\BEDS).
+\unskip\
+\newblock
+\APACrefYear{2009}.
+\newblock
+\APACrefbtitle {Paradox and Perception: Measuring Quality of Life in {Latin
+  America}} {Paradox and perception: Measuring quality of life in {Latin
+  America}}.
+\newblock
+\APACaddressPublisher{Washington, DC}{Brookings Institution Press}.
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {Gr{\"o}mping}{Gr{\"o}mping}{{\protect \APACyear {2007}}}]{gromping_estimators_2007}
+\APACinsertmetastar {gromping_estimators_2007}\begin{APACrefauthors}Gr{\"o}mping, U.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYearMonthDay{2007}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Estimators of Relative Importance in Linear Regression
+  Based on Variance Decomposition} {Estimators of relative importance in linear
+  regression based on variance decomposition}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{The American Statistician}{61}{2}{139--147}.
+\newblock
+\begin{APACrefURL} \url{https://doi.org/10.1198/000313007X188252}
+  \end{APACrefURL}
+\newblock
+\begin{APACrefDOI} \doi{10.1198/000313007X188252} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {Guriev\ \BBA {} Zhuravskaya}{Guriev\ \BBA {} Zhuravskaya}{{\protect \APACyear {2009}}}]{guriev_unhappiness_2009}
+\APACinsertmetastar {guriev_unhappiness_2009}\begin{APACrefauthors}Guriev, S.\BCBT {}\ \BBA {} Zhuravskaya, E.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYearMonthDay{2009}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {{(Un)happiness} in Transition} {{(Un)happiness} in
+  transition}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Journal of Economic Perspectives}{23}{2}{143--168}.
+\newblock
+\begin{APACrefURL} \url{https://doi.org/10.1257/089533009788430535}
+  \end{APACrefURL}
+\newblock
+\begin{APACrefDOI} \doi{10.1257/089533009788430535} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {Haerpfer\ \protect \BOthers {.}}{Haerpfer\ \protect \BOthers {.}}{{\protect \APACyear {2022}}}]{wvs_trend_2022}
+\APACinsertmetastar {wvs_trend_2022}\begin{APACrefauthors}Haerpfer, C., Inglehart, R., Moreno, A., Welzel, C., Kizilova, K., Diez-Medrano, J.\BDBL {}Puranen, B.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYearMonthDay{2022}{}{}.
+\newblock
+\APACrefbtitle {{World Values Survey} Trend File (1981--2022) Cross-National
+  Data-Set.} {{World Values Survey} trend file (1981--2022) cross-national
+  data-set.}
+\newblock
+\APAChowpublished {JD Systems Institute \& WVSA Secretariat, Madrid \& Vienna.
+  Data file version 3.0.0}.
+\newblock
+\begin{APACrefURL} \url{https://doi.org/10.14281/18241.23} \end{APACrefURL}
+\newblock
+\begin{APACrefDOI} \doi{10.14281/18241.23} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {Helliwell}{Helliwell}{{\protect \APACyear {2003}}}]{helliwell_hows_2003}
+\APACinsertmetastar {helliwell_hows_2003}\begin{APACrefauthors}Helliwell, J\BPBI F.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYearMonthDay{2003}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {How's Life? {Combining} Individual and National
+  Variables to Explain Subjective Well-Being} {How's life? {Combining}
+  individual and national variables to explain subjective well-being}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Economic Modelling}{20}{2}{331--360}.
+\newblock
+\begin{APACrefURL} \url{https://doi.org/10.1016/s0264-9993(02)00057-3}
+  \end{APACrefURL}
+\newblock
+\begin{APACrefDOI} \doi{10.1016/s0264-9993(02)00057-3} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {Helliwell, Barrington-Leigh, Harris\BCBL {}\ \BBA {} Huang}{Helliwell\ \protect \BOthers {.}}{{\protect \APACyear {2010}}}]{helliwell_international_2010}
+\APACinsertmetastar {helliwell_international_2010}\begin{APACrefauthors}Helliwell, J\BPBI F., Barrington-Leigh, C\BPBI P., Harris, A.\BCBL {}\ \BBA {} Huang, H.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYearMonthDay{2010}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {International Evidence on the Social Context of
+  Well-Being} {International evidence on the social context of
+  well-being}.{\BBCQ}
+\newblock
+\BIn{} E.~Diener, J\BPBI F.~Helliwell\BCBL {}\ \BBA {} D.~Kahneman\ (\BEDS),
+  \APACrefbtitle {International Differences in Well-Being} {International
+  differences in well-being}\ (\BPGS\ 291--327).
+\newblock
+\APACaddressPublisher{Oxford}{Oxford University Press}.
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {Inglehart, Foa, Peterson\BCBL {}\ \BBA {} Welzel}{Inglehart\ \protect \BOthers {.}}{{\protect \APACyear {2008}}}]{inglehart_development_2008}
+\APACinsertmetastar {inglehart_development_2008}\begin{APACrefauthors}Inglehart, R., Foa, R., Peterson, C.\BCBL {}\ \BBA {} Welzel, C.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYearMonthDay{2008}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Development, Freedom, and Rising Happiness: A Global
+  Perspective (1981--2007)} {Development, freedom, and rising happiness: A
+  global perspective (1981--2007)}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Perspectives on Psychological Science}{3}{4}{264--285}.
+\newblock
+\begin{APACrefURL} \url{https://doi.org/10.1111/j.1745-6924.2008.00078.x}
+  \end{APACrefURL}
+\newblock
+\begin{APACrefDOI} \doi{10.1111/j.1745-6924.2008.00078.x} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {Inglehart\ \BBA {} Klingemann}{Inglehart\ \BBA {} Klingemann}{{\protect \APACyear {2000}}}]{inglehart_genes_2000}
+\APACinsertmetastar {inglehart_genes_2000}\begin{APACrefauthors}Inglehart, R.\BCBT {}\ \BBA {} Klingemann, H\BHBI D.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYearMonthDay{2000}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Genes, Culture, Democracy, and Happiness} {Genes,
+  culture, democracy, and happiness}.{\BBCQ}
+\newblock
+\BIn{} E.~Diener\ \BBA {} E\BPBI M.~Suh\ (\BEDS), \APACrefbtitle {Culture and
+  Subjective Well-Being} {Culture and subjective well-being}\ (\BPGS\
+  165--183).
+\newblock
+\APACaddressPublisher{Cambridge, MA}{MIT Press}.
+\newblock
+\begin{APACrefURL} \url{https://doi.org/10.7551/mitpress/2242.003.0012}
+  \end{APACrefURL}
+\newblock
+\begin{APACrefDOI} \doi{10.7551/mitpress/2242.003.0012} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {{International Monetary Fund}}{{International Monetary Fund}}{{\protect \APACyear {2026}}}]{imf_weo_2026}
+\APACinsertmetastar {imf_weo_2026}\begin{APACrefauthors}{International Monetary Fund}.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYearMonthDay{2026}{}{}.
+\newblock
+\APACrefbtitle {{World Economic Outlook} Database ({DataMapper}).} {{World
+  Economic Outlook} database ({DataMapper}).}
+\newblock
+\APAChowpublished {Indicators PPPPC, NGDPDPC and LP}.
+\newblock
+\begin{APACrefURL} \url{https://www.imf.org/external/datamapper}
+  \end{APACrefURL}
+\newblock
+\APACrefnote{{Last} accessed 27 September 2026}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {Jebb, Tay, Diener\BCBL {}\ \BBA {} Oishi}{Jebb\ \protect \BOthers {.}}{{\protect \APACyear {2018}}}]{jebb_happiness_2018}
+\APACinsertmetastar {jebb_happiness_2018}\begin{APACrefauthors}Jebb, A\BPBI T., Tay, L., Diener, E.\BCBL {}\ \BBA {} Oishi, S.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYearMonthDay{2018}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Happiness, Income Satiation and Turning Points around
+  the World} {Happiness, income satiation and turning points around the
+  world}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Nature Human Behaviour}{2}{1}{33--38}.
+\newblock
+\begin{APACrefURL} \url{https://doi.org/10.1038/s41562-017-0277-0}
+  \end{APACrefURL}
+\newblock
+\begin{APACrefDOI} \doi{10.1038/s41562-017-0277-0} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {Kahneman\ \BBA {} Deaton}{Kahneman\ \BBA {} Deaton}{{\protect \APACyear {2010}}}]{kahneman_high_2010}
+\APACinsertmetastar {kahneman_high_2010}\begin{APACrefauthors}Kahneman, D.\BCBT {}\ \BBA {} Deaton, A.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYearMonthDay{2010}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {High Income Improves Evaluation of Life but not
+  Emotional Well-Being} {High income improves evaluation of life but not
+  emotional well-being}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Proceedings of the National Academy of
+  Sciences}{107}{38}{16489--16493}.
+\newblock
+\begin{APACrefURL} \url{https://doi.org/10.1073/pnas.1011492107}
+  \end{APACrefURL}
+\newblock
+\begin{APACrefDOI} \doi{10.1073/pnas.1011492107} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {Kahneman\ \BBA {} Krueger}{Kahneman\ \BBA {} Krueger}{{\protect \APACyear {2006}}}]{kahneman_developments_2006}
+\APACinsertmetastar {kahneman_developments_2006}\begin{APACrefauthors}Kahneman, D.\BCBT {}\ \BBA {} Krueger, A\BPBI B.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYearMonthDay{2006}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Developments in the Measurement of Subjective
+  Well-Being} {Developments in the measurement of subjective
+  well-being}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Journal of Economic Perspectives}{20}{1}{3--24}.
+\newblock
+\begin{APACrefURL} \url{https://doi.org/10.1257/089533006776526030}
+  \end{APACrefURL}
+\newblock
+\begin{APACrefDOI} \doi{10.1257/089533006776526030} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {Kahneman, Krueger, Schkade, Schwarz\BCBL {}\ \BBA {} Stone}{Kahneman\ \protect \BOthers {.}}{{\protect \APACyear {2006}}}]{kahneman_would_2006}
+\APACinsertmetastar {kahneman_would_2006}\begin{APACrefauthors}Kahneman, D., Krueger, A\BPBI B., Schkade, D., Schwarz, N.\BCBL {}\ \BBA {} Stone, A\BPBI A.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYearMonthDay{2006}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Would You Be Happier If You Were Richer? {A} Focusing
+  Illusion} {Would you be happier if you were richer? {A} focusing
+  illusion}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Science}{312}{5782}{1908--1910}.
+\newblock
+\begin{APACrefURL} \url{https://doi.org/10.1126/science.1129688}
+  \end{APACrefURL}
+\newblock
+\begin{APACrefDOI} \doi{10.1126/science.1129688} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {Kaiser\ \BBA {} Oswald}{Kaiser\ \BBA {} Oswald}{{\protect \APACyear {2022}}}]{kaiser_scientific_2022}
+\APACinsertmetastar {kaiser_scientific_2022}\begin{APACrefauthors}Kaiser, C.\BCBT {}\ \BBA {} Oswald, A\BPBI J.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYearMonthDay{2022}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {The Scientific Value of Numerical Measures of Human
+  Feelings} {The scientific value of numerical measures of human
+  feelings}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Proceedings of the National Academy of
+  Sciences}{119}{42}{e2210412119}.
+\newblock
+\begin{APACrefURL} \url{https://doi.org/10.1073/pnas.2210412119}
+  \end{APACrefURL}
+\newblock
+\begin{APACrefDOI} \doi{10.1073/pnas.2210412119} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {Kapteyn, Smith\BCBL {}\ \BBA {} van Soest}{Kapteyn\ \protect \BOthers {.}}{{\protect \APACyear {2010}}}]{kapteyn_life_2010}
+\APACinsertmetastar {kapteyn_life_2010}\begin{APACrefauthors}Kapteyn, A., Smith, J\BPBI P.\BCBL {}\ \BBA {} van Soest, A.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYearMonthDay{2010}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Life Satisfaction} {Life satisfaction}.{\BBCQ}
+\newblock
+\BIn{} E.~Diener, J\BPBI F.~Helliwell\BCBL {}\ \BBA {} D.~Kahneman\ (\BEDS),
+  \APACrefbtitle {International Differences in Well-Being} {International
+  differences in well-being}\ (\BPGS\ 70--104).
+\newblock
+\APACaddressPublisher{Oxford}{Oxford University Press}.
+\newblock
+\begin{APACrefURL}
+  \url{https://doi.org/10.1093/acprof:oso/9780199732739.003.0004}
+  \end{APACrefURL}
+\newblock
+\begin{APACrefDOI} \doi{10.1093/acprof:oso/9780199732739.003.0004}
+  \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {Killingsworth, Kahneman\BCBL {}\ \BBA {} Mellers}{Killingsworth\ \protect \BOthers {.}}{{\protect \APACyear {2023}}}]{killingsworth_income_2023}
+\APACinsertmetastar {killingsworth_income_2023}\begin{APACrefauthors}Killingsworth, M\BPBI A., Kahneman, D.\BCBL {}\ \BBA {} Mellers, B.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYearMonthDay{2023}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Income and Emotional Well-Being: A Conflict Resolved}
+  {Income and emotional well-being: A conflict resolved}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Proceedings of the National Academy of
+  Sciences}{120}{10}{e2208661120}.
+\newblock
+\begin{APACrefURL} \url{https://doi.org/10.1073/pnas.2208661120}
+  \end{APACrefURL}
+\newblock
+\begin{APACrefDOI} \doi{10.1073/pnas.2208661120} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {Lindeman, Merenda\BCBL {}\ \BBA {} Gold}{Lindeman\ \protect \BOthers {.}}{{\protect \APACyear {1980}}}]{lindeman_introduction_1980}
+\APACinsertmetastar {lindeman_introduction_1980}\begin{APACrefauthors}Lindeman, R\BPBI H., Merenda, P\BPBI F.\BCBL {}\ \BBA {} Gold, R\BPBI Z.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYear{1980}.
+\newblock
+\APACrefbtitle {Introduction to Bivariate and Multivariate Analysis}
+  {Introduction to bivariate and multivariate analysis}.
+\newblock
+\APACaddressPublisher{Glenview, IL}{Scott, Foresman}.
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {Lomas\ \protect \BOthers {.}}{Lomas\ \protect \BOthers {.}}{{\protect \APACyear {2026}}}]{lomas_exploring_2026}
+\APACinsertmetastar {lomas_exploring_2026}\begin{APACrefauthors}Lomas, T., Koga, H\BPBI K., Padgett, R\BPBI N., Pawelski, J\BPBI O., Kim, E\BPBI S., Makridis, C\BPBI A.\BDBL {}VanderWeele, T\BPBI J.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYearMonthDay{2026}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Exploring Associations of Three Evaluative Subjective
+  Wellbeing Measures ({Cantril's} Ladder, Life Satisfaction, Happiness) with 15
+  Childhood and Demographic Factors across 22 Countries} {Exploring
+  associations of three evaluative subjective wellbeing measures ({Cantril's}
+  ladder, life satisfaction, happiness) with 15 childhood and demographic
+  factors across 22 countries}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Scientific Reports}{16}{}{8025}.
+\newblock
+\begin{APACrefURL} \url{https://doi.org/10.1038/s41598-026-35777-y}
+  \end{APACrefURL}
+\newblock
+\begin{APACrefDOI} \doi{10.1038/s41598-026-35777-y} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {Nilsson, Eichstaedt, Lomas, Schwartz\BCBL {}\ \BBA {} Kjell}{Nilsson\ \protect \BOthers {.}}{{\protect \APACyear {2024}}}]{nilsson_cantril_2024}
+\APACinsertmetastar {nilsson_cantril_2024}\begin{APACrefauthors}Nilsson, A\BPBI H., Eichstaedt, J\BPBI C., Lomas, T., Schwartz, A.\BCBL {}\ \BBA {} Kjell, O.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYearMonthDay{2024}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {The {Cantril} Ladder Elicits Thoughts about Power and
+  Wealth} {The {Cantril} ladder elicits thoughts about power and
+  wealth}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Scientific Reports}{14}{}{2642}.
+\newblock
+\begin{APACrefURL} \url{https://doi.org/10.1038/s41598-024-52939-y}
+  \end{APACrefURL}
+\newblock
+\begin{APACrefDOI} \doi{10.1038/s41598-024-52939-y} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {{OECD}}{{OECD}}{{\protect \APACyear {2013}}}]{oecd_guidelines_2013}
+\APACinsertmetastar {oecd_guidelines_2013}\begin{APACrefauthors}{OECD}.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYear{2013}.
+\newblock
+\APACrefbtitle {{OECD} Guidelines on Measuring Subjective Well-being} {{OECD}
+  guidelines on measuring subjective well-being}.
+\newblock
+\APACaddressPublisher{Paris}{OECD Publishing}.
+\newblock
+\begin{APACrefURL} \url{https://doi.org/10.1787/9789264191655-en}
+  \end{APACrefURL}
+\newblock
+\begin{APACrefDOI} \doi{10.1787/9789264191655-en} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {Padgett\ \protect \BOthers {.}}{Padgett\ \protect \BOthers {.}}{{\protect \APACyear {2026}}}]{padgett_life_2026}
+\APACinsertmetastar {padgett_life_2026}\begin{APACrefauthors}Padgett, R\BPBI N., Felton, C., Case, B., Lomas, T., Johnson, B.\BCBL {}\ \BBA {} VanderWeele, T.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYearMonthDay{2026}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Life Satisfaction Is More Strongly Correlated with
+  Flourishing than {Cantril's} Ladder} {Life satisfaction is more strongly
+  correlated with flourishing than {Cantril's} ladder}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Applied Research in Quality of Life}{21}{}{3337--3348}.
+\newblock
+\begin{APACrefURL} \url{https://doi.org/10.1007/s11482-026-10623-5}
+  \end{APACrefURL}
+\newblock
+\begin{APACrefDOI} \doi{10.1007/s11482-026-10623-5} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {Powdthavee, Burkhauser\BCBL {}\ \BBA {} De~Neve}{Powdthavee\ \protect \BOthers {.}}{{\protect \APACyear {2017}}}]{powdthavee_top_2017}
+\APACinsertmetastar {powdthavee_top_2017}\begin{APACrefauthors}Powdthavee, N., Burkhauser, R\BPBI V.\BCBL {}\ \BBA {} De~Neve, J\BHBI E.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYearMonthDay{2017}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Top Incomes and Human Well-Being: Evidence from the
+  {Gallup World Poll}} {Top incomes and human well-being: Evidence from the
+  {Gallup World Poll}}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Journal of Economic Psychology}{62}{}{246--257}.
+\newblock
+\begin{APACrefURL} \url{https://doi.org/10.1016/j.joep.2017.07.006}
+  \end{APACrefURL}
+\newblock
+\begin{APACrefDOI} \doi{10.1016/j.joep.2017.07.006} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {Proto\ \BBA {} Rustichini}{Proto\ \BBA {} Rustichini}{{\protect \APACyear {2015}}}]{proto_life_2015}
+\APACinsertmetastar {proto_life_2015}\begin{APACrefauthors}Proto, E.\BCBT {}\ \BBA {} Rustichini, A.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYearMonthDay{2015}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Life Satisfaction, Income and Personality} {Life
+  satisfaction, income and personality}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Journal of Economic Psychology}{48}{}{17--32}.
+\newblock
+\begin{APACrefURL} \url{https://doi.org/10.1016/j.joep.2015.02.001}
+  \end{APACrefURL}
+\newblock
+\begin{APACrefDOI} \doi{10.1016/j.joep.2015.02.001} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {Rojas}{Rojas}{{\protect \APACyear {2016}}}]{rojas_handbook_2016}
+\APACinsertmetastar {rojas_handbook_2016}\begin{APACrefauthors}Rojas, M.\end{APACrefauthors}\ (\BED).
+\unskip\
+\newblock
+\APACrefYear{2016}.
+\newblock
+\APACrefbtitle {Handbook of Happiness Research in {Latin America}} {Handbook of
+  happiness research in {Latin America}}.
+\newblock
+\APACaddressPublisher{Dordrecht}{Springer}.
+\newblock
+\begin{APACrefURL} \url{https://doi.org/10.1007/978-94-017-7203-7}
+  \end{APACrefURL}
+\newblock
+\begin{APACrefDOI} \doi{10.1007/978-94-017-7203-7} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {Sacks, Stevenson\BCBL {}\ \BBA {} Wolfers}{Sacks\ \protect \BOthers {.}}{{\protect \APACyear {2012}}}]{sacks_new_2012}
+\APACinsertmetastar {sacks_new_2012}\begin{APACrefauthors}Sacks, D\BPBI W., Stevenson, B.\BCBL {}\ \BBA {} Wolfers, J.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYearMonthDay{2012}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {The New Stylized Facts about Income and Subjective
+  Well-Being} {The new stylized facts about income and subjective
+  well-being}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Emotion}{12}{6}{1181--1187}.
+\newblock
+\begin{APACrefURL} \url{https://doi.org/10.1037/a0029873} \end{APACrefURL}
+\newblock
+\begin{APACrefDOI} \doi{10.1037/a0029873} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {Senik}{Senik}{{\protect \APACyear {2014}}}]{senik_french_2014}
+\APACinsertmetastar {senik_french_2014}\begin{APACrefauthors}Senik, C.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYearMonthDay{2014}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {The {French} Unhappiness Puzzle: The Cultural Dimension
+  of Happiness} {The {French} unhappiness puzzle: The cultural dimension of
+  happiness}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Journal of Economic Behavior \&
+  Organization}{106}{}{379--401}.
+\newblock
+\begin{APACrefURL} \url{https://doi.org/10.1016/j.jebo.2014.05.010}
+  \end{APACrefURL}
+\newblock
+\begin{APACrefDOI} \doi{10.1016/j.jebo.2014.05.010} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {Stevenson\ \BBA {} Wolfers}{Stevenson\ \BBA {} Wolfers}{{\protect \APACyear {2008}}}]{stevenson_economic_2008}
+\APACinsertmetastar {stevenson_economic_2008}\begin{APACrefauthors}Stevenson, B.\BCBT {}\ \BBA {} Wolfers, J.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYearMonthDay{2008}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Economic Growth and Subjective Well-Being: Reassessing
+  the {Easterlin} Paradox} {Economic growth and subjective well-being:
+  Reassessing the {Easterlin} paradox}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Brookings Papers on Economic
+  Activity}{2008}{Spring}{1--87}.
+\newblock
+\begin{APACrefURL} \url{https://doi.org/10.1353/eca.0.0001} \end{APACrefURL}
+\newblock
+\begin{APACrefDOI} \doi{10.1353/eca.0.0001} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {Stiglitz, Sen\BCBL {}\ \BBA {} Fitoussi}{Stiglitz\ \protect \BOthers {.}}{{\protect \APACyear {2009}}}]{stiglitz_report_2009}
+\APACinsertmetastar {stiglitz_report_2009}\begin{APACrefauthors}Stiglitz, J\BPBI E., Sen, A.\BCBL {}\ \BBA {} Fitoussi, J\BHBI P.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYear{2009}.
+\newblock
+\APACrefbtitle {Report by the Commission on the Measurement of Economic
+  Performance and Social Progress} {Report by the commission on the measurement
+  of economic performance and social progress}.
+\newblock
+\APACaddressPublisher{Paris}{Commission on the Measurement of Economic
+  Performance and Social Progress}.
+\newblock
+\begin{APACrefURL}
+  \url{https://ec.europa.eu/eurostat/documents/8131721/8131772/Stiglitz-Sen-Fitoussi-Commission-report.pdf}
+  \end{APACrefURL}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {Stone\ \BBA {} Mackie}{Stone\ \BBA {} Mackie}{{\protect \APACyear {2013}}}]{stone_subjective_2013}
+\APACinsertmetastar {stone_subjective_2013}\begin{APACrefauthors}Stone, A\BPBI A.\BCBT {}\ \BBA {} Mackie, C.\end{APACrefauthors}\ (\BEDS).
+\unskip\
+\newblock
+\APACrefYear{2013}.
+\newblock
+\APACrefbtitle {Subjective Well-Being: Measuring Happiness, Suffering, and
+  Other Dimensions of Experience} {Subjective well-being: Measuring happiness,
+  suffering, and other dimensions of experience}.
+\newblock
+\APACaddressPublisher{Washington, DC}{National Academies Press}.
+\newblock
+\begin{APACrefURL} \url{https://doi.org/10.17226/18548} \end{APACrefURL}
+\newblock
+\begin{APACrefDOI} \doi{10.17226/18548} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {Tamberg\ \protect \BOthers {.}}{Tamberg\ \protect \BOthers {.}}{{\protect \APACyear {2026}}}]{tamberg_can_2026}
+\APACinsertmetastar {tamberg_can_2026}\begin{APACrefauthors}Tamberg, L\BPBI A., Steinberger, J\BPBI K., Cologna, V., Fisch-Romito, V., Millward-Hopkins, J., Calvo, F.\BCBL {}\ \BBA {} Oreskes, N.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYearMonthDay{2026}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Can human need satisfaction decouple wellbeing from
+  income? {An} econometric analysis of global survey data} {Can human need
+  satisfaction decouple wellbeing from income? {An} econometric analysis of
+  global survey data}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{The Lancet Planetary Health}{10}{11}{101534}.
+\newblock
+\begin{APACrefDOI} \doi{10.1016/j.lanplh.2026.101534} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {VanderWeele, Johnson, Bialowolski\BCBL {}\ \protect \BOthers {.}}{VanderWeele\ \protect \BOthers {.}}{{\protect \APACyear {2025}}}]{vanderweele_global_2025}
+\APACinsertmetastar {vanderweele_global_2025}\begin{APACrefauthors}VanderWeele, T\BPBI J., Johnson, B\BPBI R., Bialowolski, P\BPBI T.\BCBL {}\ \BOthersPeriod {.}\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYearMonthDay{2025}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {The {Global Flourishing Study}: Study Profile and
+  Initial Results on Flourishing} {The {Global Flourishing Study}: Study
+  profile and initial results on flourishing}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Nature Mental Health}{3}{}{636--653}.
+\newblock
+\begin{APACrefURL} \url{https://doi.org/10.1038/s44220-025-00423-5}
+  \end{APACrefURL}
+\newblock
+\begin{APACrefDOI} \doi{10.1038/s44220-025-00423-5} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {Veenhoven}{Veenhoven}{{\protect \APACyear {2026}}}]{veenhoven_world_2026}
+\APACinsertmetastar {veenhoven_world_2026}\begin{APACrefauthors}Veenhoven, R.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYearMonthDay{2026}{}{}.
+\newblock
+\APACrefbtitle {World Database of Happiness: Archive of Research Findings on
+  Subjective Enjoyment of Life.} {World database of happiness: Archive of
+  research findings on subjective enjoyment of life.}
+\newblock
+\APAChowpublished {Erasmus University Rotterdam,
+  \url{https://worlddatabaseofhappiness.eur.nl}}.
+\newblock
+\APACrefnote{Collection of distributional findings on happiness in nations,
+  Gallup World Poll 2007--2009, accessed 16 December 2026}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {Wood}{Wood}{{\protect \APACyear {2017}}}]{wood_generalized_2017}
+\APACinsertmetastar {wood_generalized_2017}\begin{APACrefauthors}Wood, S\BPBI N.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYear{2017}.
+\newblock
+\APACrefbtitle {Generalized Additive Models: An Introduction with {R}}
+  {Generalized additive models: An introduction with {R}}\ (\PrintOrdinal{2}\
+  \BEd).
+\newblock
+\APACaddressPublisher{Boca Raton, FL}{Chapman and Hall/CRC}.
+\newblock
+\begin{APACrefURL} \url{https://doi.org/10.1201/9781315370279} \end{APACrefURL}
+\newblock
+\begin{APACrefDOI} \doi{10.1201/9781315370279} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {{World Bank}}{{World Bank}}{{\protect \APACyear {2026}}{\protect \APACexlab {{\protect \BCnt {1}}}}}]{worldbank_pip_2026}
+\APACinsertmetastar {worldbank_pip_2026}\begin{APACrefauthors}{World Bank}.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYearMonthDay{2026{\protect \BCnt {1}}}{}{}.
+\newblock
+\APACrefbtitle {{Poverty and Inequality Platform}.} {{Poverty and Inequality
+  Platform}.}
+\newblock
+\APAChowpublished {Line-up estimates of median income or consumption}.
+\newblock
+\begin{APACrefURL} \url{https://pip.worldbank.org} \end{APACrefURL}
+\newblock
+\APACrefnote{{Last} accessed 1 October 2026}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {{World Bank}}{{World Bank}}{{\protect \APACyear {2026}}{\protect \APACexlab {{\protect \BCnt {2}}}}}]{worldbank_wdi_2026}
+\APACinsertmetastar {worldbank_wdi_2026}\begin{APACrefauthors}{World Bank}.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYearMonthDay{2026{\protect \BCnt {2}}}{}{}.
+\newblock
+\APACrefbtitle {{World Development Indicators}.} {{World Development
+  Indicators}.}
+\newblock
+\APAChowpublished {GDP, population, household consumption, education,
+  urbanization and age-structure indicators, World Bank API}.
+\newblock
+\begin{APACrefURL}
+  \url{https://databank.worldbank.org/source/world-development-indicators}
+  \end{APACrefURL}
+\newblock
+\APACrefnote{{Last} accessed 1 October 2026}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {{World Happiness Report}}{{World Happiness Report}}{{\protect \APACyear {2026}}}]{whr_2026}
+\APACinsertmetastar {whr_2026}\begin{APACrefauthors}{World Happiness Report}.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYearMonthDay{2026}{}{}.
+\newblock
+\APACrefbtitle {{World Happiness Report} 2026: Data for {Figure} 2.1
+  (2011--2025).} {{World Happiness Report} 2026: Data for {Figure} 2.1
+  (2011--2025).}
+\newblock
+\begin{APACrefURL} \url{https://worldhappiness.report/data-sharing/}
+  \end{APACrefURL}
+\newblock
+\APACrefnote{{Last} accessed 27 September 2026}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {{World Values Survey Association}}{{World Values Survey Association}}{{\protect \APACyear {2023}}}]{wvs_rules_wave8}
+\APACinsertmetastar {wvs_rules_wave8}\begin{APACrefauthors}{World Values Survey Association}.\end{APACrefauthors}\unskip\
+\newblock
+\APACrefYearMonthDay{2023}{}{}.
+\newblock
+\APACrefbtitle {Rules and Procedures for {WVSA} Principal Investigators in
+  {Wave} 8.} {Rules and procedures for {WVSA} principal investigators in {Wave}
+  8.}
+\newblock
+\begin{APACrefURL}
+  \url{https://www.worldvaluessurvey.org/documents/RULES_AND_PROCEDURES_FOR_WVSA_PIs_IN_WAVE_8.pdf}
+  \end{APACrefURL}
+\newblock
+\APACrefnote{{Last} accessed 19 October 2026}
+\PrintBackRefs{\CurrentBib}
+
+\end{thebibliography}
+
+\end{singlespace}
+
+\end{document}
